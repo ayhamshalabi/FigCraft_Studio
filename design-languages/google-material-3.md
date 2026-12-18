@@ -1,79 +1,63 @@
-# Google Material 3 (Material You) — Design Language Preset
+# Google Material 3 (Expressive / Material You) — Native Platform Anatomy
 
-Load this preset **only** when the user explicitly requests Google Material 3 / Material You / Android M3 styling.
-
----
-
-## 1. Layout & Grid Rules
-
-- **Base Grid:** `4dp` / `8dp` baseline grid (`4px` micro-spacing, `8px` structural rhythm).
-- **Window Size Classes:**
-  - Compact (Mobile): `< 600px` — 4 columns, `16px` horizontal margins, `16px` gutter.
-  - Medium (Tablet/Foldable): `600px–839px` — 8 columns, `24px` margins, `24px` gutter.
-  - Expanded (Desktop/Large Tablet): `>= 840px` — 12 columns, `24px` margins, `24px` gutter.
-- **Touch Targets:** Minimum `48 x 48px` hit target for every interactive control (even when visual icon is `24 x 24px`).
+Load this preset **only** when the user explicitly requests Google Material 3 / Material You / Android M3 styling.  
+**Official Reference:** `m3.material.io` (Material 3 Expressive, Tonal Surfaces, Shapes, Typography, Dynamic Color, Navigation).
 
 ---
 
-## 2. Typography Scale & Cross-OS Fallback Fonts
+## 1. Native Chrome & Hardware Framing
 
-- **Primary Font Family:** `Roboto` (bundled OFL in FigCraft) or `Noto Sans` for broad multi-script coverage; optional expressive display pairing (e.g., `Figtree` or `Poppins` bundled OFL) only if brand identity calls for it.
-- **Font-Conflict Precedence:** `Roboto` / `Noto Sans` take strict precedence over generic font bans.
-- **Type Ramp (Size / Line-Height / Weight / Tracking):**
-  - `Display Large`: `57 / 64` Regular (`-0.25px`)
-  - `Display Medium`: `45 / 52` Regular (`0px`)
-  - `Headline Large`: `32 / 40` Regular (`0px`)
-  - `Headline Medium`: `28 / 36` Regular (`0px`)
-  - `Title Large`: `22 / 28` Regular (`0px`)
-  - `Title Medium`: `16 / 24` Medium (`+0.15px`)
-  - `Body Large`: `16 / 24` Regular (`+0.5px`)
-  - `Body Medium`: `14 / 20` Regular (`+0.25px`)
-  - `Label Large`: `14 / 20` Medium (`+0.1px`) — buttons & tabs
-  - `Label Medium`: `12 / 16` Medium (`+0.5px`) — navigation labels & chips
-  - `Label Small`: `11 / 16` Medium (`+0.5px`) — badges & metadata
+- **Android Phone (`412 x 915` or `360 x 800`, Compact `< 600dp`):**
+  - **Top Status Bar (`32–40dp` edge-to-edge safe area):** Left-aligned clock (e.g., `12:30` or realistic non-`9:41` time in `Roboto` Medium `14px`), centered circular **punch-hole camera cutout** (`18–22px` circle), right-aligned Android Wi-Fi triangle + solid cellular wedge + vertical battery silhouette.
+  - **Top App Bar:** `64dp` small/center-aligned or `112–152dp` medium/large collapsing bar; seamlessly shifts from `surface` to `surfaceContainer` on scroll.
+  - **Navigation Bar:** Compact/flexible bottom bar (`64–80dp` + gesture area), 3–5 destinations; active destination uses a high-contrast `64 x 32dp` pill indicator (`secondaryContainer`) behind a **filled** `24dp` Material Symbol + `secondary`/`onSurface` label.
+  - **Bottom System Gesture Bar (`24dp` safe area):** Thin centered horizontal pill (`108 x 4dp`, `9999px` radius) `8–10dp` from bottom edge.
+- **Medium (`600–839dp`, Tablet/Foldable):** 8 columns (`24dp` margin/gutter) + `80dp` left **Navigation Rail** with optional `56 x 56dp` FAB (`16dp` radius).
+- **Expanded (`>= 840dp`, Desktop/Large Tablet):** 12 columns (`24dp` margin/gutter) + permanent or modal Navigation Drawer.
+- **Grid & Hit Targets:** `4dp`/`8dp` baseline grid, `16dp` mobile margins/gutters; minimum `48 x 48dp` interactive touch targets.
 
 ---
 
-## 3. Color & Surface Token Structure
+## 2. Signature Materials, Surfaces & Depth
 
-Organize `00 - Design System` color variables using M3 tonal roles:
-
-- **Brand Accents:** `primary`, `onPrimary`, `primaryContainer`, `onPrimaryContainer`, `secondary`, `onSecondary`, `secondaryContainer`, `onSecondaryContainer`, `tertiary`, `onTertiary`, `tertiaryContainer`, `onTertiaryContainer`.
-- **Tonal Surface Hierarchy (Replaces Heavy Drop Shadows):**
-  - `surface` (base canvas)
-  - `surfaceContainerLowest` -> `surfaceContainerLow` -> `surfaceContainer` -> `surfaceContainerHigh` -> `surfaceContainerHighest`
-  - `onSurface` (primary text), `onSurfaceVariant` (secondary text/icons)
-- **Outlines & Semantic:** `outline`, `outlineVariant` (subtle 1px dividers), `error`, `onError`, `errorContainer`, `onErrorContainer`.
-- **Elevation:** Prefer tonal surface stepping (`surfaceContainerLow` / `High`) paired with subtle elevation shadows (`Level 1`–`Level 3`) rather than heavy dark drop shadows.
+- **Tonal Surface Hierarchy (No Heavy Drop Shadows):** M3 replaces drop shadows with stepped **Dynamic Color** tonal containers extracted from a cohesive seed palette (`Primary`, `Secondary`, `Tertiary`, `Neutral`, `Error` across 13 tones):
+  - `surface` -> `surfaceContainerLowest` -> `surfaceContainerLow` -> `surfaceContainer` -> `surfaceContainerHigh` -> `surfaceContainerHighest`.
+  - Pair with `onSurface` (primary ink), `onSurfaceVariant` (secondary ink/icons), `outline`, and `outlineVariant` (`1px` subtle dividers).
+- **Color Accents & Vibrancy:** Use `primary` / `onPrimary`, `primaryContainer` / `onPrimaryContainer`, `secondaryContainer` / `onSecondaryContainer`, and `tertiaryContainer` / `onTertiaryContainer` so primary CTAs, active nav pills, and expressive badges pop while maintaining WCAG `>= 4.5:1` contrast.
+- **Light & Dark Modes (`00 - Design System`):**
+  - **Light:** `surface` neutral-98 (`#FEF7FF` / `#F8F9FA`), `primary` tone 40, `primaryContainer` tone 90.
+  - **Dark:** `surface` neutral-6 (`#141218` / `#121316` — **never pure `#000000`**), elevated containers step lighter (`surfaceContainerLow` -> `Highest`), `primary` desaturated to tone 80, `onPrimary` tone 20.
 
 ---
 
-## 4. Corner Radii (Shape Scale)
+## 3. Typography Weights, Scale & Cross-OS Fallbacks
 
-- `None`: `0px` (full-bleed sheets/dividers)
-- `Extra Small`: `4px` (text fields, tooltips, menus)
-- `Small`: `8px` (chips, small cards)
-- `Medium`: `12px` (standard cards, medium containers)
-- `Large`: `16px` (FABs, large cards, navigation drawers)
-- `Extra Large`: `28px` (dialogs, bottom sheets, expanded search bars)
-- `Full (Pill)`: `9999px` (primary/secondary buttons, active nav indicators, segmented pills)
+- **Font Family:** `Roboto` / `Roboto Flex` or `Noto Sans` (bundled OFL in FigCraft); optional expressive display pairing (`Figtree` or `Poppins` bundled OFL) when brand personality calls for M3 Expressive headlines. **Font-Conflict Precedence:** `Roboto` / `Noto Sans` always override generic font bans.
+- **M3 Expressive 30-Style System (15 Baseline + 15 Emphasized):**
+  - Use **Emphasized** weights (`Medium`/`Semibold`/`Bold` on variable optical axes) for hero display moments, active states, and section anchors; keep body reading copy in crisp **Baseline** `Regular`:
+  - `Display Large 57/64`, `Display Medium 45/52`, `Headline Large 32/40`, `Headline Medium 28/36`, `Title Large 22/28`, `Title Medium 16/24 Medium (+0.15px)`, `Body Large 16/24 Regular (+0.5px)`, `Body Medium 14/20 Regular (+0.25px)`, `Label Large 14/20 Medium` (buttons/tabs), `Label Medium 12/16 Medium` (nav/chips), `Label Small 11/16 Medium` (badges).
 
 ---
 
-## 5. Component Patterns
+## 4. Iconography, Shapes & Component Idioms
 
-- **Navigation Bar (Compact):** `80px` tall bottom bar, 3–5 destinations, active item uses a `64 x 32px` pill indicator (`secondaryContainer`) behind a filled `24px` icon.
-- **Navigation Rail (Medium/Expanded):** `80px` wide vertical left rail with optional top FAB (`56 x 56px`, `16px` radius) and centered pill active indicators.
-- **Top App Bar:** `64px` small/center-aligned or `112–152px` medium/large collapsing bar; shifts from `surface` to `surfaceContainer` on scroll.
-- **Buttons:** `40px` height, `9999px` pill radius, `24px` horizontal padding (`16px` on leading-icon side). Hierarchy: Filled -> Filled Tonal -> Elevated -> Outlined -> Text.
-- **Cards:** `12px` radius; choose ONE style per group (Elevated, Filled `surfaceContainerHighest`, or Outlined `1px outlineVariant`)—never stack cards inside cards.
-- **Text Fields:** `56px` height, Filled (top-rounded `4px`, bottom indicator) or Outlined (`4px` radius, floating label).
+- **Material Symbols:** `24dp` optical grid (`20dp` compact), uniform `1.5–2px` stroke; **outlined** in resting states, **filled** on active navigation/selection states.
+- **M3 Expressive Shape Scale (Expanded Library + Generous Radii):**
+  - `None 0dp` | `Extra Small 4dp` (text fields, menus) | `Small 8dp` (chips) | `Medium 12dp` (standard cards) | `Large 16dp` (FABs, large cards, drawers) | `Extra Large 28dp–32dp` (dialogs, sheets, hero weather/media containers, expanded search bars) | `Full 9999dp` (pill buttons, nav active indicators, segmented pills, expressive badges).
+  - M3 Expressive encourages intentional geometric contrast (e.g., `28dp` rounded containers paired with crisp pill buttons, scalloped/soft-burst expressive badges, or pill-to-squircle active morphs).
+- **Native Controls:**
+  - **Buttons (`40dp` default, `9999dp` pill):** Filled -> Filled Tonal (`secondaryContainer`) -> Elevated -> Outlined -> Text.
+  - **Filter & Assist Chips:** `32dp` height (`8dp` radius), `1px outline` at rest, `secondaryContainer` fill + leading checkmark when selected.
+  - **Segmented Buttons:** `40dp` pill container split into 2–5 segments with `1px outline` dividers and `secondaryContainer` + checkmark on active segment.
+  - **Cards:** Choose ONE style per group (Filled `surfaceContainerHigh`/`Highest`, Elevated, or Outlined `1px outlineVariant`); `12–24dp` radius depending on expressive scale.
+  - **Text Fields (`56dp`):** Filled (top `4dp` radius + bottom active indicator) or Outlined (`4dp` radius + floating label).
 
 ---
 
-## 6. Light & Dark Mode Conventions
+## 5. Anti-Patterns / Never Mix Checklist
 
-- Maintain `Light` and `Dark` modes in the `Color` variable collection on `00 - Design System`.
-- **Light Mode:** Base `surface` around neutral-98 (`#FEF7FF` / `#F8F9FA`), `primary` around tone 40, `primaryContainer` at tone 90.
-- **Dark Mode:** Base `surface` around neutral-6 (`#141218` / `#121316`, never pure `#000000`), elevated containers step lighter (`surfaceContainerLow` -> `Highest`), `primary` desaturated to tone 80, `onPrimary` at tone 20.
-- Verify `>= 4.5:1` contrast for `onSurface` and `onPrimaryContainer` in both modes using `inspect.contrast`.
+- **NEVER** put iOS `9:41`, Dynamic Island cutouts, iPhone horizontal battery/signal icons, iOS `34pt` inset grouped list chevrons, or translucent Apple Liquid Glass tab bars on an Android Material 3 screen.
+- **NEVER** use pure `#000000` black as the base dark-mode `surface` (use neutral-6 `#141218` / `#121316` with stepped tonal containers).
+- **NEVER** rely on heavy black drop shadows instead of M3 tonal surface stepping (`surfaceContainerLow` -> `Highest`).
+- **NEVER** nest cards inside cards or mix Filled, Elevated, and Outlined cards arbitrarily inside the same list.
+- **NEVER** use sharp `0px` buttons or desktop Windows/macOS window chrome on mobile Material 3 screens.

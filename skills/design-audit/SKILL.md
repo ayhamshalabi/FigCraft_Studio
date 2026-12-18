@@ -27,9 +27,9 @@ Perform a fast, **zero-vision-token** structured audit of a FigCraft document or
 
 ---
 
-## Step 2 — Evaluate Both Defect Categories
+## Step 2 — Evaluate All Three Defect Categories
 
-Organize findings across the **5 structured dimensions** (Accessibility, Theming/Tokens, Layout/Responsive, Craft/Anti-Slop, Design-Language Parity):
+Organize findings across the **5 structured dimensions** (Accessibility, Theming/Tokens, Layout/Responsive, Craft/Anti-Slop, Platform Fidelity):
 
 ### A. Technical Defects
 1. **Missing Fonts & Parity:** Unavailable font families reported by `file.fontReport` without documented bundled OFL fallbacks (`Inter`, `Roboto`, `Noto Sans`, `Noto Sans Arabic`). Confirm Font-Conflict Precedence Rule is respected.
@@ -47,6 +47,23 @@ Organize findings across the **5 structured dimensions** (Accessibility, Theming
 5. **Shape Consistency Lock Breaks:** Mixing inconsistent corner radii across sibling cards, buttons, or inputs.
 6. **Business-Type Aesthetic Mismatch:** E.g., dark glassmorphism or neon accents applied to a calm cafe, bakery, clinic, or local service app instead of grounded flat surfaces and sharp typography.
 7. **Placeholder Copy:** Any Lorem Ipsum, `"Title here"`, or `"Card 1"` text.
+
+### C. Platform Fidelity & Anti-Pattern Check (JSON-First, Zero Automatic PNG Renders)
+
+Whenever a company design language from `design-languages/*.md` is active (Apple HIG, Material 3, Fluent 2, Samsung One UI, IBM Carbon), inspect the scoped `get_node` JSON tree (chrome frame dimensions, status bar text nodes, fills/opacity/blur/strokes, corner radii, and font weights — **zero PNG renders**) against that preset's **Native Platform Anatomy** and **Anti-Patterns / Never Mix** checklist:
+
+1. **Cross-Platform Chrome & Hardware Leaks:**
+   - Flag iOS `9:41` status text, Dynamic Island pills, iPhone battery/signal clusters, or Apple translucent tab bars leaking into Android (Material 3 / Samsung One UI).
+   - Flag Android punch-hole cutouts, 3-button nav bars, or Material FABs leaking into Apple HIG.
+   - Flag missing Windows 11 `AppWindowTitleBar` + right-aligned Minimize/Maximize/Close caption controls (or leaked macOS traffic-light circles) on WinUI 3 / Fluent 2 desktop screens.
+   - Flag missing `48px` `UI Shell` chrome or leaked mobile hardware frames on IBM Carbon dashboards.
+2. **Surface Material & Native Chrome Fidelity:**
+   - Flag flat opaque web-style headers, tab bars, or hard rectangular cards where the active preset requires translucent/Liquid Glass or atmospheric vibrancy surfaces (Apple HIG), stepped tonal containers without heavy black drop shadows (Material 3), Mica backdrop + crisp `1px` elevation strokes (Fluent 2), or AMOLED `#000000` canvas + `#17171A` grouped blocks (One UI Dark).
+   - Flag stacked glass-on-glass layers (Apple HIG) or pure `#000000` base dark surfaces on Material 3.
+3. **Typography Weights & Optical Role Fidelity:**
+   - Flag off-spec display weights (e.g., heavy `Bold`/`Black` hero numerals on iOS Weather/Clock where HIG calls for `Thin`/`Light` optical display weights, or unemphasized Material 3 Expressive headers).
+4. **Geometry & Native Control Idioms:**
+   - Flag rounded `8–16px` buttons/tiles/inputs on IBM Carbon (`0px` sharpness rule), sharp/small corners on One UI section cards (`26px` rounding rule), oversized mobile pills on Fluent 2 desktop (`4px` controls / `8px` cards), or interactive controls trapped in the upper Viewing Area on One UI.
 
 ---
 

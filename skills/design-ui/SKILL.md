@@ -27,20 +27,32 @@ Whenever the user asks to edit, tweak, or iterate on an **existing** screen or d
 
 ## Workflow A — New App or Website (Pre-Canvas Gate)
 
+### Step 0 — Mandatory Pre-Brief Web Research Gate (New Designs Only)
+
+Before drafting `DESIGN_BRIEF.md` for any **new** design, screen archetype, or design-language switch — **even when the user explicitly requests a company design language** (Apple HIG, Material 3, Fluent 2, Samsung One UI, IBM Carbon) — run **2–3 targeted web searches**:
+
+1. **Current Official Spec Check:** Verify the latest official design guidelines and native component anatomy for the requested design language (e.g., official HIG Liquid Glass / Material 3 Expressive / WinUI 3 Fluent 2 / One UI / Carbon v11 docs) to prevent drift against the local preset.
+2. **Real-World Domain Inspiration:** Search for real-world visual references of the exact app domain on that exact platform (e.g., native iOS Weather, Google Pixel Weather, native Windows 11 apps, Mobbin, or official platform showcases) to ground native chrome, material depth, typographic weight, and screen hierarchy in shipping apps.
+
+> **Token-Saving Scope Rule:** Run this gate **only** for new designs, major visual direction resets, or design-language switches. **Skip** web research on minor incremental revisions (`v1 -> v2` spacing, color, copy, or polish tweaks in Workflow B) unless the user explicitly asks for fresh inspiration.
+
 ### Step 1 — Pre-Canvas Gate (`DESIGN_BRIEF.md`)
 
-On any **new** app, website, or multi-screen product, **STOP before drawing the first layer** and present a concise 5–10 line brief (optionally written to `DESIGN_BRIEF.md` in the workspace):
+On any **new** app, website, or multi-screen product, **STOP before drawing the first layer** and present a concise brief (written to `DESIGN_BRIEF.md` in the workspace when appropriate):
 
 - **Product & Audience:** 1-line Design Read (domain, audience, vibe).
 - **Screens & Core Flow:** Ordered list of screens to build.
-- **Target Viewport:** Primary frame dimensions (e.g., `390 x 844` mobile, `1440 x 900` desktop).
-- **Design Language:** Selected company preset from `design-languages/*.md` (loaded on demand only if requested) or custom grounded system.
+- **Target Viewport:** Primary frame dimensions (e.g., `390 x 844` iOS, `412 x 915` Android, `1440 x 900` WinUI 3/desktop).
+- **Design Language:** Selected company preset from `design-languages/*.md` (loaded on demand only if requested) or custom grounded system. *(Available presets: `apple-hig`, `google-material-3`, `ibm-carbon`, `microsoft-fluent-2`, `samsung-one-ui` — check `design-languages/` for any extras.)*
 - **Surface Intent Mode:** `Operate` | `Persuade` | `Read` | `Experience`.
 - **Business-Type Aesthetic Fit:** Confirm calm/tactile vs. software/pro-tool visual posture.
 - **Optional Steering Dials:** `DESIGN_VARIANCE` (1–10), `VISUAL_DENSITY` (1–10), `MOTION_INTENSITY` (1–10, recorded for Phase 2 `/figcraft-to-code` handoff).
 - **Typography & Fallbacks:** Primary font + FigCraft bundled OFL fallback (`Inter`, `Roboto`, `Noto Sans`).
+- **Inspiration & Platform Fidelity Notes (Required):**
+  - 3–5 concrete visual takeaways distilled from Step 0 (exact native hardware/window chrome, surface material/depth treatment, authentic typography weights, and domain-specific layout idioms — plus key anti-patterns to avoid).
+  - Sources consulted (2–3 official doc / real-world showcase references).
 
-**Wait for explicit user sign-off on the brief before mutating the FigCraft canvas.**
+**Wait for explicit user sign-off on `DESIGN_BRIEF.md` before mutating a single node on the FigCraft canvas.**
 
 ### Step 2 — Build `00 - Design System` First
 
@@ -68,8 +80,13 @@ On any **new** app, website, or multi-screen product, **STOP before drawing the 
 
 ## Workflow B — Iterative Revisions (`v2`, `v3`...)
 
-1. Execute the **Hard Prerequisite** above first (duplicate artboard -> add on-canvas changelog note -> prune >3 versions to `99 - Archive`).
-2. Inspect **only** the target frame ID (`get_node`) rather than dumping the entire document.
-3. Apply all requested edits in **one bounded batched pass** (`batch` / `command.batch`).
-4. Save (`file.saveVersion` on major pivots + `file.save`) and report the updated frame IDs and changelog summary to the user.
-5. **No Unsolicited Renders:** Never run `screenshot` or `figcraft-cli render` during live edits unless the user explicitly asks for *"render preview"* or *"visual check"*.
+1. **Skip Web Research on Minor Edits:** Do **not** run Step 0 web searches for incremental `v1 -> v2` spacing, color, copy, or alignment tweaks unless the user explicitly requests fresh inspiration or switches design language.
+2. Execute the **Hard Prerequisite** above first (duplicate artboard -> add on-canvas changelog note -> prune >3 versions to `99 - Archive`).
+3. Inspect **only** the target frame ID (`get_node`) rather than dumping the entire document.
+4. Apply all requested edits in **one bounded batched pass** (`batch` / `command.batch`).
+5. Save (`file.saveVersion` on major pivots + `file.save`) and report the updated frame IDs and changelog summary to the user.
+6. **No Unsolicited Renders:** Never run `screenshot` or `figcraft-cli render` during live edits unless the user explicitly asks for *"render preview"* or *"visual check"*.
+
+---
+
+**Next-Step Hint (End of Completed Pass):** After saving a completed design pass, append a single line: *"Next step: run `/design-states`, `/design-rtl`, `/design-prototype`, or `/design-audit` when ready—or `/figcraft-help` for all commands and presets."*

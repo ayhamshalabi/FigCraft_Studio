@@ -104,25 +104,25 @@ Portable reference templates (using explicit `<USER_HOME>` and `<PROJECTS_ROOT>`
 | Skill | Trigger | Purpose |
 | :--- | :--- | :--- |
 | `/figcraft-setup` | Setup / Troubleshooting | Cross-OS `figcraft-cli` detection, `PATH` guidance, MCP config verification, and live-window checklist. |
-| `/design-explore` | Manual (`/design-explore`) | Generates 2–3 distinct A/B visual directions side-by-side before committing to a full build. |
-| `/design-ui` | Core UI Design (`/design-ui`) | Iterative screen creation and non-destructive `v1 -> v2` revisions backed by `00 - Design System`. |
+| `/design-explore` | Manual (`/design-explore`) | Runs a Pre-Brief Web Research Gate, then generates 2–3 distinct A/B visual directions side-by-side before committing to a full build. |
+| `/design-ui` | Core UI Design (`/design-ui`) | Pre-Brief Web Research Gate + `DESIGN_BRIEF.md` sign-off on new builds, then iterative non-destructive `v1 -> v2` revisions backed by `00 - Design System`. |
 | `/design-states` | Manual (`/design-states`) | Generates Loading (Skeleton), Empty, Error, and Long-Text Overflow state frames beside a target screen. |
 | `/design-rtl` | Manual (`/design-rtl`) | Dormant on LTR prompts; creates mirrored RTL copies with native RTL text direction and logical-property notes. |
 | `/design-responsive` | Manual (`/design-responsive`) | Adapts a source screen into Mobile, Tablet, and Desktop variants tagged with `responsive.set`. |
 | `/design-prototype` | Manual (`/design-prototype`) | Wires clickable screen-to-screen flows, transitions, overlays, and back actions directly in FigCraft. |
-| `/design-audit` | Manual (`/design-audit`) | Zero-vision-token JSON audit covering fonts, layers, token bindings, Auto Layout, WCAG contrast, and anti-slop craft. |
+| `/design-audit` | Manual (`/design-audit`) | Zero-vision-token JSON audit covering fonts, layers, token bindings, Auto Layout, WCAG contrast, anti-slop craft, and Platform Fidelity / cross-platform leak checks. |
 | `/design-tokens-sync` | Manual (`/design-tokens-sync`) | Bidirectional sync between `00 - Design System` variables and W3C DTCG `tokens.json`, CSS, Tailwind v4, Dart, or Uno. |
 | `/figcraft-to-code` | Phase 2 (`/figcraft-to-code`) | Fresh-chat handoff exporting approved designs, DTCG tokens, Code Connect mappings, and assets into production code. |
 
 ---
 
-## Built-In Company Design Languages (On-Demand)
+## Built-In Company Design Languages (On-Demand Native Platform Anatomy)
 
-Loaded **only** when explicitly requested so unused specifications consume zero context tokens:
+Loaded **only** when explicitly requested so unused specifications consume zero context tokens. Each preset specifies native hardware/window chrome, signature materials & depth, typography weights, component idioms, and a strict Anti-Patterns / Never Mix checklist:
 
-- **Google Material 3 (Material You)** — [`design-languages/google-material-3.md`](design-languages/google-material-3.md)
-- **Apple Human Interface Guidelines (HIG)** — [`design-languages/apple-hig.md`](design-languages/apple-hig.md)
-- **Samsung One UI** — [`design-languages/samsung-one-ui.md`](design-languages/samsung-one-ui.md)
+- **Google Material 3 Expressive (Material You)** — [`design-languages/google-material-3.md`](design-languages/google-material-3.md)
+- **Apple Human Interface Guidelines (HIG / Liquid Glass)** — [`design-languages/apple-hig.md`](design-languages/apple-hig.md)
+- **Samsung One UI (7 / 8)** — [`design-languages/samsung-one-ui.md`](design-languages/samsung-one-ui.md)
 - **Microsoft Fluent 2 (WinUI 3 & Fluent UI React v9)** — [`design-languages/microsoft-fluent-2.md`](design-languages/microsoft-fluent-2.md)
 - **IBM Carbon Design System (v11)** — [`design-languages/ibm-carbon.md`](design-languages/ibm-carbon.md)
 

@@ -1,84 +1,64 @@
-# Microsoft Fluent 2 (WinUI 3 & Fluent UI React v9) — Design Language Preset
+# Microsoft Fluent 2 (WinUI 3 & Fluent UI React v9) — Native Platform Anatomy
 
-Load this preset **only** when the user explicitly requests Microsoft Fluent 2 / Windows 11 / WinUI 3 / Fluent UI React v9 styling.
-
----
-
-## 1. Layout & Grid Rules
-
-- **Base Grid:** `4px` micro-grid and `8px` structural rhythm.
-- **Density Modes:**
-  - `Standard` (Default desktop/web): `32px` standard inputs/buttons, `40px` nav items, `16–24px` page padding, `12–16px` card spacing.
-  - `Compact` (Data-dense productivity/WinUI tools): `24–28px` controls, `32px` table rows, `8–12px` gaps.
-  - `Touch / Comfortable`: `40–44px` controls for touch-capable Windows tablets.
-- **Common Viewports:**
-  - Desktop App (WinUI 3 / Web): `1280 x 800` or `1440 x 900` — collapsible `NavigationView` left pane (`240–280px` expanded, `48px` compact icon rail) + content surface.
-  - Responsive Web (Fluent React v9): 12-column grid with `24px` margins and `16px` gutters.
+Load this preset **only** when the user explicitly requests Microsoft Fluent 2 / Windows 11 / WinUI 3 / Fluent UI React v9 styling.  
+**Official Reference:** `fluent2.microsoft.design` & `learn.microsoft.com/windows/apps/design/` (WinUI 3, Mica/Acrylic, Title Bar, NavigationView, Typography).
 
 ---
 
-## 2. Typography Scale & Cross-OS Fallback Fonts
+## 1. Native Chrome & Hardware Framing
 
-- **Primary Font Family:** `Segoe UI Variable` (`Display`, `Text`, `Small` optical sizes) when installed on Windows; metric-compatible open-source fallback **`Inter`** (bundled OFL in FigCraft) on macOS/Linux. Monospace: `Cascadia Mono` -> **`Liberation Mono`**.
-- **Font-Conflict Precedence:** `Segoe UI Variable` and its cross-OS fallback `Inter` take strict precedence over generic font bans.
-- **Fluent 2 Type Ramp (Size / Line-Height / Weight):**
-  - `Display`: `68 / 92` Semibold
-  - `Large Title`: `40 / 52` Semibold
-  - `Title 1`: `28 / 36` Semibold
-  - `Title 2`: `24 / 32` Semibold
-  - `Title 3`: `20 / 28` Semibold
-  - `Subtitle 1`: `20 / 26` Semibold
-  - `Subtitle 2`: `16 / 22` Semibold
-  - `Body 1 Strong`: `14 / 20` Semibold
-  - `Body 1`: `14 / 20` Regular (primary UI body copy)
-  - `Body 2`: `16 / 22` Regular
-  - `Caption 1`: `12 / 16` Regular (labels, secondary metadata)
-  - `Caption 2`: `10 / 14` Regular
+- **Windows 11 Desktop Window (`1280 x 800` or `1440 x 900`, `8px` rounded outer window frame):**
+  - **Integrated Title Bar (`AppWindowTitleBar`, `32px` standard or `48px` tall with search/tabs):** Left-aligned app icon (`16px`) + app title (`Caption 12px` Regular) + optional Back button (`32px`) & `NavigationView` hamburger toggle (`40px`); optional centered `AutoSuggestBox` search (`32px` height); **strictly right-aligned Windows 11 caption controls** (`46 x 32px` each): Minimize (`─`), Maximize/Restore (`□`), Close (`✕`, turns `#C42B1C` red on hover).
+  - **NavigationView Left Pane:** Collapsible `240–280px` expanded sidebar (or `48px` compact icon rail) seamlessly sharing the window's Mica backdrop; top hamburger toggle, grouped destinations, optional bottom `Settings` footer item.
+  - **Content Layer:** Crisp elevated inner workspace (`LayerFillColorDefault`) inset with `8px` top-left corner radius against the Mica frame.
+- **Fluent UI React v9 (Web):** 12-column responsive grid (`24px` margins, `16px` gutters), calm top Suite/App header + collapsible left rail without OS caption buttons when explicitly designing a browser web app.
+- **Density Modes & Grid (`4px` micro / `8px` structural):**
+  - `Standard` (Default): `32px` controls, `40px` nav items, `16–24px` page padding, `12–16px` card spacing.
+  - `Compact` (Data-dense tools): `24–28px` controls, `32px` table rows, `8–12px` gaps.
+  - `Touch`: `40–44px` controls for Windows tablets.
 
 ---
 
-## 3. Color, Materials & Surface Token Structure
+## 2. Signature Materials, Surfaces & Depth
 
-Organize `00 - Design System` color variables using Fluent 2 neutral + brand roles:
-
-- **Layered Surfaces (Mica & Acrylic Representation):**
-  - `colorNeutralBackground3` / `micaBase` (window chrome / navigation shell — calm subtly tinted neutral backdrop).
-  - `colorNeutralBackground2` (grouped page sections / secondary canvas).
-  - `colorNeutralBackground1` (primary elevated content cards, list surfaces, panels).
-  - `acrylicSurface` (transient popovers, flyouts, context menus — translucent fill `78–85%` opacity + subtle backdrop blur + crisp 1px border).
-- **Subtle 1px Strokes (Signature Fluent 2 Craft):**
-  - `colorNeutralStroke2` (subtle card & container borders, `1px`).
-  - `colorNeutralStroke1` (interactive control borders: inputs, secondary buttons, `1px`).
-  - `colorNeutralStrokeAccessible` (high-contrast control outlines for checkboxes/radios).
-- **Foregrounds & Brand:** `colorNeutralForeground1`, `colorNeutralForeground2`, `colorNeutralForeground3`; `colorBrandBackground` (e.g., `#0F6CBD` light / `#479EF5` dark), `colorBrandForeground1`; semantic `statusSuccess`, `statusWarning`, `statusDanger`.
-- **Elevation Shadows:** Layered ambient + key shadows (`shadow2` cards, `shadow4` raised controls, `shadow8` tooltips, `shadow16` flyouts/menus, `shadow64` modal dialogs) always paired with a crisp `1px` border.
+- **Mica vs. Acrylic Layering:**
+  - **Mica (`micaBase` / `colorNeutralBackground3`):** Long-lived primary window & `NavigationView` backdrop — calm, subtly wallpaper-tinted neutral surface (`#F3F3F3` light / `#202020` dark).
+  - **Card Layer (`colorNeutralBackground1`):** Elevated primary content cards and settings expander rows (`#FFFFFF` light / `#2B2B2B`–`#2E2E2E` dark) resting cleanly over Mica.
+  - **Acrylic (`acrylicSurface`):** Strictly reserved for **transient** surfaces (flyouts, context menus, popovers, command palettes) — `78–85%` translucent fill + backdrop blur + crisp `1px` border.
+- **Signature `1px` Elevation Strokes:** Every card, input, secondary button, and flyout carries a precise low-opacity `1px` hairline border (`colorNeutralStroke2` for cards: `rgba(0,0,0,0.06)` light / `rgba(255,255,255,0.08)` dark; `colorNeutralStroke1` for controls) paired with restrained ambient + key shadows (`shadow2` cards, `shadow4` raised controls, `shadow16` flyouts, `shadow64` modals).
+- **Brand & Semantics (`00 - Design System`, Light + Dark):**
+  - **Light:** Mica `#F3F3F3`, Secondary `#F9F9F9`, Card `#FFFFFF`, Foreground1 `#242424`, Foreground2 `#616161`, Brand `#0F6CBD`.
+  - **Dark:** Mica `#202020`, Secondary `#272727`, Card `#2B2B2B`, Foreground1 `#FFFFFF`, Foreground2 `#D6D6D6`, Brand `#479EF5`.
+  - Semantics: `statusSuccess`, `statusWarning`, `statusDanger`.
 
 ---
 
-## 4. Corner Radii
+## 3. Typography Weights, Scale & Cross-OS Fallbacks
 
-- `None`: `0px` (full-bleed app edges, sharp dividers)
-- `Small`: `2px` (checkboxes, subtle badges)
-- `Medium`: `4px` (standard buttons, inputs, nav items, dropdowns, compact controls)
-- `Large`: `6px` (secondary callouts)
-- `XLarge`: `8px` (cards, flyouts, dialogs, main content panels, Windows 11 rounded corners)
-- `Circular`: `9999px` (avatars, status badges, toggle thumbs, pill tags)
+- **Font Family:** `Segoe UI Variable` (`Display`, `Text`, `Small` optical sizes) on Windows; metric-compatible bundled OFL fallback **`Inter`** on macOS/Linux (`Cascadia Mono` -> **`Liberation Mono`**). **Font-Conflict Precedence:** `Segoe UI Variable` / `Inter` always override generic font bans.
+- **Fluent 2 / Windows Type Ramp (Restrained Semibold Headings + Crisp Regular Body):**
+  - `Display`: `68 / 92` Semibold | `Large Title`: `40 / 52` Semibold | `Title 1`: `28 / 36` Semibold | `Title 2`: `24 / 32` Semibold | `Subtitle`: `20 / 28` Semibold | `Body Large`: `18 / 24` Regular | `Body Strong`: `14 / 20` Semibold | `Body` (primary UI copy): `14 / 20` Regular | `Caption 1`: `12 / 16` Regular | `Caption 2`: `10 / 14` Regular.
 
 ---
 
-## 5. Component Patterns
+## 4. Iconography, Shapes & Component Idioms
 
-- **NavigationView / Left Rail:** `48px` icon rail or `260px` expanded sidebar over Mica base; active item has a subtle pill/rounded background (`4px` radius) plus a `3 x 16px` vertical brand-accent indicator bar on the leading edge.
-- **Buttons (`32px` standard height, `4px` radius):** Primary (`colorBrandBackground` + white text), Secondary (`colorNeutralBackground1` + `1px` stroke), Subtle (transparent rest state), Transparent.
-- **Text Inputs & Comboboxes:** `32px` height, `4px` radius, `1px` `colorNeutralStroke1` border with a stronger `2px` bottom accent border (`colorBrandBackground`) on active/focus states.
-- **Cards & Settings Expander Rows:** `8px` radius, `colorNeutralBackground1`, `1px` `colorNeutralStroke2` stroke, `shadow2`; avoid nested cards inside cards.
-- **CommandBar / Toolbar:** Horizontal `40px` utility bar with `16px` icon + `14px` label actions, vertical divider hairlines between logical groups, and overflow `...` menu.
+- **Fluent System Icons:** `16px` (inline/buttons/tree) and `20px` (nav/toolbar), crisp rounded-cap `1.5px` stroke (`Regular` at rest, `Filled` on active navigation or toggle state).
+- **Restrained Corner Radii:** `2px` (checkboxes/badges) | `4px` (buttons, inputs, nav items, dropdowns) | `8px` (cards, flyouts, dialogs, outer Win11 window) | `9999px` (avatars, toggle tracks, status pills).
+- **Native WinUI 3 Controls:**
+  - **NavigationView Active Indicator:** Subtle tinted `4px`-radius row fill + signature **`3 x 16px` vertical brand-accent indicator bar** on the leading edge.
+  - **Buttons (`32px` height, `4px` radius):** Accent Primary (`colorBrandBackground` + white text), Standard Secondary (`colorNeutralBackground1` + `1px` elevation stroke with slightly stronger bottom bevel), Subtle (transparent at rest).
+  - **Inputs & Comboboxes (`32px`, `4px` radius):** `1px` `colorNeutralStroke1` border + stronger bottom edge (`2px` brand-accent bottom bar on focus).
+  - **Settings Expander / Card Rows:** `8px` radius, `colorNeutralBackground1`, `1px` stroke, leading `20px` icon, title + muted subtitle, trailing toggle/dropdown/chevron.
+  - **CommandBar:** `40px` horizontal toolbar with `16px` icon + `14px` label actions, vertical `1px` group dividers, and `...` overflow.
+  - **Toggle Switch:** `40 x 20px` pill with `1px` outline when off, brand fill when on, paired with `"On"` / `"Off"` text label when appropriate.
 
 ---
 
-## 6. Light & Dark Mode Conventions
+## 5. Anti-Patterns / Never Mix Checklist
 
-- Maintain `Light` and `Dark` modes in `00 - Design System` variables.
-- **Light Mode:** Window/Mica backdrop `#F3F3F3`–`#F5F5F5`, primary card surface `#FFFFFF`, primary text `#242424`, secondary text `#616161`, subtle card stroke `rgba(0,0,0,0.06)`, brand accent `#0F6CBD`.
-- **Dark Mode:** Window/Mica backdrop `#202020`, secondary layer `#272727`, primary card surface `#2B2B2B`–`#2E2E2E`, primary text `#FFFFFF`, secondary text `#D6D6D6`, subtle card stroke `rgba(255,255,255,0.08)`, brand accent `#479EF5`.
-- Verify `>= 4.5:1` contrast for all body/caption text and `>= 3:1` for control outlines via `inspect.contrast`.
+- **NEVER** omit the Windows 11 title bar and right-aligned Minimize/Maximize/Close caption buttons on a WinUI 3 desktop screen.
+- **NEVER** use macOS traffic-light window controls (`red/yellow/green` circles on the left) or iOS/Android mobile bottom tab bars on a Windows 11 desktop app.
+- **NEVER** use oversized `24–32px` mobile pill buttons or `26px` rounded consumer cards (Fluent 2 controls are `4px` radius, cards are `8px` radius).
+- **NEVER** apply heavy Acrylic blur to permanent full-page content surfaces (use calm Mica for shell/backdrop and solid elevated cards with `1px` strokes for content).
+- **NEVER** nest cards inside cards or omit the `1px` hairline border that defines Fluent 2 surface separation.

@@ -15,7 +15,18 @@ Generate **2 to 3 genuinely distinct visual directions** side-by-side on a singl
 
 ---
 
-## Step 1 — Parse Steering Inputs & 1-Line Design Read
+## Step 0 — Mandatory Pre-Brief Web Research Gate (New Directions Only)
+
+Before drafting directions or touching the canvas for any **new** visual exploration — **even when the user explicitly requests or compares company design languages** (Apple HIG, Material 3, Fluent 2, Samsung One UI, IBM Carbon) — run **2–3 targeted web searches**:
+
+1. **Current Official Spec Check:** Verify the latest official guidelines and native component anatomy for each requested design language to avoid drift from local `design-languages/*.md` presets.
+2. **Real-World Domain Inspiration:** Search for real-world visual inspiration for the exact app domain on the target platform(s) (e.g., native iOS Weather, Pixel Weather, Windows 11 native apps, Mobbin, official showcases) so every direction feels genuinely native and grounded in shipping design craft.
+
+> **Token-Saving Scope Rule:** Skip web searches on minor incremental `v1 -> v2` exploration polish (spacing/color/copy tweaks) unless the user explicitly asks for fresh inspiration or switches design language.
+
+---
+
+## Step 1 — Parse Steering Inputs, 1-Line Design Read & Brief Check
 
 Before creating any nodes, capture:
 
@@ -31,7 +42,7 @@ Before creating any nodes, capture:
 5. **Optional Quick Steering Cues (Impeccable):** Accept single-word adjustments from the user such as `bolder`, `quieter`, `distill`, or `critique`.
 6. **Optional Design Language Contrast:** If the user asks to compare company ecosystems (e.g., Apple HIG vs. Material 3 vs. Samsung One UI), read **only** the requested files from `design-languages/*.md` on demand.
 
-Output a **1-line Design Read** plus a 3-bullet summary of the 2–3 contrasting directions (Direction A, Direction B, optional Direction C).
+Output a **1-line Design Read**, a 3-bullet summary of the 2–3 contrasting directions (Direction A, Direction B, optional Direction C), and a compact **"Inspiration & Platform Fidelity Notes"** block (3–5 concrete visual takeaways covering native chrome, surface materials, typography weights, and domain idioms + the 2–3 sources consulted — recorded in `DESIGN_BRIEF.md` when present) so the user can verify the direction before a single node is created.
 
 ---
 

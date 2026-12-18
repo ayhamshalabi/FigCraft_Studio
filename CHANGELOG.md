@@ -4,6 +4,18 @@ All notable changes to `figcraft-studio` are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.0] - 2026-12-18
+
+### Changed & Added
+
+- **Native Platform Anatomy Overhaul (`design-languages/*.md`):**
+  - Rebuilt all 5 on-demand presets against latest official docs — Apple HIG (Liquid Glass & SF Symbols), Google Material 3 Expressive (tonal containers, 30-style type ramp, expanded shape library, Android chrome), Microsoft Fluent 2 / WinUI 3 (Windows 11 `AppWindowTitleBar`, `NavigationView`, Mica/Acrylic, `1px` elevation strokes), Samsung One UI 7/8 (Viewing vs. Interaction areas, Squircle geometry, Now Bar), and IBM Carbon v11 (`UI Shell`, 4 inline themes, layer tokens, `0px` sharpness) — each with Native Chrome & Hardware Framing, Materials/Depth, Typography Weights, Iconography/Component Idioms, and an explicit Anti-Patterns / Never Mix checklist.
+- **Mandatory Pre-Brief Web Research Gate (`/design-ui` & `/design-explore`):**
+  - Requires 2–3 targeted web searches before drafting `DESIGN_BRIEF.md` on every new design or visual direction (even when a company design language is explicitly requested), distilling 3–5 concrete visual takeaways + sources into an `"Inspiration & Platform Fidelity Notes"` block before touching the canvas.
+  - Token-saving scope rule skips web research on minor incremental `v1 -> v2` revisions unless fresh inspiration or a design-language switch is requested.
+- **Platform Fidelity & Anti-Pattern Audit Pass (`/design-audit`):**
+  - Added a JSON-first, zero-automatic-PNG-render audit pass (`Section C`) flagging cross-platform chrome leaks, surface-material drift, off-spec typography weights, and native control/geometry violations against the active design-language preset.
+
 ## [1.0.0] - 2026-12-18
 
 ### Added
