@@ -1,0 +1,35 @@
+# Build orchestration & local test artifacts
+BUILD_STATE.json
+tmp-selftest/
+*.figcraft
+*.figcraft-journal
+
+# OS & editor artifacts
+.DS_Store
+._*
+Thumbs.db
+Desktop.ini
+*.swp
+*.swo
+*~
+
+# Local environment & secret files
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*secret*
+*credentials*
+
+# Logs & temporary exports
+*.log
+tmp/
+.tmp/
+tokens.local.json
+
+# Language / tooling caches
+__pycache__/
+*.py[cod]
+.venv/
+node_modules/

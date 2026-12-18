@@ -1,0 +1,62 @@
+# Contributing to FigCraft Studio
+
+Thank you for helping improve `figcraft-studio`! Every contribution must preserve the plugin's core principles: **token efficiency**, **strict native FigCraft compatibility (`storytold/figcraft`)**, **cross-OS portability**, and **clean open-source licensing**.
+
+---
+
+## Core Contribution Rules
+
+1. **Target Native FigCraft Only:**
+   - All commands, MCP tool calls, and CLI examples must target **`storytold/figcraft`** (`figcraft-cli`).
+   - Verify every CLI flag and engine command against `figcraft-cli --help` and `figcraft-cli commands` before documenting it.
+   - Never add Figma REST API integrations, FigJam workarounds, or deprecated `--attach` / `--control` flags.
+2. **Preserve Token Efficiency:**
+   - Keep `rules/design-standards.md` concise—it is always loaded when the plugin is enabled.
+   - Optional skills must clearly state `"Manual trigger only (/<skill-name>)"` in their YAML frontmatter `description` so they do not auto-trigger unnecessarily.
+   - Never trigger unsolicited PNG screenshots or renders in Phase 1 canvas workflows.
+3. **Preserve Phase 1 vs. Phase 2 Isolation:**
+   - Canvas design rules (`rules/design-standards.md`, `skills/design-*/SKILL.md`) govern visual structure, layout, tokens, and auditing in FigCraft.
+   - Code-only CSS/spring/motion interaction engineering rules belong strictly in `skills/figcraft-to-code/SKILL.md`.
+4. **Cross-OS Portability (Enforced in CI):**
+   - Never commit hardcoded personal user-profile directories, drive-letter home paths, local environment files, or API/auth tokens.
+   - Use relative paths (`.`), standard environment variables (`${FIGCRAFT_CLI_PATH}`, `${FIGCRAFT_AGENT_ROOT}`, `%USERPROFILE%`, `$HOME`), and bundled OFL fallback fonts (`Inter`, `Roboto`, `Noto Sans`, `Liberation Mono`) whenever OS-locked fonts are referenced.
+5. **Open-Source Licensing & Attribution:**
+   - Only incorporate ideas or references from free, open-source sources with permissive licenses (MIT, Apache-2.0, BSD, OFL). Never integrate paid or subscription-gated SaaS UI tools.
+   - If you adapt guidelines from an open-source project, add complete attribution, copyright notice, and license/modification notices to `THIRD_PARTY_NOTICES.md` without removing existing notices.
+
+---
+
+## Adding a Company Design Language
+
+1. Create `design-languages/<vendor-system>.md` (lowercase kebab-case).
+2. Start with a clear on-demand loading note (`Load this preset only when the user explicitly requests ...`).
+3. Include concise, structured sections covering:
+   - Layout & grid rules
+   - Color roles & Light/Dark token conventions
+   - Typography ramp with metric-compatible bundled OFL fallback fonts
+   - Corner-radius & elevation/shape scale
+   - Component ergonomics & platform navigation conventions
+   - High-signal anti-patterns to avoid
+4. Register the new file in `plugin.json` (`designLanguages`), `manifests/platform-matrix.json`, and `README.md`.
+
+---
+
+## Adding or Updating a Skill
+
+1. Place each skill in `skills/<skill-name>/SKILL.md`.
+2. Include valid YAML frontmatter with `name` (matching the directory name) and a crisp `description` specifying exact trigger conditions and non-trigger boundaries.
+3. Register new skills in `plugin.json` (`skills`) and document them in `README.md`.
+4. Prefer batched mutations (`batch` / `command.batch`), scoped reads (`get_node`), and non-destructive versioning (`v1 -> v2` + `file.saveVersion`).
+
+---
+
+## Pre-PR Verification Checklist
+
+Before submitting a pull request, confirm:
+
+- [ ] All `.json` files parse cleanly (`plugin.json`, `mcp_config.json`, `manifests/*.json`).
+- [ ] Every skill in `skills/*/SKILL.md` has valid YAML frontmatter (`name`, `description`).
+- [ ] Every path listed in `plugin.json` exists on disk.
+- [ ] No hardcoded personal paths, usernames, `.figcraft` scratch files, or secrets appear in tracked files.
+- [ ] `THIRD_PARTY_NOTICES.md` remains intact and up to date.
+- [ ] GitHub Actions workflow `.github/workflows/validate-plugin.yml` passes cleanly.

@@ -1,0 +1,59 @@
+---
+name: design-audit
+description: >-
+  Manual trigger only (/design-audit). Runs a zero-vision-token JSON audit of a
+  FigCraft file or target screen flagging technical defects (missing fonts,
+  unnamed layers, hardcoded hex colors, broken Auto Layout, WCAG contrast,
+  design-language drift) and distilled Impeccable/Taste anti-slop defects.
+  Invoke only when the user explicitly runs /design-audit or asks to audit or
+  critique a FigCraft design; do not auto-trigger during normal builds.
+---
+
+# Design Audit (`/design-audit`)
+
+Perform a fast, **zero-vision-token** structured audit of a FigCraft document or specific version frames using native CLI/MCP inspection—never running PNG renders unless the user explicitly asks for a visual check.
+
+---
+
+## Step 1 — Scoped Data Gathering (Zero Vision Tokens)
+
+1. Identify the target scope (selected frames, specific version frames on the active page, or `.figcraft` file path). **Never inspect `99 - Archive`** unless the user explicitly asks.
+2. Run verified programmatic inspections:
+   - `figcraft-cli info --json <FILE>` (page list, node counts, top-level frames, style/variable counts).
+   - `design.audit` (`{scope: "page" | "selection", ids?: [...], preset: "recommended" | "strict" | "accessibility"}`) — FigCraft's native static audit.
+   - `file.fontReport` (`{}`) — detect missing/unavailable font families across all text layers.
+   - `inspect.contrast` (`{id}`) on key text, button labels, badges, and input outlines across both `Light` and `Dark` variable modes.
+   - Scoped `get_node` reads on the top-level target frame IDs only (avoiding >10 KiB whole-document dumps).
+
+---
+
+## Step 2 — Evaluate Both Defect Categories
+
+Organize findings across the **5 structured dimensions** (Accessibility, Theming/Tokens, Layout/Responsive, Craft/Anti-Slop, Design-Language Parity):
+
+### A. Technical Defects
+1. **Missing Fonts & Parity:** Unavailable font families reported by `file.fontReport` without documented bundled OFL fallbacks (`Inter`, `Roboto`, `Noto Sans`, `Noto Sans Arabic`). Confirm Font-Conflict Precedence Rule is respected.
+2. **Unnamed / Generic Layers:** Default layer names (`Frame 42`, `Rectangle 7`, `Group 3`) instead of semantic paths (`Header/NavBar`, `Card/OrderRow`).
+3. **Hardcoded Hex Colors & Unbound Tokens:** Raw hex fills/strokes or literal spacing/radius numbers bypassing `00 - Design System` variables (`token.hardcoded-color`, `token.hardcoded-number`) or breaking Light/Dark mode switching.
+4. **Broken Auto Layout & Grid Drift:** Manual absolute positioning inside structural lists/headers/cards, fixed widths clipping text, or off-grid spacing (`spacing.off-grid` — ensure `design.configure` sets `grid: 4` when using a 4px sub-grid alongside an 8px base grid).
+5. **WCAG Contrast Failures:** Text below `4.5:1` (normal) / `3.0:1` (large >= 18pt or 14pt bold), or UI controls/borders below `3.0:1` as reported by `inspect.contrast`.
+6. **Design-Language Drift:** If a preset from `design-languages/*.md` was chosen (e.g., Material 3, Apple HIG, One UI, Fluent 2, Carbon), flag deviations in radii, shell height, typography scale, or surface layering.
+
+### B. Distilled Impeccable & Taste Skill Anti-Slop Defects
+1. **Nested Card-in-Card Clutter:** Boxes inside boxes inside boxes instead of clean typographic grouping or stepped flat surfaces.
+2. **Skipped Heading Levels:** Jumping heading hierarchy (`H1` -> `H3` without `H2`) or unclear focal point.
+3. **Generic 3-Equal-Card Monotony:** Lazy identical 3-column icon+heading+paragraph card rows where asymmetric hierarchy, lists, or primary/secondary splits fit the data better.
+4. **Overcrowded Density & Kicker Clutter:** Excessive eyebrow/kicker pills above every title, gradient text on headers, one-sided colored accent bars pasted onto rounded cards, emoji used as UI icons, or Lila Rule default AI-purple glow.
+5. **Shape Consistency Lock Breaks:** Mixing inconsistent corner radii across sibling cards, buttons, or inputs.
+6. **Business-Type Aesthetic Mismatch:** E.g., dark glassmorphism or neon accents applied to a calm cafe, bakery, clinic, or local service app instead of grounded flat surfaces and sharp typography.
+7. **Placeholder Copy:** Any Lorem Ipsum, `"Title here"`, or `"Card 1"` text.
+
+---
+
+## Step 3 — Audit Report & Optional Bounded Fix Pass
+
+1. Present a concise, severity-ranked table (`High` / `Medium` / `Low`) with exact **Node ID**, **Category**, **Issue**, and **Recommended Fix**.
+2. Ask if the user wants a **single bounded remediation pass**:
+   - If approved, follow the **Hard Prerequisite** first (duplicate `vN` -> `vN+1` + add on-canvas changelog note + prune >3 versions to `99 - Archive`).
+   - Run `design.fix` (`{ids: [...]}`) for auto-fixable findings plus one batched `command.batch` call for structural/token fixes.
+   - Re-run `design.audit` on the new version to confirm score improvement and save (`file.save`).

@@ -1,0 +1,77 @@
+# FigCraft Studio — Global Design Standards
+
+These rules govern all UI/UX design work executed in native FigCraft (`storytold/figcraft`) via `figcraft-cli` MCP (`figcraft-window` primary, `figcraft-headless` secondary). They apply to every canvas creation and revision session while `figcraft-studio` is enabled.
+
+---
+
+## 1. Hard Prerequisite — Non-Destructive Version Copying
+
+Before mutating any existing design or screen requested by the user:
+
+1. **Duplicate First (`v1` -> `v2` -> `v3`...):** Step 1 before any edit is duplicating the current version artboard/page inside the same `.figcraft` document (`edit.duplicate`, `frame.addBeside`, or `page.duplicate`). Leave every prior version completely untouched so the user can compare revisions side-by-side.
+2. **On-Canvas Changelog Note:** Place a compact changelog note frame directly above the new version artboard summarizing the version number, date/pass, and bullet list of what changed from the previous version.
+3. **Hybrid Milestone Snapshots:** Before major layout pivots, structural refactors, or handoff readiness, call `file.saveVersion` (`{name, description}`) to record a named snapshot in FigCraft's native version history (enabling `version.list` and `version.compare`).
+
+---
+
+## 2. `99 - Archive` Pruning Rule
+
+- Keep only the **2 to 3 most recent versions** on the active working page so the canvas stays fast and uncluttered.
+- When a 4th version is created, move the oldest version(s) to a dedicated page named `99 - Archive` (create it via `page.add` if absent).
+- **Strict Read Ban:** You are **explicitly forbidden** from reading, traversing, auditing, or inspecting any node inside `99 - Archive` unless the user explicitly asks to inspect or restore an archived version.
+
+---
+
+## 3. `00 - Design System` First
+
+Before constructing any application or website screens:
+
+1. Create or verify the `00 - Design System` page first.
+2. Define structured variable collections (`variable.createCollection`, `variable.addMode`, `variable.create`) for:
+   - **Color tokens:** Light and Dark modes (surfaces, text/on-surface, primary/accent, borders/outlines, semantic status colors).
+   - **Typography scale:** Display, Headline, Title, Body, Label, and Caption text styles (`style.create`).
+   - **Spacing & Radius tokens:** Strict 8px base grid (4px sub-grid for micro-spacing/icon alignment) and a single documented corner-radius scale.
+3. Build reusable base components (`component.create`, `component.createSet`) on `00 - Design System` (buttons, inputs, cards, navigation bars, chips/badges, list rows) and instantiate them on screens instead of drawing detached one-off shapes.
+4. Load an on-demand preset from `design-languages/*.md` **only** when the user requests a specific company design language (Google Material 3, Apple HIG, Samsung One UI, Microsoft Fluent 2, or IBM Carbon).
+
+---
+
+## 4. Token-Saving & Bounded-Polish Discipline
+
+- **Batch Mutations:** Always group multi-layer creations and property edits into a single `batch` MCP tool call (or `command.batch` engine command) rather than issuing chatty single-layer tool calls.
+- **Save Discipline:** Call `file.saveVersion` before major layout pivots and call `file.save` / `file.saveAs` before declaring any design task finished.
+- **Scoped Reads Only:** Track top-level frame IDs and inspect targeted subtrees (`get_node` / scoped `inspect_document`). Avoid whole-document tree dumps (>10 KiB) when only a single screen or component is being edited.
+- **Bounded Passes:** Fix layout, alignment, spacing, or contrast defects in **one batched pass** rather than open-ended micro-tweak loops. Stop once the defect list is resolved and let the user inspect live in the FigCraft window.
+- **Negative Rule — No Unsolicited Visual Renders:** Never invoke `screenshot` or `figcraft-cli render` PNG generation during live conversational edits. The user's eyes in the live FigCraft desktop window replace expensive vision verification loops. Only render an image if the user explicitly writes a trigger such as *"render preview"* or *"visual check"*.
+
+---
+
+## 5. Anti-Slop Art Direction & Business-Type Matching
+
+- **1-Line Design Read:** Before drawing a new screen, state a concise 1-line Design Read identifying the screen type, audience, surface intent mode, and aesthetic family.
+- **Surface Intent Mode:** Classify every screen into one primary job before laying out content:
+  - `Operate` — apps, dashboards, productivity tools, settings (scanability, hierarchy, and native ergonomics first).
+  - `Persuade` — landing pages, pricing, onboarding conversion (focused narrative, clear primary CTA).
+  - `Read` — documentation, articles, long-form content (comfortable line length, strong typographic rhythm).
+  - `Experience` — portfolios, galleries, editorial showcases (visual pacing, generous negative space).
+- **Business-Type Matching:**
+  - Cafes, restaurants, retail shops, studios, hospitality, clinics, and everyday physical services MUST stay calm and grounded: clean imagery/photo zones, flat tactile color surfaces, warm or neutral backgrounds, and crisp typography.
+  - Reserve dark glassmorphism, neon glows, heavy dark-mode backdrops, or shader-inspired accents strictly for software, developer tools, creative pro tools, or gaming apps—unless the user explicitly asks for them.
+- **Anti-Slop Bans (Hard Prohibitions):**
+  - No nested card-in-card clutter.
+  - No lazy 3-equal-card default rows when content hierarchy or importance actually differs.
+  - No repetitive icon + heading + paragraph card grids where a tighter list, table, or asymmetric layout fits better.
+  - No decorative kicker/eyebrow pill clutter above every heading, no gradient text on body/section headers, no one-sided colored accent bars pasted onto rounded cards, and no emoji used as UI icons.
+  - **Lila Rule:** No default AI-purple glow or gratuitous violet gradients unless purple is an explicit brand color.
+  - **Shape Consistency Lock:** Commit to one documented corner-radius scale per project; never mix arbitrary inconsistent radii across sibling controls.
+  - Never skip heading levels (`H1` -> `H3` without `H2`) or add ungrounded decorative fluff.
+
+---
+
+## 6. UI Quality, Cross-OS Font Parity & Font-Conflict Precedence Rule
+
+- **Realistic Domain Copy Only:** Zero Lorem Ipsum, zero `"Card Title 1"`, zero placeholder `"John Doe"` everywhere. Write concise, authentic copy matching the product domain.
+- **Semantic Layer Naming:** Every frame, group, and component must have a clear hierarchical name (`Header/NavBar`, `Card/DrinkItem`, `Button/PrimaryCTA`) — never leave default `Frame 42` or `Rectangle 7` names.
+- **Component-First & Auto Layout:** Apply Auto Layout (`layout.add`) to all structural containers (headers, stacks, cards, lists, button internals, modals) with explicit padding, gap, and resizing rules so screens resize cleanly without overlapping text.
+- **Cross-OS Font Parity:** Allow installed system fonts by default, and define metric-compatible open-source fallbacks from FigCraft's bundled OFL font set (`Inter`, `Roboto`, `Noto Sans`, `Noto Sans Arabic`, `Liberation Mono`) whenever OS-locked fonts (`SF Pro`, `Segoe UI Variable`, `SamsungOne`) are missing on the host machine. Run `file.fontReport` when auditing font availability.
+- **FONT-CONFLICT PRECEDENCE RULE (MANDATORY):** Explicit company design-language specifications (`design-languages/*.md`), user-requested fonts, and cross-OS metric-compatible fallbacks (`Inter`, `Roboto`, `Noto Sans`) **ALWAYS take strict precedence** over Taste Skill's legacy `Inter` font ban. All other Taste Skill rules—layout discipline, visual hierarchy, business-type matching, Shape Consistency Lock, and anti-slop bans—still apply in full even when `Inter`, `Roboto`, or `Noto Sans` is used.

@@ -1,0 +1,179 @@
+name: Validate FigCraft Studio Plugin
+
+on:
+  push:
+    branches: ["main", "master"]
+  pull_request:
+
+jobs:
+  validate:
+    name: Validate manifests, skills, and portability
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validate JSON files and plugin structure
+        run: |
+          python3 - <<'PY'
+          import json
+          import pathlib
+          import re
+          import sys
+
+          root = pathlib.Path(".")
+          errors = []
+
+          # 1. Validate every JSON file parses cleanly
+          json_files = sorted(p for p in root.rglob("*.json") if ".git" not in p.parts)
+          if not json_files:
+              errors.append("No JSON files found.")
+          for jf in json_files:
+              try:
+                  json.loads(jf.read_text(encoding="utf-8"))
+              except Exception as exc:
+                  errors.append(f"Invalid JSON in {jf}: {exc}")
+
+          # 2. Verify required repository & plugin files exist
+          required_files = [
+              "plugin.json",
+              "mcp_config.json",
+              "THIRD_PARTY_NOTICES.md",
+              "README.md",
+              "LICENSE",
+              "CHANGELOG.md",
+              "CONTRIBUTING.md",
+              "rules/design-standards.md",
+              "manifests/mcp.macos-linux.json",
+              "manifests/mcp.windows.json",
+              "manifests/platform-matrix.json",
+          ]
+          for rel in required_files:
+              if not (root / rel).is_file():
+                  errors.append(f"Missing required file: {rel}")
+
+          # 3. Validate plugin.json references and skill frontmatter
+          if (root / "plugin.json").is_file():
+              manifest = json.loads((root / "plugin.json").read_text(encoding="utf-8"))
+              for key in ("name", "version", "description", "mcpConfig", "rules", "skills"):
+                  if not manifest.get(key):
+                      errors.append(f"plugin.json missing required field: {key}")
+
+              mcp_ref = manifest.get("mcpConfig")
+              if mcp_ref and not (root / mcp_ref).is_file():
+                  errors.append(f"plugin.json mcpConfig target missing: {mcp_ref}")
+
+              for list_key in ("rules", "skills", "designLanguages"):
+                  for rel in manifest.get(list_key, []):
+                      if not (root / rel).is_file():
+                          errors.append(f"plugin.json {list_key} target missing: {rel}")
+
+          skill_files = sorted((root / "skills").glob("*/SKILL.md"))
+          if not skill_files:
+              errors.append("No skills/*/SKILL.md files found.")
+          for sf in skill_files:
+              text = sf.read_text(encoding="utf-8")
+              m = re.match(r"^---\r?\n(.*?)\r?\n---", text, re.S)
+              if not m:
+                  errors.append(f"Missing YAML frontmatter in {sf}")
+                  continue
+              fm = m.group(1)
+              if not re.search(r"^name:\s*\S+", fm, re.M):
+                  errors.append(f"Frontmatter missing 'name' in {sf}")
+              if not re.search(r"^description:\s*\S+", fm, re.M):
+                  errors.append(f"Frontmatter missing 'description' in {sf}")
+
+          design_langs = sorted((root / "design-languages").glob("*.md"))
+          if not design_langs:
+              errors.append("No design-languages/*.md files found.")
+
+          # 4. Confirm README links THIRD_PARTY_NOTICES.md
+          if (root / "README.md").is_file():
+              readme_text = (root / "README.md").read_text(encoding="utf-8")
+              if "THIRD_PARTY_NOTICES.md" not in readme_text:
+                  errors.append("README.md must reference THIRD_PARTY_NOTICES.md")
+
+          if errors:
+              print("Plugin validation failed:", file=sys.stderr)
+              for err in errors:
+                  print(f"  - {err}", file=sys.stderr)
+              sys.exit(1)
+
+          print(
+              f"Validated {len(json_files)} JSON files, {len(skill_files)} skills, "
+              f"and {len(design_langs)} design languages successfully."
+          )
+          PY
+
+      - name: Validate helper scripts syntax (if present)
+        run: |
+          python3 - <<'PY'
+          import pathlib
+          import py_compile
+          import subprocess
+          import sys
+
+          root = pathlib.Path(".")
+          py_files = [p for p in root.rglob("*.py") if ".git" not in p.parts]
+          sh_files = [p for p in root.rglob("*.sh") if ".git" not in p.parts]
+
+          for pf in py_files:
+              py_compile.compile(str(pf), doraise=True)
+
+          for sf in sh_files:
+              subprocess.run(["bash", "-n", str(sf)], check=True)
+
+          print(f"Syntax check passed ({len(py_files)} Python, {len(sh_files)} shell scripts).")
+          PY
+
+      - name: Portability and secret scan on tracked files
+        run: |
+          python3 - <<'PY'
+          import pathlib
+          import re
+          import subprocess
+          import sys
+
+          tracked = subprocess.check_output(["git", "ls-files"], text=True).splitlines()
+
+          # Constructed patterns to prevent self-matching this workflow file
+          patterns = [
+              ("Windows user profile path", re.compile(r"[A-Za-z]:\\Us" + r"ers\\", re.I)),
+              ("macOS user home path", re.compile(r"(?<![A-Za-z0-9_])/Us" + r"ers/")),
+              ("Linux user home path", re.compile(r"(?<![A-Za-z0-9_])/ho" + r"me/")),
+              ("AWS Access Key", re.compile(r"\bAK" + r"IA[0-9A-Z]{16}\b")),
+              ("GitHub Classic Token", re.compile(r"\bgh" + r"p_[A-Za-z0-9]{20,}\b")),
+              ("GitHub Fine-Grained Token", re.compile(r"\bgithub_" + r"pat_[A-Za-z0-9_]{20,}\b")),
+              ("Figma Personal Access Token", re.compile(r"\bfig" + r"d_[A-Za-z0-9\-_]{16,}\b")),
+              ("Google API Key", re.compile(r"\bAI" + r"za[0-9A-Za-z\-_]{35}\b")),
+              ("Private Key Header", re.compile(r"-----BEGIN [A-Z ]*PRI" + r"VATE KEY-----")),
+          ]
+
+          findings = []
+          for rel in tracked:
+              path = pathlib.Path(rel)
+              if not path.is_file():
+                  continue
+              try:
+                  text = path.read_text(encoding="utf-8")
+              except UnicodeDecodeError:
+                  continue
+              for lineno, line in enumerate(text.splitlines(), 1):
+                  for label, regex in patterns:
+                      if regex.search(line):
+                          findings.append(f"{rel}:{lineno}: {label}")
+
+          if findings:
+              print("Portability / secret scan failed:", file=sys.stderr)
+              for f in findings:
+                  print(f"  - {f}", file=sys.stderr)
+              sys.exit(1)
+
+          print(f"Portability & secret scan passed across {len(tracked)} tracked files.")
+          PY

@@ -1,0 +1,33 @@
+{
+  "mcpServers": {
+    "figcraft-window": {
+      "command": "figcraft-cli.exe",
+      "args": [
+        "mcp",
+        "--automation-read-root",
+        "%USERPROFILE%\\Documents\\ArtCraft\\Agents\\FigCraft",
+        "--automation-write-root",
+        "%USERPROFILE%\\Documents\\ArtCraft\\Agents\\FigCraft",
+        "--when-closed",
+        "headless",
+        "--timeout",
+        "300"
+      ],
+      "timeoutSeconds": 300
+    },
+    "figcraft-headless": {
+      "command": "figcraft-cli.exe",
+      "args": [
+        "mcp",
+        "--headless",
+        "--automation-read-root",
+        "%USERPROFILE%\\Documents\\ArtCraft\\Agents\\FigCraft",
+        "--automation-write-root",
+        "%USERPROFILE%\\Documents\\ArtCraft\\Agents\\FigCraft",
+        "--timeout",
+        "300"
+      ],
+      "timeoutSeconds": 300
+    }
+  }
+}

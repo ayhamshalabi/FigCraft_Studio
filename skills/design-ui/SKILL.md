@@ -1,0 +1,75 @@
+---
+name: design-ui
+description: >-
+  Core iterative UI/UX screen design and revision workflow in native FigCraft
+  (storytold/figcraft). Use when the user runs /design-ui or asks to design,
+  create, update, or iterate on app or web screens in FigCraft. Do not use for
+  environment setup (/figcraft-setup), generating application code
+  (/figcraft-to-code), or standalone JSON audits (/design-audit).
+---
+
+# Design UI (`/design-ui`)
+
+Build and iteratively refine production-grade UI screens inside the live FigCraft desktop window (`figcraft-window` MCP) with non-destructive versioning, strict design-system foundations, and anti-slop craft.
+
+---
+
+## HARD PREREQUISITE — Non-Destructive Edit Workflow (READ FIRST ON EVERY REVISION)
+
+Whenever the user asks to edit, tweak, or iterate on an **existing** screen or design:
+
+1. **Duplicate First (`v1` -> `v2` -> `v3`...):** BEFORE modifying a single layer, duplicate the active version frame or page (`edit.duplicate`, `frame.addBeside`, or `page.duplicate`) so every prior version remains 100% intact.
+2. **Add On-Canvas Changelog Note:** Place a compact changelog note frame directly above the new version artboard listing the version tag (`v2`, `v3`...) and a concise bullet summary of what changed.
+3. **Prune Old Versions to `99 - Archive`:** Keep only the **2 to 3 most recent versions** on the active page. Move older versions to the `99 - Archive` page (`page.add` if needed) and **never read or inspect `99 - Archive`** unless the user explicitly asks.
+4. **Milestone Snapshots & Save:** Call `file.saveVersion` (`{name, description}`) before major layout pivots and call `file.save` / `file.saveAs` before finishing your turn.
+
+---
+
+## Workflow A — New App or Website (Pre-Canvas Gate)
+
+### Step 1 — Pre-Canvas Gate (`DESIGN_BRIEF.md`)
+
+On any **new** app, website, or multi-screen product, **STOP before drawing the first layer** and present a concise 5–10 line brief (optionally written to `DESIGN_BRIEF.md` in the workspace):
+
+- **Product & Audience:** 1-line Design Read (domain, audience, vibe).
+- **Screens & Core Flow:** Ordered list of screens to build.
+- **Target Viewport:** Primary frame dimensions (e.g., `390 x 844` mobile, `1440 x 900` desktop).
+- **Design Language:** Selected company preset from `design-languages/*.md` (loaded on demand only if requested) or custom grounded system.
+- **Surface Intent Mode:** `Operate` | `Persuade` | `Read` | `Experience`.
+- **Business-Type Aesthetic Fit:** Confirm calm/tactile vs. software/pro-tool visual posture.
+- **Optional Steering Dials:** `DESIGN_VARIANCE` (1–10), `VISUAL_DENSITY` (1–10), `MOTION_INTENSITY` (1–10, recorded for Phase 2 `/figcraft-to-code` handoff).
+- **Typography & Fallbacks:** Primary font + FigCraft bundled OFL fallback (`Inter`, `Roboto`, `Noto Sans`).
+
+**Wait for explicit user sign-off on the brief before mutating the FigCraft canvas.**
+
+### Step 2 — Build `00 - Design System` First
+
+1. Create or select page `00 - Design System` (`page.add` / `page.rename`).
+2. Use batched calls (`batch` / `command.batch`) to create:
+   - Design review config (`design.configure {preset: "recommended", grid: 4, radii: [...], brand: [...]}` — use `grid: 4` when combining an 8px base grid with 4px micro-spacing so `4px`/`12px`/`20px` steps pass `spacing.off-grid`).
+   - Variable collections (`variable.createCollection`, `variable.addMode`, `variable.create`) for `Color` (`Light` / `Dark` modes), `Spacing` (8px grid / 4px sub-grid), and `Radius` (single Shape Consistency Lock scale).
+   - Compact typography ramp (<= 5 distinct font sizes, `600` SemiBold headings) and text styles (`style.create`) matching the chosen design language or custom ramp.
+   - Core reusable components (`component.create`, `component.createSet`): primary/secondary buttons, inputs, cards/list rows, top bar, bottom nav/sidebar, and status badges.
+3. Verify font availability with `file.fontReport` if custom fonts are used.
+
+### Step 3 — Construct Screens via Batched Commands
+
+1. Create the active working page (e.g., `01 - App Screens`) and name top-level screen frames clearly with version tags (e.g., `v1 / Home`, `v1 / Detail`).
+2. Construct each screen in **batched MCP calls** (`batch` / `command.batch`), instantiating components from `00 - Design System` and binding fills/radii/spacing to variables (`variable.bind`).
+3. Enforce every craft rule:
+   - Auto Layout (`layout.add`) on all structural containers.
+   - Semantic layer naming (`Header/TopBar`, `List/TransactionRow`, never `Frame 42`).
+   - Realistic domain copy only (zero Lorem Ipsum).
+   - **Font-Conflict Precedence Rule:** Company design-language specs (`design-languages/*.md`), user-requested fonts, and cross-OS fallbacks (`Inter`, `Roboto`, `Noto Sans`) strictly override Taste Skill's legacy `Inter` ban; all other anti-slop rules still apply in full.
+   - **Anti-Slop Checks:** No nested card-in-card clutter, no lazy 3-equal-card rows, no decorative kicker pills, no gradient headings, no one-sided colored accent bars on rounded boxes, no emoji-as-icons, no Lila Rule AI-purple glow, no skipped heading levels.
+4. Save a milestone snapshot (`file.saveVersion {name: "v1 - Initial Screens"}`) and save the `.figcraft` file (`file.save` / `file.saveAs`).
+
+---
+
+## Workflow B — Iterative Revisions (`v2`, `v3`...)
+
+1. Execute the **Hard Prerequisite** above first (duplicate artboard -> add on-canvas changelog note -> prune >3 versions to `99 - Archive`).
+2. Inspect **only** the target frame ID (`get_node`) rather than dumping the entire document.
+3. Apply all requested edits in **one bounded batched pass** (`batch` / `command.batch`).
+4. Save (`file.saveVersion` on major pivots + `file.save`) and report the updated frame IDs and changelog summary to the user.
+5. **No Unsolicited Renders:** Never run `screenshot` or `figcraft-cli render` during live edits unless the user explicitly asks for *"render preview"* or *"visual check"*.

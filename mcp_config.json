@@ -1,0 +1,33 @@
+{
+  "mcpServers": {
+    "figcraft-window": {
+      "command": "figcraft-cli",
+      "args": [
+        "mcp",
+        "--automation-read-root",
+        ".",
+        "--automation-write-root",
+        ".",
+        "--when-closed",
+        "headless",
+        "--timeout",
+        "300"
+      ],
+      "timeoutSeconds": 300
+    },
+    "figcraft-headless": {
+      "command": "figcraft-cli",
+      "args": [
+        "mcp",
+        "--headless",
+        "--automation-read-root",
+        ".",
+        "--automation-write-root",
+        ".",
+        "--timeout",
+        "300"
+      ],
+      "timeoutSeconds": 300
+    }
+  }
+}

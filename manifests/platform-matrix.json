@@ -1,0 +1,134 @@
+{
+  "schemaVersion": "1.0",
+  "plugin": "figcraft-studio",
+  "pluginVersion": "1.0.0",
+  "upstreamTarget": "storytold/figcraft",
+  "verifiedFigcraftCliVersion": "0.21.0",
+  "defaultPortableMcpConfig": "mcp_config.json",
+  "platforms": {
+    "windows": {
+      "supported": true,
+      "mcpTemplate": "manifests/mcp.windows.json",
+      "cliExecutable": "figcraft-cli.exe",
+      "cliEnvOverride": "${FIGCRAFT_CLI_PATH}",
+      "standardInstallPaths": [
+        "C:\\Program Files\\ArtCraft\\FigCraft\\figcraft-cli.exe",
+        "%LOCALAPPDATA%\\Programs\\ArtCraft\\FigCraft\\figcraft-cli.exe"
+      ],
+      "defaultAgentFolder": "%USERPROFILE%\\Documents\\ArtCraft\\Agents\\FigCraft",
+      "agentRootEnvOverride": "${FIGCRAFT_AGENT_ROOT}",
+      "pathGuidance": "Add the FigCraft install directory to the Windows User PATH so figcraft-cli resolves without hardcoded absolute paths.",
+      "nativeSystemFonts": [
+        "Segoe UI Variable",
+        "Segoe UI",
+        "Cascadia Mono"
+      ]
+    },
+    "macos": {
+      "supported": true,
+      "mcpTemplate": "manifests/mcp.macos-linux.json",
+      "cliExecutable": "figcraft-cli",
+      "cliEnvOverride": "${FIGCRAFT_CLI_PATH}",
+      "standardInstallPaths": [
+        "/Applications/FigCraft.app/Contents/MacOS/figcraft-cli",
+        "/usr/local/bin/figcraft-cli",
+        "/opt/homebrew/bin/figcraft-cli"
+      ],
+      "defaultAgentFolder": "~/Documents/ArtCraft/Agents/FigCraft",
+      "agentRootEnvOverride": "${FIGCRAFT_AGENT_ROOT}",
+      "pathGuidance": "Symlink figcraft-cli into /usr/local/bin or $HOME/.local/bin, or set FIGCRAFT_CLI_PATH.",
+      "nativeSystemFonts": [
+        "SF Pro",
+        "SF Pro Text",
+        "SF Pro Display",
+        "SF Mono"
+      ]
+    },
+    "linux": {
+      "supported": true,
+      "mcpTemplate": "manifests/mcp.macos-linux.json",
+      "cliExecutable": "figcraft-cli",
+      "cliEnvOverride": "${FIGCRAFT_CLI_PATH}",
+      "standardInstallPaths": [
+        "/usr/local/bin/figcraft-cli",
+        "/usr/bin/figcraft-cli",
+        "$HOME/.local/bin/figcraft-cli"
+      ],
+      "defaultAgentFolder": "~/Documents/ArtCraft/Agents/FigCraft",
+      "agentRootEnvOverride": "${FIGCRAFT_AGENT_ROOT}",
+      "pathGuidance": "Ensure figcraft-cli is executable on PATH (/usr/local/bin or $HOME/.local/bin), or set FIGCRAFT_CLI_PATH.",
+      "nativeSystemFonts": [
+        "Ubuntu",
+        "Cantarell",
+        "Noto Sans",
+        "Liberation Mono"
+      ]
+    }
+  },
+  "recommendedFallbackFonts": {
+    "source": "Bundled OFL fonts shipped with native FigCraft",
+    "sans": [
+      "Inter",
+      "Roboto",
+      "Noto Sans",
+      "Figtree",
+      "Source Sans 3"
+    ],
+    "serif": [
+      "Source Serif 4",
+      "Merriweather",
+      "Playfair Display"
+    ],
+    "mono": [
+      "Liberation Mono"
+    ],
+    "rtl": [
+      "Noto Sans Arabic",
+      "Noto Sans Hebrew"
+    ],
+    "cjk": [
+      "Noto Sans CJK SC"
+    ]
+  },
+  "prerequisites": [
+    "Native FigCraft desktop application (storytold/figcraft) with figcraft-cli binary",
+    "figcraft-cli reachable on PATH (or configured via FIGCRAFT_CLI_PATH)",
+    "Google Antigravity (workspace .agents/plugins/figcraft-studio or global plugin install)",
+    "Optional live-window authorization in FigCraft Preferences -> AI agents (or ArtCraft Launcher switch); falls back automatically to confined headless mode via --when-closed headless"
+  ],
+  "designLanguages": [
+    {
+      "id": "google-material-3",
+      "name": "Google Material 3 (Material You)",
+      "path": "design-languages/google-material-3.md"
+    },
+    {
+      "id": "apple-hig",
+      "name": "Apple Human Interface Guidelines (HIG)",
+      "path": "design-languages/apple-hig.md"
+    },
+    {
+      "id": "samsung-one-ui",
+      "name": "Samsung One UI",
+      "path": "design-languages/samsung-one-ui.md"
+    },
+    {
+      "id": "microsoft-fluent-2",
+      "name": "Microsoft Fluent 2 (WinUI 3 & Fluent UI React v9)",
+      "path": "design-languages/microsoft-fluent-2.md"
+    },
+    {
+      "id": "ibm-carbon",
+      "name": "IBM Carbon Design System (v11)",
+      "path": "design-languages/ibm-carbon.md"
+    }
+  ],
+  "variableExportFormats": [
+    "json",
+    "dtcg",
+    "css",
+    "tailwind",
+    "dart",
+    "uno"
+  ]
+}

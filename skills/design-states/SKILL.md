@@ -1,0 +1,46 @@
+---
+name: design-states
+description: >-
+  Manual trigger only (/design-states). Generates Loading (Skeleton), Empty,
+  Error, and Long-Text Overflow UI state frames beside an existing FigCraft
+  screen. Invoke only when the user explicitly runs /design-states or asks for
+  edge-case UI states; do not auto-trigger on initial screen creation.
+---
+
+# Design States (`/design-states`)
+
+Generate the four essential production resilience states beside any target screen in FigCraft so engineering handoff never misses real-world edge cases.
+
+---
+
+## Step 1 — Identify Target Screen & Preserve Source
+
+1. Confirm which screen frame (by name or ID, e.g., `v2 / Home`) to expand. Inspect only that target frame (`get_node`).
+2. Leave the original happy-path screen completely untouched. Create the 4 state frames beside it (`frame.addBeside` or `edit.duplicate` with clean `80px` horizontal gaps) on the active page or a dedicated `02 - Edge States` page if the user prefers.
+3. Add a compact header label above the row (`States for <ScreenName>`).
+
+---
+
+## Step 2 — Generate All 4 Resilience Frames (Batched)
+
+Use `batch` / `command.batch` to construct all four frames while preserving the project's `00 - Design System` variables, Auto Layout rules, and Shape Consistency Lock:
+
+1. **`<Screen> / State - Loading (Skeleton)`**
+   - Keep real persistent navigation chrome (top bar, bottom nav/sidebar) intact so layout does not jump.
+   - Replace dynamic content blocks with neutral tonal skeleton placeholders matching exact line heights, avatar circles, and card proportions (no spinning full-screen blocker unless the screen has zero chrome).
+2. **`<Screen> / State - Empty`**
+   - Keep navigation shell intact.
+   - Show a calm, grounded empty state centered in the content region: simple minimal vector illustration or clean icon placeholder, clear 1-line explanation of why it is empty, and **one** clear primary CTA button to resolve it (e.g., *"Add your first expense"*). Zero Lorem Ipsum, zero emoji-as-icons.
+3. **`<Screen> / State - Error`**
+   - Distinguish recoverable fetch failure (inline error card/banner with specific cause + *"Try again"* button) or form validation error (inline field-level error message bound to semantic error tokens + summary banner).
+   - Never rely on color alone: include clear error text and semantic icon/indicator with `>= 4.5:1` contrast (`inspect.contrast`).
+4. **`<Screen> / State - Long-Text Overflow`**
+   - Stress-test the screen with realistic extra-long strings (e.g., 45-character user name, 2-line localized title, 7-digit currency value, long email address).
+   - Verify Auto Layout wrapping, truncation/ellipsis rules, and minimum spacing so zero text clips outside containers or collides with adjacent buttons/badges.
+
+---
+
+## Step 3 — Verify & Save
+
+1. Run a scoped `design.audit` (`{ids: [<state_frame_ids>]}`) to catch any Auto Layout or contrast issues introduced in the state frames, fixing defects in one bounded pass.
+2. Save the `.figcraft` file (`file.save` / `file.saveAs`) and list the 4 generated frame IDs and any overflow fixes discovered. Do **not** run PNG renders unless explicitly requested.
