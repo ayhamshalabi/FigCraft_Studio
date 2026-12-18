@@ -1,10 +1,27 @@
 {
-  "schemaVersion": "1.0",
+  "schemaVersion": "1.1",
   "plugin": "figcraft-studio",
   "pluginVersion": "1.0.0",
   "upstreamTarget": "storytold/figcraft",
   "verifiedFigcraftCliVersion": "0.21.0",
-  "defaultPortableMcpConfig": "mcp_config.json",
+  "mcpRegistration": {
+    "strategy": "global-user-mcp-config",
+    "globalConfigPath": "~/.gemini/config/mcp_config.json",
+    "setupSkill": "/figcraft-setup",
+    "defaultServers": [
+      "figcraft-window"
+    ],
+    "optionalOptInServers": [
+      "figcraft-headless"
+    ],
+    "tokenOverheadNote": "Register only figcraft-window (with --when-closed headless) by default to avoid duplicating all 28 MCP tool schemas in context; figcraft-headless is an optional opt-in.",
+    "concreteAbsolutePathsRequired": true,
+    "pathExpansionNote": "figcraft-cli does NOT expand %USERPROFILE%, ~, or shell variables. Always write concrete absolute paths for --automation-read-root and --automation-write-root in ~/.gemini/config/mcp_config.json rather than placing a plugin-root mcp_config.json with '.' (which Antigravity spawns with cwd set to the plugin directory).",
+    "templatePlaceholders": [
+      "<USER_HOME>",
+      "<PROJECTS_ROOT>"
+    ]
+  },
   "platforms": {
     "windows": {
       "supported": true,
@@ -15,7 +32,7 @@
         "C:\\Program Files\\ArtCraft\\FigCraft\\figcraft-cli.exe",
         "%LOCALAPPDATA%\\Programs\\ArtCraft\\FigCraft\\figcraft-cli.exe"
       ],
-      "defaultAgentFolder": "%USERPROFILE%\\Documents\\ArtCraft\\Agents\\FigCraft",
+      "defaultAgentFolder": "<USER_HOME>\\Documents\\ArtCraft\\Agents\\FigCraft",
       "agentRootEnvOverride": "${FIGCRAFT_AGENT_ROOT}",
       "pathGuidance": "Add the FigCraft install directory to the Windows User PATH so figcraft-cli resolves without hardcoded absolute paths.",
       "nativeSystemFonts": [
@@ -34,7 +51,7 @@
         "/usr/local/bin/figcraft-cli",
         "/opt/homebrew/bin/figcraft-cli"
       ],
-      "defaultAgentFolder": "~/Documents/ArtCraft/Agents/FigCraft",
+      "defaultAgentFolder": "<USER_HOME>/Documents/ArtCraft/Agents/FigCraft",
       "agentRootEnvOverride": "${FIGCRAFT_AGENT_ROOT}",
       "pathGuidance": "Symlink figcraft-cli into /usr/local/bin or $HOME/.local/bin, or set FIGCRAFT_CLI_PATH.",
       "nativeSystemFonts": [
@@ -54,7 +71,7 @@
         "/usr/bin/figcraft-cli",
         "$HOME/.local/bin/figcraft-cli"
       ],
-      "defaultAgentFolder": "~/Documents/ArtCraft/Agents/FigCraft",
+      "defaultAgentFolder": "<USER_HOME>/Documents/ArtCraft/Agents/FigCraft",
       "agentRootEnvOverride": "${FIGCRAFT_AGENT_ROOT}",
       "pathGuidance": "Ensure figcraft-cli is executable on PATH (/usr/local/bin or $HOME/.local/bin), or set FIGCRAFT_CLI_PATH.",
       "nativeSystemFonts": [
@@ -94,6 +111,7 @@
     "Native FigCraft desktop application (storytold/figcraft) with figcraft-cli binary",
     "figcraft-cli reachable on PATH (or configured via FIGCRAFT_CLI_PATH)",
     "Google Antigravity (workspace .agents/plugins/figcraft-studio or global plugin install)",
+    "One-time /figcraft-setup run to register figcraft-window (with --when-closed headless; figcraft-headless optional opt-in) with concrete absolute roots in global ~/.gemini/config/mcp_config.json",
     "Optional live-window authorization in FigCraft Preferences -> AI agents (or ArtCraft Launcher switch); falls back automatically to confined headless mode via --when-closed headless"
   ],
   "designLanguages": [

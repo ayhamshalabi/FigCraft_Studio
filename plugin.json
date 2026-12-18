@@ -3,33 +3,9 @@
   "displayName": "FigCraft Studio",
   "version": "1.0.0",
   "description": "End-to-end UI/UX design-to-code studio for Google Antigravity powered by native FigCraft desktop (storytold/figcraft) and figcraft-cli MCP.",
-  "license": "MIT",
   "suggestedPrompts": [
     "Set up FigCraft MCP and verify my local figcraft-cli connection (/figcraft-setup)",
     "Explore 3 distinct visual directions for a calm specialty coffee shop ordering app (/design-explore)",
     "Design a mobile budgeting app with a 00 - Design System page and Material 3 styling (/design-ui)"
-  ],
-  "mcpConfig": "mcp_config.json",
-  "rules": [
-    "rules/design-standards.md"
-  ],
-  "skills": [
-    "skills/figcraft-setup/SKILL.md",
-    "skills/design-explore/SKILL.md",
-    "skills/design-ui/SKILL.md",
-    "skills/design-states/SKILL.md",
-    "skills/design-rtl/SKILL.md",
-    "skills/design-prototype/SKILL.md",
-    "skills/design-audit/SKILL.md",
-    "skills/figcraft-to-code/SKILL.md",
-    "skills/design-responsive/SKILL.md",
-    "skills/design-tokens-sync/SKILL.md"
-  ],
-  "designLanguages": [
-    "design-languages/google-material-3.md",
-    "design-languages/apple-hig.md",
-    "design-languages/samsung-one-ui.md",
-    "design-languages/microsoft-fluent-2.md",
-    "design-languages/ibm-carbon.md"
   ]
 }

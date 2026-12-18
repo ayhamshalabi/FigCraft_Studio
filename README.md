@@ -31,28 +31,45 @@ An end-to-end, token-efficient UI/UX design-to-code plugin for **Google Antigrav
 
 ## Installation
 
-### Option 1: One-Command Remote Install (Antigravity CLI)
+### Option 1 (Recommended Default): Global Install (Zero Friction)
 
-```bash
-agy plugin install https://github.com/<owner>/figcraft-studio
-```
+Install once globally so every project in Antigravity has `figcraft-studio` available automatically — with zero duplicated plugin copies. The bundled rules (`rules/design-standards.md`) are strictly scoped to UI design tasks, `.figcraft` files, and `/design-*` or `/figcraft-*` workflows, so they stay dormant during unrelated coding work.
 
-### Option 2: Workspace-Scoped or Global Manual Install
+- **Windows (PowerShell):**
+  ```powershell
+  git clone https://github.com/<owner>/figcraft-studio.git "$env:USERPROFILE\.gemini\config\plugins\figcraft-studio"
+  ```
+- **macOS / Linux:**
+  ```bash
+  git clone https://github.com/<owner>/figcraft-studio.git ~/.gemini/config/plugins/figcraft-studio
+  ```
+- **Antigravity CLI (when `agy` is installed):**
+  ```bash
+  agy plugin install https://github.com/<owner>/figcraft-studio
+  ```
 
-Clone directly into your workspace's `.agents/plugins/` directory (recommended for project-scoped token efficiency):
+### Option 2 (Isolated Workspace Alternative): Central Clone + One-Command Link Script
 
-```bash
-git clone https://github.com/<owner>/figcraft-studio.git .agents/plugins/figcraft-studio
-```
+If you prefer enabling `figcraft-studio` only in selected repositories without copying the plugin into each project, clone it once anywhere on disk and link individual projects into `<project>/.agents/plugins/figcraft-studio`:
 
-Or install globally for all workspaces:
+- **Windows (PowerShell — NTFS Directory Junction, no admin required):**
+  ```powershell
+  .\scripts\link-project.ps1 C:\Projects\my-app
+  ```
+- **macOS / Linux (symlink):**
+  ```bash
+  ./scripts/link-project.sh /path/to/my-app
+  ```
 
-- **macOS / Linux:** `git clone https://github.com/<owner>/figcraft-studio.git ~/.gemini/config/plugins/figcraft-studio`
-- **Windows (PowerShell):** `git clone https://github.com/<owner>/figcraft-studio.git "$env:USERPROFILE\.gemini\config\plugins\figcraft-studio"`
+*(Pass `-Force` / `--force` to replace an existing link; neither script will delete a real directory.)*
 
-### Multi-Platform MCP Templates
+### Multi-Platform MCP Configuration (Global User Config)
 
-The default [`mcp_config.json`](mcp_config.json) is portable across Windows, macOS, and Linux when `figcraft-cli` is on `PATH` and scopes automation roots to the workspace (`.`). If you prefer an OS-specific template pointed at your dedicated FigCraft agent root folder, see:
+This plugin intentionally ships **without** a plugin-root `mcp_config.json`. Antigravity spawns plugin-bundled MCP servers with `cwd` set to the plugin directory (which would mis-confine relative `"."` roots inside the plugin folder), and `figcraft-cli` requires **concrete absolute paths** for `--automation-read-root` and `--automation-write-root` (it does **not** expand `%USERPROFILE%`, `~`, or shell variables).
+
+Instead, run `/figcraft-setup` **once** to register **only bare `figcraft-window`** (with `--when-closed headless`) in your machine-local global `~/.gemini/config/mcp_config.json` (`%USERPROFILE%\.gemini\config\mcp_config.json` on Windows), then **reload MCP Servers** in Antigravity (**Additional Options (...) > MCP Servers**). Keeping a single `figcraft-window` server cuts MCP tool-schema token overhead in half while still automatically falling back to headless mode when FigCraft is closed (`figcraft-headless` remains an optional opt-in).
+
+Portable reference templates (using explicit `<USER_HOME>` and `<PROJECTS_ROOT>` placeholders) are provided under `manifests/`:
 
 - [`manifests/mcp.macos-linux.json`](manifests/mcp.macos-linux.json)
 - [`manifests/mcp.windows.json`](manifests/mcp.windows.json)
@@ -62,19 +79,20 @@ The default [`mcp_config.json`](mcp_config.json) is portable across Windows, mac
 
 ## Quick Start
 
-1. Open your project in Antigravity and run:
+1. Open any project in Antigravity and run the one-time setup wizard:
    ```text
    /figcraft-setup
    ```
-   This detects your OS and `figcraft-cli` binary, guides `PATH` registration (with explicit approval before any system change), verifies `mcp_config.json`, and tests MCP connectivity.
-2. Explore visual directions or design your first screens:
+   This detects your OS and `figcraft-cli` binary, guides `PATH` registration (with explicit approval before any system change), detects your FigCraft agent folder (`Documents/ArtCraft/Agents/FigCraft`), asks for your main projects root folder, writes bare `figcraft-window` (`--when-closed headless`) with concrete absolute roots into your global `~/.gemini/config/mcp_config.json`, and keeps the plugin directory 100% free of personal paths.
+2. **Reload MCP Servers** in Antigravity (**Additional Options (...) > MCP Servers**, or restart Antigravity if `PATH` was updated) so `figcraft-window` connects live.
+3. Explore visual directions or design your first screens:
    ```text
    /design-explore 3 visual directions for a specialty coffee shop ordering app
    ```
    ```text
    /design-ui Create a mobile budgeting app with a 00 - Design System page using Google Material 3
    ```
-3. Run a zero-vision audit before handoff:
+4. Run a zero-vision audit before handoff:
    ```text
    /design-audit
    ```
@@ -139,8 +157,8 @@ See [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) for complete license text
 ## Troubleshooting
 
 - **`figcraft-cli` not found:** Run `/figcraft-setup` to locate your install directory and add it to `PATH`, then restart Antigravity so MCP servers inherit the updated environment.
-- **Unauthorized agent folder / write rejected:** Confirm your working directory or agent root matches both `--automation-read-root` and `--automation-write-root` in `mcp_config.json` and is authorized in FigCraft's AI agents settings.
-- **Live window not responding (or ArtCraft Launcher build without AI agents toggle):** `figcraft-window` automatically falls back to `--when-closed headless`, or you can target `figcraft-headless` directly. Save your `.figcraft` file and open it in FigCraft desktop to inspect visually.
+- **Unauthorized agent folder / write rejected:** Confirm every folder authorized in FigCraft (**Preferences -> AI agents…**) and your workspace root are included as concrete absolute paths in both `--automation-read-root` and `--automation-write-root` inside your global `~/.gemini/config/mcp_config.json` (remember `figcraft-cli` does not expand `%USERPROFILE%` or `~`). Re-run `/figcraft-setup` to update and verify your global MCP entry.
+- **Live window not responding (or ArtCraft Launcher build without AI agents toggle):** `figcraft-window` automatically falls back to `--when-closed headless` when FigCraft is closed or unauthorized (you can also opt into a separate `figcraft-headless` entry via `/figcraft-setup`). Save your `.figcraft` file and open it in FigCraft desktop to inspect visually.
 - **Missing OS-locked fonts (`SF Pro`, `Segoe UI Variable`, `SamsungOne`):** Run `/design-audit` (`file.fontReport`) and fall back to FigCraft's bundled OFL fonts (`Inter`, `Roboto`, `Noto Sans`, `Noto Sans Arabic`, `Liberation Mono`). See [`manifests/platform-matrix.json`](manifests/platform-matrix.json).
 
 ---

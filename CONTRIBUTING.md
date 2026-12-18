@@ -37,7 +37,7 @@ Thank you for helping improve `figcraft-studio`! Every contribution must preserv
    - Corner-radius & elevation/shape scale
    - Component ergonomics & platform navigation conventions
    - High-signal anti-patterns to avoid
-4. Register the new file in `plugin.json` (`designLanguages`), `manifests/platform-matrix.json`, and `README.md`.
+4. Register the new file in `manifests/platform-matrix.json` and `README.md`.
 
 ---
 
@@ -45,7 +45,7 @@ Thank you for helping improve `figcraft-studio`! Every contribution must preserv
 
 1. Place each skill in `skills/<skill-name>/SKILL.md`.
 2. Include valid YAML frontmatter with `name` (matching the directory name) and a crisp `description` specifying exact trigger conditions and non-trigger boundaries.
-3. Register new skills in `plugin.json` (`skills`) and document them in `README.md`.
+3. Document new skills in `README.md` (Antigravity auto-discovers `skills/*/SKILL.md` automatically without listing them in `plugin.json`).
 4. Prefer batched mutations (`batch` / `command.batch`), scoped reads (`get_node`), and non-destructive versioning (`v1 -> v2` + `file.saveVersion`).
 
 ---
@@ -54,9 +54,9 @@ Thank you for helping improve `figcraft-studio`! Every contribution must preserv
 
 Before submitting a pull request, confirm:
 
-- [ ] All `.json` files parse cleanly (`plugin.json`, `mcp_config.json`, `manifests/*.json`).
+- [ ] All `.json` files parse cleanly (`plugin.json`, `manifests/*.json`), and no plugin-root `mcp_config.json` exists.
 - [ ] Every skill in `skills/*/SKILL.md` has valid YAML frontmatter (`name`, `description`).
-- [ ] Every path listed in `plugin.json` exists on disk.
+- [ ] `plugin.json` uses only supported Antigravity manifest fields (`name`, `displayName`, `version`, `description`, `suggestedPrompts`, etc.).
 - [ ] No hardcoded personal paths, usernames, `.figcraft` scratch files, or secrets appear in tracked files.
 - [ ] `THIRD_PARTY_NOTICES.md` remains intact and up to date.
 - [ ] GitHub Actions workflow `.github/workflows/validate-plugin.yml` passes cleanly.

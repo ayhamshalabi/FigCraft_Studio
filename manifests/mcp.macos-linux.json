@@ -5,25 +5,15 @@
       "args": [
         "mcp",
         "--automation-read-root",
-        "${FIGCRAFT_AGENT_ROOT}",
+        "<USER_HOME>/Documents/ArtCraft/Agents/FigCraft",
         "--automation-write-root",
-        "${FIGCRAFT_AGENT_ROOT}",
+        "<USER_HOME>/Documents/ArtCraft/Agents/FigCraft",
+        "--automation-read-root",
+        "<PROJECTS_ROOT>",
+        "--automation-write-root",
+        "<PROJECTS_ROOT>",
         "--when-closed",
         "headless",
-        "--timeout",
-        "300"
-      ],
-      "timeoutSeconds": 300
-    },
-    "figcraft-headless": {
-      "command": "figcraft-cli",
-      "args": [
-        "mcp",
-        "--headless",
-        "--automation-read-root",
-        "${FIGCRAFT_AGENT_ROOT}",
-        "--automation-write-root",
-        "${FIGCRAFT_AGENT_ROOT}",
         "--timeout",
         "300"
       ],

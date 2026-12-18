@@ -40,10 +40,9 @@ jobs:
               except Exception as exc:
                   errors.append(f"Invalid JSON in {jf}: {exc}")
 
-          # 2. Verify required repository & plugin files exist
+          # 2. Verify required repository & plugin files exist and root mcp_config.json is absent
           required_files = [
               "plugin.json",
-              "mcp_config.json",
               "THIRD_PARTY_NOTICES.md",
               "README.md",
               "LICENSE",
@@ -53,27 +52,71 @@ jobs:
               "manifests/mcp.macos-linux.json",
               "manifests/mcp.windows.json",
               "manifests/platform-matrix.json",
+              "scripts/link-project.ps1",
+              "scripts/link-project.sh",
           ]
           for rel in required_files:
               if not (root / rel).is_file():
                   errors.append(f"Missing required file: {rel}")
 
-          # 3. Validate plugin.json references and skill frontmatter
+          if (root / "mcp_config.json").exists():
+              errors.append(
+                  "Root mcp_config.json must not exist inside the plugin (Antigravity spawns plugin MCPs "
+                  "with cwd=pluginRoot and figcraft-cli requires concrete absolute roots in global "
+                  "~/.gemini/config/mcp_config.json via /figcraft-setup)."
+              )
+
+          # 3. Validate plugin.json schema against Antigravity plugin specification
+          allowed_manifest_keys = {
+              "name",
+              "displayName",
+              "version",
+              "description",
+              "logo",
+              "suggestedPrompts",
+              "author",
+              "homepage",
+              "repository",
+              "disabled",
+          }
           if (root / "plugin.json").is_file():
               manifest = json.loads((root / "plugin.json").read_text(encoding="utf-8"))
-              for key in ("name", "version", "description", "mcpConfig", "rules", "skills"):
+              for key in ("name", "version", "description"):
                   if not manifest.get(key):
                       errors.append(f"plugin.json missing required field: {key}")
+              unknown_keys = sorted(set(manifest.keys()) - allowed_manifest_keys)
+              if unknown_keys:
+                  errors.append(
+                      f"plugin.json contains unsupported top-level keys: {', '.join(unknown_keys)}"
+                  )
+              prompts = manifest.get("suggestedPrompts", [])
+              if prompts and (not isinstance(prompts, list) or len(prompts) > 3):
+                  errors.append("plugin.json suggestedPrompts must be a list of at most 3 strings")
 
-              mcp_ref = manifest.get("mcpConfig")
-              if mcp_ref and not (root / mcp_ref).is_file():
-                  errors.append(f"plugin.json mcpConfig target missing: {mcp_ref}")
+          # 4. Validate portable MCP reference templates under manifests/
+          for tmpl_rel in ("manifests/mcp.windows.json", "manifests/mcp.macos-linux.json"):
+              tmpl_path = root / tmpl_rel
+              if not tmpl_path.is_file():
+                  continue
+              tmpl = json.loads(tmpl_path.read_text(encoding="utf-8"))
+              servers = tmpl.get("mcpServers", {})
+              if "figcraft-window" not in servers:
+                  errors.append(f"{tmpl_rel} missing mcpServers.figcraft-window")
+              for server_name, server_cfg in servers.items():
+                  args = server_cfg.get("args", [])
+                  for arg in args:
+                      if arg == "." or "%USERPROFILE%" in arg or arg.startswith("~"):
+                          errors.append(
+                              f"{tmpl_rel} ({server_name}) uses unexpanded/relative root '{arg}'; "
+                              "use explicit <USER_HOME> and <PROJECTS_ROOT> placeholders instead."
+                          )
+              win_args = servers.get("figcraft-window", {}).get("args", [])
+              if not any("<USER_HOME>" in a for a in win_args) or not any("<PROJECTS_ROOT>" in a for a in win_args):
+                  errors.append(
+                      f"{tmpl_rel} (figcraft-window) must reference both <USER_HOME> and <PROJECTS_ROOT> placeholders."
+                  )
 
-              for list_key in ("rules", "skills", "designLanguages"):
-                  for rel in manifest.get(list_key, []):
-                      if not (root / rel).is_file():
-                          errors.append(f"plugin.json {list_key} target missing: {rel}")
-
+          # 5. Validate skills and design languages
           skill_files = sorted((root / "skills").glob("*/SKILL.md"))
           if not skill_files:
               errors.append("No skills/*/SKILL.md files found.")
@@ -93,7 +136,7 @@ jobs:
           if not design_langs:
               errors.append("No design-languages/*.md files found.")
 
-          # 4. Confirm README links THIRD_PARTY_NOTICES.md
+          # 6. Confirm README links THIRD_PARTY_NOTICES.md
           if (root / "README.md").is_file():
               readme_text = (root / "README.md").read_text(encoding="utf-8")
               if "THIRD_PARTY_NOTICES.md" not in readme_text:
@@ -149,7 +192,7 @@ jobs:
               ("Linux user home path", re.compile(r"(?<![A-Za-z0-9_])/ho" + r"me/")),
               ("AWS Access Key", re.compile(r"\bAK" + r"IA[0-9A-Z]{16}\b")),
               ("GitHub Classic Token", re.compile(r"\bgh" + r"p_[A-Za-z0-9]{20,}\b")),
-              ("GitHub Fine-Grained Token", re.compile(r"\bgithub_" + r"pat_[A-Za-z0-9_]{20,}\b")),
+              ("GitHub Fine-Grained Token", re.compile(r"\bgithub_" + r"pat_[A-Za-z0-9]{20,}\b")),
               ("Figma Personal Access Token", re.compile(r"\bfig" + r"d_[A-Za-z0-9\-_]{16,}\b")),
               ("Google API Key", re.compile(r"\bAI" + r"za[0-9A-Za-z\-_]{35}\b")),
               ("Private Key Header", re.compile(r"-----BEGIN [A-Z ]*PRI" + r"VATE KEY-----")),
