@@ -4,6 +4,23 @@ All notable changes to `figcraft-studio` are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.4.0] - 2026-12-19
+
+### Added & Upgraded
+
+- **On-Demand Phase 2 Code Polish Reference ([`references/code-polish-checklist.md`](references/code-polish-checklist.md)):**
+  - Zero-token-overhead in Phase 1 (loaded only by `/figcraft-to-code` Step 4). Distills free, MIT-licensed engineering checklists covering semantic accessibility (`fixing-accessibility`), compositor & scroll motion performance (`fixing-motion-performance`), mobile-native web & zero-CLS ergonomics (`mobile-native`, `fix-layout-shift`, `gestures`), clean compound-component mapping from FigCraft `componentSet` variants (`composition-patterns`), native React `<ViewTransition>` continuity (`react-view-transitions`), and web interface best practices (`web-interface-guidelines`).
+- **Phase 1 Copy Craft, Micro-Craft & Brief Acceptance Criteria (`rules/design-standards.md`, `/design-ui`):**
+  - Added plain-language action+object CTA copy discipline, anti-buzzword bans (*Elevate*, *Seamless*, *Unleash*, *Revolutionize*), realistic absolute-date switching after 1 week, accurate pluralization, eased multi-stop fade gradients, and `-0.02em` large display heading tracking (preserving the Font-Conflict Precedence Rule).
+  - Added a 3–5 bullet **Acceptance Criteria** block to `DESIGN_BRIEF.md` verified during Step 4's 1-shot Visual Self-QA Gate.
+- **Adversarial Edge-Case Fixtures (`/design-states`):**
+  - Upgraded Long-Text Overflow & Error states with realistic worst-case stress-test inputs (compound diacritic names, 1-letter names, unbreakable emails, `99,999+` counts, missing optional fields, and item-specific retry CTAs).
+- **Evidence-First Audit & Native Platform Slop Tests (`/design-audit`, `apple-hig.md`, `google-material-3.md`):**
+  - Upgraded `/design-audit` with an evidence-first / identity-preserving posture, Cognitive Load + Copy Craft checks, and `P0`–`P3` severity bands.
+  - Added native iOS ("ported from a website") and Android ("iOS wearing Android's skin") slop-test checks to Apple HIG and Material 3 Expressive guides.
+- **Open-Source Attributions & CI (`THIRD_PARTY_NOTICES.md`, `README.md`, `validate-plugin.yml`):**
+  - Added full MIT notices for `ibelick/ui-skills` + `ibelick/skills` (Julien Thibeaut) and MIT-licensed Vercel Labs UI skills (`vercel-labs/web-interface-guidelines`, `composition-patterns`, `react-view-transitions`), updated existing Taste Skill / Emil / Impeccable entries, and enforced `references/code-polish-checklist.md` in CI.
+
 ## [1.3.1] - 2026-12-19
 
 ### Added & Polished

@@ -13,6 +13,7 @@ Material 3 Expressive shifts UI from sterile minimalism to **personal, emotional
 - **Playful Geometric Contrast:** Combine generous `28–32dp` hero cards, `9999dp` pill buttons/chips, and distinctive **organic/scalloped shapes** (clover, arch, sunny burst, cookie) for featured icons, avatars, or hero widgets — keeping dense lists calm and scannable.
 - **Emphasized Type Rhythm:** Pair crisp **Baseline** `Regular` body copy with unmistakable **Emphasized** `Medium`/`Semibold`/`Bold` variable display headers and key numbers so users scan screens in milliseconds.
 - **Flexible Containment:** Never nest boxed white mini-cards inside a boxed gray card. Place items either on clean stepped tonal tiles OR inside a single unified rounded container separated by subtle spacing.
+- **The Android Slop Test:** Would a fluent Android user trust this screen, or spot an *"iOS app wearing Android's skin"* (Cupertino switches/dialogs, phone bottom bar stretched across a tablet, or content colliding with status/IME/gesture insets)? Honor Material 3 adaptive navigation, `48 x 48dp` targets with `>= 8dp` spacing, and predictive system Back.
 
 ---
 
@@ -160,3 +161,4 @@ Wire every repeating nav/chip/card icon using `component.addProperty {type: "ins
 | Use neutral-6 `#111318` / `#141218` dark surfaces stepping lighter to `#33353A` with vibrant container pairs. | Do NOT use pure `#000000` black as the base dark-mode canvas or slap heavy black drop shadows on cards. |
 | Apply **Emphasized** variable weights on hero titles/KPIs paired with crisp **Baseline** `Regular` body text. | Do NOT flatten every heading and hero temperature into the same generic `600` weight across the whole app. |
 | Show a **leading `18dp` checkmark (`✓`)** + `secondaryContainer` fill on selected **Filter Chips**, and align hourly sparkline points to each column label's exact center X. | Do NOT omit the selected checkmark on Filter Chips, let curve endpoints drift off-column, or crowd metric copy `< 12px` from decorative badge shapes. |
+| Adapt compact bottom Navigation Bars into a `80dp` Navigation Rail or Drawer on `>= 600dp` tablets, keeping `>= 8dp` gaps between `48 x 48dp` targets. | Do NOT ship a stretched phone bottom bar on tablets, copy Cupertino switches/modals, or let controls hide under system/IME insets. |

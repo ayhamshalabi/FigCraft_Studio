@@ -51,6 +51,7 @@ On any **new** app, website, or multi-screen product, **STOP before drawing the 
 - **Inspiration & Platform Fidelity Notes (Required):**
   - 3–5 concrete visual takeaways distilled from Step 0 (exact native hardware/window chrome, domain-appropriate navigation topology confirming **no cross-OS wireframe copy-paste**, surface material/depth treatment, authentic typography weights, and micro-visualization idioms — plus key anti-patterns to avoid).
   - Planned **FigCraft 0.21.0 recipes** for this design (e.g., native `glass` vs. `backgroundBlur` vs. Mica + `1px` `strokeSides`, `cornerSmoothing`, `arc` gauges, `linearGradient` range bars, `star`/`polygon` shapes, `vector.generate {svg}` icons).
+  - **Acceptance Criteria (3–5 testable checks):** Concrete pass conditions for this build (e.g., exact nav destinations, zero clipped metric labels, row-count parity, desktop viewport fill) verified once during Step 4's 1-shot Visual Self-QA Gate.
   - Sources consulted (2–3 official doc / real-world showcase references).
 
 **Wait for explicit user sign-off on `DESIGN_BRIEF.md` before mutating a single node on the FigCraft canvas.**
@@ -75,7 +76,7 @@ On any **new** app, website, or multi-screen product, **STOP before drawing the 
    - Auto Layout (`layout.add` or `layout: "grid"`) on all structural containers; avoid fixed-width text overflow by checking `sizingH: "fill"` / `textAutoResize` and running `text.fit {ids: [...], maxLines: 1, minSize: ..., orphans: true}` on compact metric values (e.g., `"4 Moderate"`) that might clip past card bounds.
    - Distinct icon per nav destination & micro-visualizations inside data/metric cards (no plain text-only metric boxes or 2-oval map placeholders).
    - **Platform-First Topology:** Never clone one wireframe skeleton across multiple operating systems when building multi-language comparisons.
-   - Semantic layer naming (`Header/TopBar`, `List/TransactionRow`, never `Frame 42`) and realistic domain copy only (zero Lorem Ipsum).
+   - Semantic layer naming (`Header/TopBar`, `List/TransactionRow`, never `Frame 42`), plain-language domain copy (2–4 word action+object CTAs, zero Lorem Ipsum, zero AI-slop buzzwords like *Elevate*/*Seamless*, absolute dates after 1 week, proper pluralization), and eased multi-stop fade gradients where overlays blend into backdrops.
    - **Font-Conflict Precedence Rule:** Company design-language specs (`design-languages/*.md`), user-requested fonts, and cross-OS fallbacks (`Inter`, `Roboto`, `Noto Sans`) strictly override Taste Skill's legacy `Inter` ban; all other anti-slop rules still apply in full.
    - **Anti-Slop Checks:** No nested card-in-card clutter (including bordered/filled hourly tiles inside a bordered/filled card), no lazy 3-equal-card rows, no decorative kicker pills, no gradient headings, no one-sided colored accent bars on rounded boxes, no emoji-as-icons, no Lila Rule AI-purple glow, no skipped heading levels.
 

@@ -62,9 +62,9 @@ Never guess which version is final.
 
 ---
 
-## Step 4 — Phase 2 Design Engineering Polish (Distilled from Emil Design Engineering)
+## Step 4 — Phase 2 Design Engineering Polish (Emil + UI Skills + Vercel Web Guidelines)
 
-Apply these code-level interaction, motion, typography, and accessibility standards strictly during code generation (calibrating motion amplitude to the brief's `MOTION_INTENSITY`, or keeping subtle restraint if unspecified):
+Load [`references/code-polish-checklist.md`](../../references/code-polish-checklist.md) on demand during code generation for the complete accessibility, motion-performance, mobile-native web, CLS, component-composition, and i18n checklist. Apply these core standards strictly during code generation (calibrating motion amplitude to the brief's `MOTION_INTENSITY`, or keeping subtle restraint if unspecified):
 
 ### 1. Animation Decision Framework
 - **Never animate high-frequency (`100+/day`) keyboard actions:** Command palettes, instant search filters, tab key focus jumps, and repetitive data-entry toggles should respond instantaneously (0ms) or with minimal opacity feedback—never sluggishly animated.

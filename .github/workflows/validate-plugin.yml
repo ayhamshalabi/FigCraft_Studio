@@ -53,6 +53,7 @@ jobs:
               "manifests/mcp.windows.json",
               "manifests/platform-matrix.json",
               "references/os-chrome-and-viz.md",
+              "references/code-polish-checklist.md",
               "scripts/link-project.ps1",
               "scripts/link-project.sh",
           ]

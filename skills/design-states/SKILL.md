@@ -32,11 +32,14 @@ Use `batch` / `command.batch` to construct all four frames while preserving the 
    - Keep navigation shell intact.
    - Show a calm, grounded empty state centered in the content region: simple minimal vector illustration or clean icon placeholder, clear 1-line explanation of why it is empty, and **one** clear primary CTA button to resolve it (e.g., *"Add your first expense"*). Zero Lorem Ipsum, zero emoji-as-icons.
 3. **`<Screen> / State - Error`**
-   - Distinguish recoverable fetch failure (inline error card/banner with specific cause + *"Try again"* button) or form validation error (inline field-level error message bound to semantic error tokens + summary banner).
+   - Distinguish recoverable fetch failure (inline error card/banner stating the specific cause + a retry button naming the affected item, e.g., *"Retry loading orders"*) or form validation error (inline field-level error message bound to semantic error tokens + summary banner).
    - Never rely on color alone: include clear error text and semantic icon/indicator with `>= 4.5:1` contrast (`inspect.contrast`).
-4. **`<Screen> / State - Long-Text Overflow`**
-   - Stress-test the screen with realistic extra-long strings (e.g., 45-character user name, 2-line localized title, 7-digit currency value, long email address).
-   - Verify Auto Layout wrapping, truncation/ellipsis rules, and minimum spacing — running `text.fit {ids: [...], maxLines: 2, minSize: 12, orphans: true}` where fixed-width labels risk clipping — so zero text overflows containers or collides with adjacent buttons/badges.
+4. **`<Screen> / State - Long-Text Overflow` (Adversarial Stress Test)**
+   - Stress-test the screen with realistic worst-case production fixtures — not sanitized demo text:
+     - Extra-long compound/diacritic names (e.g., `Aleksandra Wiśniewska-Kowalczyk`) and **1-letter names** (`Jo`) to verify min-width balance.
+     - Unbreakable long email/identifier (`bartholomew.fitzgerald@northwind-holdings.example.com`) and 2-line localized titles.
+     - Extreme numeric values (`99,999+` badge count, `1,284 members`, 7-digit currency with `tnum`) plus missing optional fields.
+   - Verify Auto Layout wrapping, truncation/ellipsis rules, avatar non-squishing (`sizing: fixed`), and `>= 12px` text-to-badge clearance — running `text.fit {ids: [...], maxLines: 2, minSize: 12, orphans: true}` where fixed-width labels risk clipping — so zero text overflows containers or collides with adjacent buttons/badges.
 
 ---
 

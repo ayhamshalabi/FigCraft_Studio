@@ -13,6 +13,8 @@ description: >-
 
 Perform a fast, **zero-vision-token** structured audit of a FigCraft document or specific version frames using native CLI/MCP inspection—never running PNG renders unless the user explicitly asks for a visual check.
 
+> **Evidence-First Posture:** Audit the screen against the design system and platform language that actually governs it. Preserve the product's visual identity, cite exact node IDs/metrics for every finding, and **prefer zero findings over speculative or generic critiques**.
+
 ---
 
 ## Step 1 — Scoped Data Gathering (Zero Vision Tokens)
@@ -49,7 +51,7 @@ Organize findings across the **5 structured dimensions** (Accessibility, Theming
 4. **Overcrowded Density & Kicker Clutter:** Excessive eyebrow/kicker pills above every title, gradient text on headers, one-sided colored accent bars pasted onto rounded cards, emoji used as UI icons, or Lila Rule default AI-purple glow.
 5. **Shape Consistency Lock Breaks:** Mixing inconsistent corner radii across sibling cards, buttons, or inputs.
 6. **Business-Type Aesthetic Mismatch:** E.g., dark glassmorphism or neon accents applied to a calm cafe, bakery, clinic, or local service app instead of grounded flat surfaces and sharp typography.
-7. **Placeholder Copy:** Any Lorem Ipsum, `"Title here"`, or `"Card 1"` text.
+7. **Copy Craft & Cognitive Load Defects:** Any Lorem Ipsum, `"Title here"`, `"Card 1"`, AI-slop buzzwords (*Elevate*, *Seamless*, *Unleash*, *Revolutionize*), stale relative dates (`"340 days ago"`), pluralization errors (`"1 members"`), vague button labels, or extraneous cognitive load (competing primary CTAs or dense ungrouped chrome).
 
 ### C. Platform Fidelity & Anti-Pattern Check (JSON-First, Zero Automatic PNG Renders)
 
@@ -78,7 +80,7 @@ Whenever a company design language from `design-languages/*.md` is active (Apple
 
 ## Step 3 — Audit Report & Optional Bounded Fix Pass
 
-1. Present a concise, severity-ranked table (`High` / `Medium` / `Low`) with exact **Node ID**, **Category**, **Issue**, and **Recommended Fix**.
+1. Present a concise, severity-ranked table using **`P0` (Blocking)** / **`P1` (High)** / **`P2` (Medium)** / **`P3` (Polish)** bands with exact **Node ID**, **Category**, **Evidence**, and **Recommended Fix**.
 2. Ask if the user wants a **single bounded remediation pass**:
    - If approved, follow the **Hard Prerequisite** first (duplicate `vN` -> `vN+1` + add on-canvas changelog note + prune >3 versions to `99 - Archive`).
    - Run `design.fix` (`{ids: [...]}`) for auto-fixable findings plus one batched `command.batch` call for structural/token fixes.

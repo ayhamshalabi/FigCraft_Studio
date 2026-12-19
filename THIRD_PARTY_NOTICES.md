@@ -4,11 +4,12 @@
 
 ---
 
-## 1. Taste Skill & Taste Skill Classics
+## 1. Taste Skill, Taste Skill Classics & Unlazy
 
 - **Upstream Repositories:**
-  - https://github.com/Leonxlnx/taste-skill
+  - https://github.com/Leonxlnx/taste-skill (including `skills/taste-copywriting`)
   - https://github.com/Leonxlnx/taste-skill-classics
+  - https://github.com/Leonxlnx/unlazy
 - **Original Author:** Leonxlnx
 - **License:** MIT License
 - **Adapted Concepts in `figcraft-studio`:**
@@ -16,6 +17,8 @@
   - Business-Type Aesthetic Matching (calm flat surfaces and sharp typography for cafes, retail, hospitality, and everyday physical services; dark glassmorphism/neon restricted to software/dev-tools/gaming unless requested)
   - Anti-slop prohibitions (Lila Rule against default AI-purple glows, no generic 3-equal-card rows, Shape Consistency Lock)
   - Optional 1–10 steering dials (`DESIGN_VARIANCE`, `VISUAL_DENSITY`, `MOTION_INTENSITY`)
+  - Plain-language, anti-buzzword interface copywriting rules (`taste-copywriting`: 2–4 word action+object CTAs, item-specific retry buttons, no AI-slop clichés)
+  - Testable brief acceptance criteria verified during the 1-shot Visual Self-QA Gate (inspired by `unlazy`)
   - *Adaptation Note:* `figcraft-studio` adds an explicit **Font-Conflict Precedence Rule** ensuring company design-language specifications (`design-languages/*.md`), user-requested fonts, and cross-OS bundled OFL fallbacks (`Inter`, `Roboto`, `Noto Sans`) take strict precedence over Taste Skill's legacy `Inter` ban while preserving all layout, hierarchy, and anti-slop rules.
 
 ### Full MIT License Notice
@@ -51,11 +54,9 @@ SOFTWARE.
 - **Upstream Repository:** https://github.com/emilkowalski/skills
 - **Original Author:** Emil Kowalski
 - **License:** MIT License
-- **Adapted Concepts in `figcraft-studio` (Isolated Strictly to Phase 2 `skills/figcraft-to-code/SKILL.md`):**
-  - Animation Decision Framework (never animate 100+/day high-frequency keyboard actions; reserve motion delight for rare or spatial-context transitions)
-  - Easing & spring physics discipline (`ease-out` under 300ms for entrances/exits, never `ease-in` on dropdowns, calibrated springs for interruptible/gesture UI, avoiding `transition: all`)
-  - Tactile component craft (`transform: scale(0.97)` on pressable `:active` buttons, `scale(0.95) + opacity: 0` entry/exit rather than `scale(0)`, trigger-anchored `transform-origin` on popovers)
-  - Touch, typography, and accessibility polish (`@media (hover: hover) and (pointer: fine)` hover gating, `tabular-nums` for dynamic numbers, `65ch` prose measure cap, `:focus-visible` keyboard rings, and mandatory `prefers-reduced-motion: reduce` fallbacks)
+- **Adapted Concepts in `figcraft-studio`:**
+  - **Phase 2 (`skills/figcraft-to-code/SKILL.md`, `references/code-polish-checklist.md`):** Animation Decision Framework (never animate 100+/day high-frequency keyboard actions), easing & spring physics discipline (`ease-out` < 300ms, interruptible springs, no `transition: all`), tactile component craft (`scale(0.97)` on `:active`, `scale(0.95) + opacity: 0`, trigger-anchored `transform-origin`), touch/a11y polish (`@media (hover: hover) and (pointer: fine)`, `tabular-nums`, `65ch` prose cap, `prefers-reduced-motion`), and mobile-native web & zero-CLS fixes (`mobile-native`, `gestures`, `fix-layout-shift`, `ui-cheatsheet.md`).
+  - **Phase 1 Canvas Craft & Stress States (`rules/design-standards.md`, `skills/design-states/SKILL.md`):** Static visual micro-craft from `ui-cheatsheet.md` (eased multi-stop gradients, `-0.02em` large display tracking, absolute dates after 1 week, accurate pluralization) and worst-case adversarial stress-test fixtures from `break-ui`.
 
 ### Full MIT License Notice
 
@@ -94,7 +95,8 @@ SOFTWARE.
 - **Adapted Concepts in `figcraft-studio`:**
   - Four surface intent modes (`Operate`, `Persuade`, `Read`, `Experience`)
   - Compact anti-slop defect checks (no nested cards, no repetitive icon+heading+text card grids, no kicker/eyebrow clutter, no gradient text, no one-sided accent bars on rounded boxes, no emoji-as-icons)
-  - Bounded verification passes and 5-dimension structured audit discipline (`rules/design-standards.md`, `skills/design-audit/SKILL.md`)
+  - Bounded verification passes, 5-dimension structured audit discipline, Cognitive Load & `P0–P3` severity bands (`critique-rubric.md`, `critique.md` -> `skills/design-audit/SKILL.md`)
+  - Native iOS & Android "slop test" platform fidelity checks (`ios.md`, `android.md` -> `design-languages/apple-hig.md`, `design-languages/google-material-3.md`) and edge-case hardening (`harden.md` -> `skills/design-states/SKILL.md`)
   - Concise steering cues (`critique`, `audit`, `polish`, `bolder`, `quieter`, `distill`)
 
 ### Apache License 2.0 Attribution & NOTICE
@@ -120,4 +122,84 @@ Compact distilled checklists, surface intent classifications, anti-slop
 heuristics, and audit concepts from Impeccable were adapted and reformulated
 for native FigCraft (storytold/figcraft) canvas and JSON-audit workflows inside
 figcraft-studio.
+```
+
+---
+
+## 4. UI Skills (`ibelick/ui-skills` & `ibelick/skills`)
+
+- **Upstream Repositories:**
+  - https://github.com/ibelick/ui-skills
+  - https://github.com/ibelick/skills
+- **Website:** https://www.ui-skills.com/
+- **Original Author:** Julien Thibeaut (Ibelick)
+- **License:** MIT License
+- **Adapted Concepts in `figcraft-studio`:**
+  - Evidence-first, identity-preserving audit posture (`improve-ui` -> `skills/design-audit/SKILL.md`)
+  - Phase 2 accessibility, baseline UI, and compositor/scroll motion-performance checklists (`baseline-ui`, `fixing-accessibility`, `fixing-motion-performance` -> `references/code-polish-checklist.md`)
+
+### Full MIT License Notice
+
+```text
+MIT License
+
+Copyright (c) 2026 Julien Thibeaut
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
+---
+
+## 5. Vercel Labs Web Interface Guidelines & MIT-Licensed UI Skills
+
+- **Upstream Repositories (MIT-Licensed Portions Only):**
+  - https://github.com/vercel-labs/web-interface-guidelines (MIT License)
+  - https://github.com/vercel-labs/agent-skills — specifically `skills/composition-patterns` (`license: MIT`) and `skills/react-view-transitions` (`license: MIT`)
+- **Original Author:** Vercel Labs
+- **License:** MIT License
+- **Adapted Concepts in `figcraft-studio` (Strictly Isolated to Phase 2 `references/code-polish-checklist.md`):**
+  - Production web interface guidelines (`color-scheme`, `theme-color`, URL navigation state, form `autocomplete`, `touch-action`, `Intl.*` locale formatting, explicit image dimensions, typographic punctuation)
+  - Compound-component composition discipline when mapping FigCraft `componentSet` variants to React components (`composition-patterns`)
+  - Native `<ViewTransition>` / `document.startViewTransition` continuity guidance (`react-view-transitions`)
+
+### Full MIT License Notice
+
+```text
+MIT License
+
+Copyright (c) 2025 Vercel Labs
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
 ```

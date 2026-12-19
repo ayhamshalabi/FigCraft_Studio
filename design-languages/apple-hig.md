@@ -13,6 +13,7 @@ Apple HIG is built on **hierarchy, harmony, and consistency** — the UI defers 
 - **Concentric Geometry:** Every nested corner shares a visual center (`innerRadius = max(0, outerRadius - padding)`), giving hardware bezels, sheets, cards, and inner buttons one cohesive continuous curvature.
 - **Optical Restraint:** Use weight, opacity, and vertical breathing room before reaching for borders or extra backgrounds. Hero numbers in Weather, Clock, and Health breathe in `Thin`/`Light` display weights rather than heavy web bolding.
 - **One Strong Accent:** Keep system controls neutral and reserve a single semantic `accentColor` (or domain status colors like UV yellow / AQI green) for interactive intent.
+- **The iOS Slop Test:** Would a fluent iPhone user trust this screen, or spot a *"ported from a website"* tell (reinvented nav bars, web-shaped rectangular buttons, hover-only affordances, or actions stuffed into tab bars)? Default to native HIG controls (`44 x 44pt` touch targets, `11pt` text floor, `17pt` Body, edge-swipe back preserved) and express brand through tint, type, and imagery.
 
 ---
 
@@ -183,3 +184,4 @@ Always bind icons via `component.addProperty {type: "instanceSwap"}` on repeatab
 | Wrap or size metric text (`sizingH: "fill"`) with concise units so `"4 Moderate"` fits cleanly inside `padding: 16`. | Do NOT let fixed-width text clip past card edges (`"4 Moderat|"`). |
 | Show iPhone `9:41` + Dynamic Island + horizontal battery + `134 x 5pt` Home Indicator (or macOS left traffic lights). | Do NOT leak Android punch-hole cutouts, Material FABs, 3-button nav bars, or Windows caption controls. |
 | Match row count to heading (`7-DAY FORECAST` = 7 rows) and keep `>= 4px` clearance inside compass tick rings. | Do NOT label a card `7-DAY FORECAST` with only 5 rows or let compass `N`/`S` labels touch tick marks. |
+| Reserve tab bars strictly for 2–5 top-level sections, keep `>= 11pt` minimum text, and leave left-edge swipe-back unobstructed. | Do NOT put one-off actions inside a tab bar, ship sub-`11pt` micro-copy, or build web-style header chrome over safe areas. |

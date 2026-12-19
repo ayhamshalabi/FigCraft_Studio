@@ -127,7 +127,10 @@ Loaded **only** when explicitly requested so unused specifications consume zero 
 - **Microsoft Fluent 2 (WinUI 3 & Fluent UI React v9)** — [`design-languages/microsoft-fluent-2.md`](design-languages/microsoft-fluent-2.md)
 - **IBM Carbon Design System (v11)** — [`design-languages/ibm-carbon.md`](design-languages/ibm-carbon.md)
 
-Verified on-demand OS chrome and micro-visualization JSON recipes (iOS Dynamic Island, Android punch-hole, Win11 `AppWindowTitleBar`, Carbon `UI Shell`, gradient range bars, `arc` gauges, SVG sparklines, and `text.fit`): [`references/os-chrome-and-viz.md`](references/os-chrome-and-viz.md).
+Verified on-demand references (loaded only when needed so unused context stays zero):
+
+- **OS Chrome & Micro-Visualization JSON Recipes** (iOS Dynamic Island, Android punch-hole, Win11 `AppWindowTitleBar`, Carbon `UI Shell`, gradient range bars, `arc` gauges, SVG sparklines, and `text.fit`): [`references/os-chrome-and-viz.md`](references/os-chrome-and-viz.md)
+- **Phase 2 Design-to-Code Polish Checklist** (strictly isolated to `/figcraft-to-code` — accessibility, motion performance, mobile-native web, zero CLS, compound components, View Transitions, and i18n): [`references/code-polish-checklist.md`](references/code-polish-checklist.md)
 
 ---
 
@@ -149,9 +152,11 @@ Verified on-demand OS chrome and micro-visualization JSON recipes (iOS Dynamic I
 
 `figcraft-studio` incorporates distilled, adapted UI craft heuristics, anti-slop rules, and Phase 2 interaction engineering principles from free, open-source community projects:
 
-- **Taste Skill & Taste Skill Classics** by Leonxlnx — MIT License
-- **Emil Design Engineering (`emilkowalski/skills`)** by Emil Kowalski — MIT License (strictly isolated to Phase 2 `/figcraft-to-code`)
+- **Taste Skill, Taste Skill Classics & Unlazy** by Leonxlnx — MIT License
+- **Emil Design Engineering (`emilkowalski/skills`)** by Emil Kowalski — MIT License (runtime motion/mobile/CLS rules strictly isolated to Phase 2 `/figcraft-to-code`; static micro-craft & stress fixtures adapted for Phase 1)
 - **Impeccable (`pbakaus/impeccable`)** by Paul Bakaus — Apache License 2.0
+- **UI Skills (`ibelick/ui-skills` & `ibelick/skills`)** by Julien Thibeaut — MIT License
+- **Vercel Labs Web Interface Guidelines & MIT UI Skills (`vercel-labs/web-interface-guidelines`, `composition-patterns`, `react-view-transitions`)** by Vercel Labs — MIT License (strictly isolated to Phase 2 `/figcraft-to-code`)
 
 See [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) for complete license texts, copyright notices, and Apache-2.0 modification notices.
 
