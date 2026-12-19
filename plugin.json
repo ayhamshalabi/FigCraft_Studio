@@ -1,7 +1,10 @@
 {
   "name": "figcraft-studio",
   "displayName": "FigCraft Studio",
-  "version": "1.4.0",
+  "version": "1.5.0",
+  "author": "Ayham Shalabi",
+  "homepage": "https://github.com/ayhamshalabi/FigCraft_Studio",
+  "repository": "https://github.com/ayhamshalabi/FigCraft_Studio",
   "description": "End-to-end UI/UX design-to-code studio for Google Antigravity powered by native FigCraft desktop (storytold/figcraft) and figcraft-cli MCP. Run /figcraft-help for available commands, design languages, and steering dials.",
   "suggestedPrompts": [
     "Set up FigCraft MCP and verify my local figcraft-cli connection (/figcraft-setup)",

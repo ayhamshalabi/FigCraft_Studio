@@ -30,7 +30,7 @@ Thank you for helping improve `figcraft-studio`! Every contribution must preserv
 
 1. Create `design-languages/<vendor-system>.md` (lowercase kebab-case).
 2. Start with a clear on-demand loading note (`Load this preset only when the user explicitly requests ...`).
-3. Structure each guide as a real **~180–240 line Native Platform Guide** with all 6 required sections (enforced in CI):
+3. Structure each guide as a real **~160–240 line Native Platform Guide** with all 6 required sections (enforced in CI):
    - Philosophy & Visual Signature
    - Layout & Navigation Decision Matrix (by app archetype)
    - FigCraft 0.21.0 Material & Geometry Recipes (verified `node.set` / `effect.add` properties)

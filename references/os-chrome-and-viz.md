@@ -41,7 +41,7 @@
 
 ### B. Android (Material 3 / Samsung One UI) — Punch-Hole Status Bar (`412 x 36`) & Gesture Bar
 ```json
-// Status bar (non-9:41 time, circular center punch-hole camera, Android signal/Wi-Fi/vertical battery)
+// Status bar (non-9:41 time, circular center punch-hole camera, Android solid cellular wedge/Wi-Fi/battery — never iOS stepped rounded bars!)
 {
   "type": "frame", "name": "Chrome/Android-StatusBar", "width": 412, "height": 36,
   "props": { "fill": "none", "layout": "horizontal", "mainAlign": "spaceBetween", "crossAlign": "center", "padding": [6, 20, 6, 20] },
@@ -80,14 +80,6 @@
     { "type": "frame", "name": "IconSlot", "width": 18, "height": 18, "props": { "fill": "none" } },
     { "type": "text", "name": "Label", "text": "Today", "props": { "fontFamily": "Segoe UI Variable", "fontWeight": 600, "fontSize": 14, "fill": "#242424" } }
   ]
-}
-```
-
-### D. IBM Carbon v11 — `UI Shell` Global Header (`1440 x 48`, `g100`)
-```json
-{
-  "type": "frame", "name": "Chrome/Carbon-UIShellHeader", "width": 1440, "height": 48,
-  "props": { "fill": "#161616", "cornerRadius": 0, "layout": "horizontal", "mainAlign": "spaceBetween", "crossAlign": "center", "strokes": [{"type": "solid", "color": "#393939"}], "strokeSides": [0, 0, 1, 0], "strokeWeight": 1 }
 }
 ```
 
@@ -137,7 +129,7 @@ Combine at least **4 visual layers** inside a clipped map frame (`clip: true`, `
 1. Subtle land/water vector coastline polygon (`vector`) + soft `0.5px` lat/lon gridlines (`10–14%` opacity).
 2. Soft feathered precipitation band (`radialGradient` or multi-stop translucent contour `vector` paths at `20%` -> `45%` -> `70%` opacity + `layerBlur` `radius: 12`).
 3. Crisp user location marker: outer translucent halo (`24px`, `25%` accent) + white ring (`12px`, `2px` white stroke) + accent center dot (`8px`).
-4. Floating map legend pill + timestamp chip (`12:30 PM`, `backgroundBlur`) anchored cleanly in corners.
+4. Floating map legend pill (`Light` [gradient bar] `Heavy` — include **both** endpoints!) + timestamp/timeline chip (`12:30 PM`, `backgroundBlur`; give inner track `sizingH: "fill"` so `sum(labels + gaps + padding) <= pill.width`).
 
 ### E. Preventing Card Text Clipping (`text.fit`)
 After populating compact metric cards (e.g., `"4 Moderate"`, `"19 km/h"`), set `sizingH: "fill"` / `textAutoResize: "height"` (or fixed width) and run `text.fit {ids: [<metric_value_ids>], maxLines: 1, minSize: 18, orphans: true}` whenever values might exceed container width.

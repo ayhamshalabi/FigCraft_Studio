@@ -20,7 +20,7 @@ Adapt an existing FigCraft screen across **Mobile**, **Tablet**, and **Desktop**
 2. Confirm which breakpoints to generate (default: all missing members of the trio):
    - **Mobile (`mobile`):** `390 x 844` (4 columns, `16px` margins, `16px` gutter, `>= 44–48px` touch targets).
    - **Tablet (`tablet`):** `834 x 1194` (8 columns, `24px` margins, `20–24px` gutter).
-   - **Desktop (`desktop`):** `1440 x 900` (12 columns, `24–32px` margins, `24px` gutter; or 16 columns if IBM Carbon is active).
+   - **Desktop (`desktop`):** `1440 x 900` (12 columns, `24–32px` margins, `24px` gutter).
 3. If a company preset from `design-languages/*.md` is active, honor its exact breakpoint widths and navigation adaptation rules.
 
 ---

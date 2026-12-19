@@ -42,7 +42,7 @@ Unless filtered out by Step 1:
      - **Phase 2 — Fresh-Chat Code Handoff** (code generation/handoff skills such as `/figcraft-to-code` and any newly added Phase 2 skills)
 2. **Discover Design Languages (`design-languages/*.md`):**
    - List every `.md` file inside `<plugin-root>/design-languages/`.
-   - Extract the filename slug (without `.md`, e.g., `apple-hig`, `google-material-3`, `samsung-one-ui`, `microsoft-fluent-2`, `ibm-carbon`, plus any custom presets added later) and read the first Markdown `#` heading line of each file to get its display name.
+   - Extract the filename slug (without `.md`, e.g., `apple-hig`, `google-material-3`, `samsung-one-ui`, `microsoft-fluent-2`, plus any custom presets added later) and read the first Markdown `#` heading line of each file to get its display name.
 
 ---
 

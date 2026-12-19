@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.1",
   "plugin": "figcraft-studio",
-  "pluginVersion": "1.4.0",
+  "pluginVersion": "1.5.0",
   "upstreamTarget": "storytold/figcraft",
   "verifiedFigcraftCliVersion": "0.21.0",
   "mcpRegistration": {
@@ -132,11 +132,6 @@
       "id": "microsoft-fluent-2",
       "name": "Microsoft Fluent 2 (WinUI 3 & Fluent UI React v9)",
       "path": "design-languages/microsoft-fluent-2.md"
-    },
-    {
-      "id": "ibm-carbon",
-      "name": "IBM Carbon Design System (v11)",
-      "path": "design-languages/ibm-carbon.md"
     }
   ],
   "onDemandReferences": [

@@ -29,9 +29,9 @@ Whenever the user asks to edit, tweak, or iterate on an **existing** screen or d
 
 ### Step 0 — Mandatory Pre-Brief Web Research Gate (New Designs Only)
 
-Before drafting `DESIGN_BRIEF.md` for any **new** design, screen archetype, or design-language switch — **even when the user explicitly requests a company design language** (Apple HIG, Material 3, Fluent 2, Samsung One UI, IBM Carbon) — run **2–3 targeted web searches**:
+Before drafting `DESIGN_BRIEF.md` for any **new** design, screen archetype, or design-language switch — **even when the user explicitly requests a company design language** (Apple HIG, Material 3, Fluent 2, Samsung One UI) — run **2–3 targeted web searches**:
 
-1. **Current Official Spec Check:** Verify the latest official design guidelines and native component anatomy for the requested design language (e.g., official HIG Liquid Glass / Material 3 Expressive / WinUI 3 Fluent 2 / One UI / Carbon v11 docs) to prevent drift against the local preset.
+1. **Current Official Spec Check:** Verify the latest official design guidelines and native component anatomy for the requested design language (e.g., official HIG Liquid Glass / Material 3 Expressive / WinUI 3 Fluent 2 / One UI docs) to prevent drift against the local preset.
 2. **Real-World Domain Inspiration:** Search for real-world visual references of the exact app domain on that exact platform (e.g., native iOS Weather, Google Pixel Weather, native Windows 11 apps, Mobbin, or official platform showcases) to ground native chrome, material depth, typographic weight, and screen hierarchy in shipping apps.
 
 > **Token-Saving Scope Rule:** Run this gate **only** for new designs, major visual direction resets, or design-language switches. **Skip** web research on minor incremental revisions (`v1 -> v2` spacing, color, copy, or polish tweaks in Workflow B) unless the user explicitly asks for fresh inspiration.
@@ -43,7 +43,7 @@ On any **new** app, website, or multi-screen product, **STOP before drawing the 
 - **Product & Audience:** 1-line Design Read (domain, audience, vibe).
 - **Screens & Core Flow:** Ordered list of screens to build.
 - **Target Viewport:** Primary frame dimensions (e.g., `390 x 844` iOS, `412 x 915` Android, `1440 x 900` WinUI 3/desktop).
-- **Design Language:** Selected company preset from `design-languages/*.md` (loaded on demand only if requested) or custom grounded system. *(Available presets: `apple-hig`, `google-material-3`, `ibm-carbon`, `microsoft-fluent-2`, `samsung-one-ui` — check `design-languages/` for any extras.)*
+- **Design Language:** Selected company preset from `design-languages/*.md` (loaded on demand only if requested) or custom grounded system. *(Available presets: `apple-hig`, `google-material-3`, `microsoft-fluent-2`, `samsung-one-ui` — check `design-languages/` for any extras.)*
 - **Surface Intent Mode:** `Operate` | `Persuade` | `Read` | `Experience`.
 - **Business-Type Aesthetic Fit:** Confirm calm/tactile vs. software/pro-tool visual posture.
 - **Optional Steering Dials:** `DESIGN_VARIANCE` (1–10), `VISUAL_DENSITY` (1–10), `MOTION_INTENSITY` (1–10, recorded for Phase 2 `/figcraft-to-code` handoff).
@@ -73,10 +73,10 @@ On any **new** app, website, or multi-screen product, **STOP before drawing the 
 1. Create the active working page (e.g., `01 - App Screens`) and name top-level screen frames clearly with version tags (e.g., `v1 / Home`, `v1 / Detail`).
 2. Construct each screen in **batched MCP calls** (`batch` / `command.batch`), instantiating components from `00 - Design System`, binding fills/radii/spacing to variables (`variable.bind`), and applying the active preset's **FigCraft 0.21.0 Material & Geometry Recipes** (plus on-demand OS chrome & micro-viz snippets in `references/os-chrome-and-viz.md` when drawing status bars, Win11 title bars, range bars, `arc` gauges, sparklines, or radar maps).
 3. Enforce every craft rule:
-   - Auto Layout (`layout.add` or `layout: "grid"`) on all structural containers; avoid fixed-width text overflow by checking `sizingH: "fill"` / `textAutoResize` and running `text.fit {ids: [...], maxLines: 1, minSize: ..., orphans: true}` on compact metric values (e.g., `"4 Moderate"`) that might clip past card bounds.
-   - Distinct icon per nav destination & micro-visualizations inside data/metric cards (no plain text-only metric boxes or 2-oval map placeholders).
+   - Auto Layout (`layout.add` or `layout: "grid"`) on all structural containers — set explicit `rowTracks` (or `height >= row1 + rowGap + row2`) on 2D grids so tall Row 1 tiles never crush Row 2 gaps, size horizontal pill/timeline tracks with `sizingH: "fill"` so `sum(children + gaps + padding) <= parent.width`, and avoid fixed-width text overflow (`sizingH: "fill"` / `textAutoResize` + `text.fit {ids: [...], maxLines: 1, minSize: ..., orphans: true}` on compact metric values).
+   - Distinct icon per nav destination, foreground glyphs inside decorative list badges, and micro-visualizations inside data/metric cards (no plain text-only metric boxes, empty pastel `star` shapes, or 2-oval map placeholders).
    - **Platform-First Topology:** Never clone one wireframe skeleton across multiple operating systems when building multi-language comparisons.
-   - Semantic layer naming (`Header/TopBar`, `List/TransactionRow`, never `Frame 42`), plain-language domain copy (2–4 word action+object CTAs, zero Lorem Ipsum, zero AI-slop buzzwords like *Elevate*/*Seamless*, absolute dates after 1 week, proper pluralization), and eased multi-stop fade gradients where overlays blend into backdrops.
+   - Semantic layer naming (`Header/TopBar`, `List/TransactionRow`, never `Frame 42` or stale button names like `Btn/HourlyChart` labeled `"Open Radar Map"`), plain-language domain copy (no literal template names like `"Now Bar"`, uniform units/city names/time spacing across screens, 2–4 word action+object CTAs, zero Lorem Ipsum, zero AI-slop buzzwords like *Elevate*/*Seamless*, absolute dates after 1 week, proper pluralization), and eased multi-stop fade gradients where overlays blend into backdrops.
    - **Font-Conflict Precedence Rule:** Company design-language specs (`design-languages/*.md`), user-requested fonts, and cross-OS fallbacks (`Inter`, `Roboto`, `Noto Sans`) strictly override Taste Skill's legacy `Inter` ban; all other anti-slop rules still apply in full.
    - **Anti-Slop Checks:** No nested card-in-card clutter (including bordered/filled hourly tiles inside a bordered/filled card), no lazy 3-equal-card rows, no decorative kicker pills, no gradient headings, no one-sided colored accent bars on rounded boxes, no emoji-as-icons, no Lila Rule AI-purple glow, no skipped heading levels.
 
@@ -84,14 +84,14 @@ On any **new** app, website, or multi-screen product, **STOP before drawing the 
 
 1. Invoke `screenshot` **once** per newly built screen (or one composite overview screenshot of the working page) **plus 1 composite screenshot of `00 - Design System`** before declaring the `v1` build complete.
 2. Visually inspect against the **8-Point Visual QA Checklist**:
-   1. **Zero text clipping or overflow** (check wide values such as `"4 Moderate"` inside compact cards and tight headers).
-   2. **Distinct, semantically accurate icon** on every navigation item, tab, and card (zero repeated House/dot icons).
-   3. **Real multi-path icon & micro-viz craft** (zero 1-primitive circles/squares, preserved inner cutouts on filled active icons, crisp gauges/bars/curves, layered radar/map contours).
-   4. **Authentic surface & material depth** (real `glass` / `backgroundBlur` / Mica + `1px` strokes / tonal stepping; zero muddy flat boxes or card-in-card nesting).
-   5. **Balanced viewport density** (no large dead empty bottom/right voids on desktop frames).
-   6. **True native OS feel** (platform-specific topology, authentic display weights, zero cross-OS chrome leaks).
-   7. **`00 - Design System` canvas hygiene** (zero colliding `❖` component titles or gray top-level frame labels, `>= 48px` section gaps, `>= 44px` clearance above components, and labeled color swatches with token names + hex codes).
-   8. **Data-copy parity, chart alignment & sibling baseline alignment** (rendered list/row counts match titles like `7-DAY FORECAST`, sparkline/curve points sit directly over each column label center X, `>= 12px` clearance between text and adjacent badges/gauges, and sibling cards in a horizontal row share equal heights and aligned footer baselines).
+   1. **Zero text clipping, padding overflow, or timeline crowding** (check wide values such as `"4 Moderate"`, stacked city temps vs `height - topPad - bottomPad`, and horizontal pill/timeline `sum(children + gaps + padding) <= parent.width`).
+   2. **Distinct, semantically accurate icon** on every navigation item, tab, card, and decorative list badge (zero repeated House/dot icons or empty pastel `star`/circle badges).
+   3. **Real multi-path icon & micro-viz craft** (zero 1-primitive circles/squares, preserved inner cutouts on filled active icons, crisp gauges/bars/curves, full `Light`–`Heavy` map legends, layered radar/map contours).
+   4. **Authentic surface & material depth** (real `glass` / `backgroundBlur` / Mica + `1px` `strokeSides` / tonal stepping; `00 - Design System` components/variables actually bound instead of detached layers; zero muddy flat boxes or card-in-card nesting).
+   5. **Balanced viewport density** (no large dead empty bottom/right voids on desktop frames and consistent `y: 0` top-bar framing on mobile).
+   6. **True native OS feel & cross-screen consistency** (platform-specific topology, authentic display weights, consistent units/city naming/time spacing across screens, zero template-label leaks like `"Now Bar"`, zero cross-OS chrome leaks).
+   7. **`00 - Design System` canvas hygiene** (zero colliding `❖` component titles or gray top-level frame labels, `>= 48px` section gaps, `>= 44px` clearance above components, labeled color swatches with token names + hex codes, and text style weights synced to rendered screens).
+   8. **Data-copy parity, chart/grid alignment & sibling baseline alignment** (rendered list/row counts match titles like `7-DAY FORECAST`, `layout: "grid"` sets explicit `rowTracks` / preserves full row gaps, sparkline/curve points sit directly over each column label center X, `>= 12px` clearance between text and adjacent badges/gauges, and sibling cards in a horizontal row share equal heights and aligned footer baselines).
 3. If any check fails, apply **at most 1 bounded batched fix pass** (`batch` / `command.batch`).
 4. Save a milestone snapshot (`file.saveVersion {name: "v1 - Initial Screens"}`) and save the `.figcraft` file (`file.save` / `file.saveAs`).
 

@@ -36,13 +36,13 @@ Organize findings across the **5 structured dimensions** (Accessibility, Theming
 
 ### A. Technical Defects
 1. **Missing Fonts & Parity:** Unavailable font families reported by `file.fontReport` without documented bundled OFL fallbacks (`Inter`, `Roboto`, `Noto Sans`, `Noto Sans Arabic`). Confirm Font-Conflict Precedence Rule is respected.
-2. **Unnamed / Generic Layers:** Default layer names (`Frame 42`, `Rectangle 7`, `Group 3`) instead of semantic paths (`Header/NavBar`, `Card/OrderRow`).
-3. **Hardcoded Hex Colors & Unbound Tokens:** Raw hex fills/strokes or literal spacing/radius numbers bypassing `00 - Design System` variables (`token.hardcoded-color`, `token.hardcoded-number`) or breaking Light/Dark mode switching.
-4. **Broken Auto Layout, Overflow & Grid Drift:** Manual absolute positioning inside structural lists/headers/cards, fixed-width text layers (`textAutoResize: "none"` or wide single-line strings inside narrow Auto Layout cards) risking clipping past parent bounds, or off-grid spacing (`spacing.off-grid` — ensure `design.configure` sets `grid: 4` when using a 4px sub-grid alongside an 8px base grid).
-5. **Duplicate Sibling Navigation Icons:** Any nav bar, tab bar, or `NavigationView` sidebar where `>= 2` sibling items share the same icon `mainComponentName` or identical vector `path` (indicates missing `instanceSwap` binding or duplicated hardcoded glyph).
-6. **1-Primitive Fake Icons & Maps:** Icon frames/slots containing only a single `ellipse` or `rectangle`, active filled icons missing interior cutouts (e.g., Calendar turning into a solid square), or map/radar placeholders built from `<= 2` raw ellipses.
-7. **WCAG Contrast Failures:** Text below `4.5:1` (normal) / `3.0:1` (large >= 18pt or 14pt bold), or UI controls/borders below `3.0:1` as reported by `inspect.contrast`.
-8. **Design-Language Drift:** If a preset from `design-languages/*.md` was chosen (e.g., Material 3, Apple HIG, One UI, Fluent 2, Carbon), flag deviations in radii, shell height, typography scale, or surface layering.
+2. **Unnamed, Generic, or Stale Layers:** Default layer names (`Frame 42`, `Rectangle 7`, `Group 3`) or stale action names contradicting visible labels (e.g., `Btn/HourlyChart` displaying `"Open Radar Map"`) instead of semantic paths (`Header/NavBar`, `Card/OrderRow`).
+3. **Hardcoded Hex Colors, Unbound Tokens & Detached System:** Raw hex fills/strokes or literal spacing/radius numbers bypassing `00 - Design System` variables (`token.hardcoded-color`, `token.hardcoded-number`), or screens using `0` component instances / `0` variable bindings despite a populated `00 - Design System` page.
+4. **Broken Auto Layout, Overflow, Grid Collapse & Spacing Drift:** Manual absolute positioning inside structural lists/headers/cards; fixed-width text layers (`textAutoResize: "none"`) clipping past parent bounds; **horizontal container overflow** (`sum(child widths) + gaps + horizontal padding > parent.width`, e.g., timeline pills where labels touch the progress track); **vertical padding-box overflow** (`child.height > parent.height - topPad - bottomPad`); **2D `layout: "grid"` empty `rowTracks`** allowing tall Row 1 tiles to crush Row 2's vertical gap; asymmetric sibling/card padding; or off-grid spacing (`spacing.off-grid` — ensure `design.configure` sets `grid: 4` when using a 4px sub-grid).
+5. **Duplicate Sibling Navigation Icons & Empty List Badges:** Any nav bar, tab bar, or `NavigationView` sidebar where `>= 2` sibling items share the same icon `mainComponentName` or identical vector `path` (missing `instanceSwap` binding), or decorative `star`/circle list badges containing zero foreground icon/avatar layers.
+6. **1-Primitive Fake Icons & Maps:** Icon frames/slots containing only a single `ellipse` or `rectangle` (including bare yellow circles for sun icons), active filled icons missing interior cutouts (e.g., Calendar turning into a solid square), `More` icons rendered as thick pill blobs, or map/radar placeholders built from `<= 2` raw ellipses.
+7. **WCAG Contrast Failures (Verify Hollow Arc Overlaps):** Text below `4.5:1` (normal) / `3.0:1` (large >= 18pt or 14pt bold), or UI controls/borders below `3.0:1` as reported by `inspect.contrast`. **Nuance:** confirm visually/geometrically whether text centered inside a transparent `ellipse` `arc` gauge actually sits on the background fill rather than the ring stroke (engine bbox checks can trigger false positives).
+8. **Design-Language Drift:** If a preset from `design-languages/*.md` was chosen (e.g., Material 3, Apple HIG, One UI, Fluent 2), flag deviations in radii, shell height, typography scale, or surface layering.
 
 ### B. Distilled Impeccable & Taste Skill Anti-Slop Defects
 1. **Nested Card-in-Card Clutter:** Boxes inside boxes inside boxes — explicitly including bordered/filled mini-cards wrapped inside another bordered/filled hourly forecast strip or metric container instead of clean typographic grouping or stepped flat surfaces.
@@ -51,29 +51,28 @@ Organize findings across the **5 structured dimensions** (Accessibility, Theming
 4. **Overcrowded Density & Kicker Clutter:** Excessive eyebrow/kicker pills above every title, gradient text on headers, one-sided colored accent bars pasted onto rounded cards, emoji used as UI icons, or Lila Rule default AI-purple glow.
 5. **Shape Consistency Lock Breaks:** Mixing inconsistent corner radii across sibling cards, buttons, or inputs.
 6. **Business-Type Aesthetic Mismatch:** E.g., dark glassmorphism or neon accents applied to a calm cafe, bakery, clinic, or local service app instead of grounded flat surfaces and sharp typography.
-7. **Copy Craft & Cognitive Load Defects:** Any Lorem Ipsum, `"Title here"`, `"Card 1"`, AI-slop buzzwords (*Elevate*, *Seamless*, *Unleash*, *Revolutionize*), stale relative dates (`"340 days ago"`), pluralization errors (`"1 members"`), vague button labels, or extraneous cognitive load (competing primary CTAs or dense ungrouped chrome).
+7. **Copy Craft, Template Leaks & Cross-Screen Consistency:** Any Lorem Ipsum, `"Title here"`, `"Card 1"`, **literal template/component names leaking into visible UI copy** (e.g., `"Now Bar"`, `"Tab Bar"`, `"FAB"`), AI-slop buzzwords (*Elevate*, *Seamless*, *Unleash*, *Revolutionize*), trailing periods on short fragment captions, stale relative dates (`"340 days ago"`), pluralization errors (`"1 members"`), inconsistent city state-codes/unit suffixes/time spacing across sibling screens (`68°F` vs `68°`, `"1 PM"` vs `"1PM"`), vague button labels, or extraneous cognitive load.
 
 ### C. Platform Fidelity & Anti-Pattern Check (JSON-First, Zero Automatic PNG Renders)
 
-Whenever a company design language from `design-languages/*.md` is active (Apple HIG, Material 3, Fluent 2, Samsung One UI, IBM Carbon), inspect the scoped `get_node` JSON tree (chrome frame dimensions, status bar text nodes, fills/opacity/blur/strokes, corner radii, and font weights — **zero PNG renders**) against that preset's **Native Platform Guide** and **Concrete Do vs. Don't Pairs**:
+Whenever a company design language from `design-languages/*.md` is active (Apple HIG, Material 3, Fluent 2, Samsung One UI), inspect the scoped `get_node` JSON tree (chrome frame dimensions, status bar text nodes, fills/opacity/blur/strokes, corner radii, and font weights — **zero PNG renders**) against that preset's **Native Platform Guide** and **Concrete Do vs. Don't Pairs**:
 
 1. **Cross-Platform Chrome & Hardware Leaks:**
    - Flag iOS `9:41` status text, Dynamic Island pills, iPhone battery/signal clusters, or Apple translucent tab bars leaking into Android (Material 3 / Samsung One UI).
    - Flag Android punch-hole cutouts, 3-button nav bars, or Material FABs leaking into Apple HIG.
    - Flag missing Windows 11 `AppWindowTitleBar` + right-aligned Minimize/Maximize/Close caption controls (or leaked macOS traffic-light circles) on WinUI 3 / Fluent 2 desktop screens.
-   - Flag missing `48px` `UI Shell` chrome or leaked mobile hardware frames on IBM Carbon dashboards.
 2. **Surface Material & Native Chrome Fidelity:**
    - Flag flat opaque web-style headers, tab bars, or hard rectangular cards where the active preset requires translucent/Liquid Glass or atmospheric vibrancy surfaces (Apple HIG), stepped tonal containers without heavy black drop shadows (Material 3), Mica backdrop + crisp `1px` elevation strokes (Fluent 2), or AMOLED `#000000` canvas + `#17171A` grouped blocks (One UI Dark).
    - Flag stacked glass-on-glass layers (Apple HIG) or pure `#000000` base dark surfaces on Material 3.
 3. **Typography Weights & Optical Role Fidelity:**
    - Flag off-spec display weights (e.g., heavy `Bold`/`Black` hero numerals on iOS Weather/Clock where HIG calls for `Thin`/`Light` optical display weights, or unemphasized Material 3 Expressive headers).
 4. **Geometry, Topology, Dead-Space & Native Control Idioms:**
-   - Flag rounded `8–16px` buttons/tiles/inputs on IBM Carbon (`0px` sharpness rule), sharp/small corners on One UI section cards (`26px` rounding rule), oversized mobile pills on Fluent 2 desktop (`4px` controls / `8px` cards), or interactive controls trapped in the upper Viewing Area on One UI.
+   - Flag sharp/small corners on One UI section cards (`26px` rounding rule), oversized mobile pills on Fluent 2 desktop (`4px` controls / `8px` cards), or interactive controls trapped in the upper Viewing Area on One UI.
    - Flag **desktop dead-space voids**: desktop frames (`>= 1280px`) leaving `> 25%` unallocated empty canvas below/right of primary content.
    - Flag **cross-platform wireframe cloning**: multi-language comparisons sharing the exact same screen layout skeleton and navigation slot count across Apple HIG, Material 3, and Fluent 2 instead of native app-archetype topologies.
 5. **`00 - Design System` Hygiene, Data-Copy Parity & Alignment Precision:**
    - Flag **`00 - Design System` collisions**: `< 48px` vertical gaps between top-level section frames, `< 44px` clearance above `component`/`componentSet` nodes (colliding purple `❖` headers), icon grid pitch `< 88px × 68px`, or unlabeled color swatches missing token name + hex.
-   - Flag **data-copy parity mismatches**: section headings claiming a count that differs from rendered rows (e.g., `7-DAY FORECAST` displaying only 5 rows).
+   - Flag **data-copy parity, legend & style-weight mismatches**: section headings claiming a count that differs from rendered rows (e.g., `7-DAY FORECAST` displaying only 5 rows), precipitation legend bars omitting `"Heavy"`, or `00 - Design System` text styles defined at different weights than rendered overrides (e.g., style `Regular` vs screen `Extra Light`).
    - Flag **chart & baseline misalignments**: sparkline/curve sample X coordinates drifting from column label centers, text sitting `< 12px` from adjacent visual badges/gauges, or sibling cards in a horizontal row having misaligned footer baselines.
 
 ---

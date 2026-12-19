@@ -4,6 +4,26 @@ All notable changes to `figcraft-studio` are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.5.0] - 2026-12-19
+
+### Removed
+
+- **IBM Carbon Design System (v11):** Deleted `design-languages/ibm-carbon.md` and removed active Carbon references from `manifests/platform-matrix.json`, `references/os-chrome-and-viz.md`, `rules/design-standards.md`, `skills/design-audit/SKILL.md`, `skills/design-explore/SKILL.md`, `skills/design-responsive/SKILL.md`, `skills/design-ui/SKILL.md`, `skills/figcraft-help/SKILL.md`, and `README.md`.
+
+### Added & Changed
+
+- **Fluent 2 Mobile / Responsive Small Guidance (`design-languages/microsoft-fluent-2.md`):** Added an explicit mobile/responsive-small row (`402 x 874` / `390 x 844`, `y: 0` top bar, no desktop caption controls, `16px` card padding) plus Do/Don't checks for `Acrylic` timeline track sizing (`sizingH: "fill"`), beveled `strokeSides: [1, 1, 1.5, 1]` controls, `4px` selected row radius, consistent top bars, and stale layer names.
+- **Platform Precision Guardrails (`apple-hig.md`, `google-material-3.md`, `samsung-one-ui.md`, `references/os-chrome-and-viz.md`):**
+  - **Apple HIG:** Added precipitation `%` cues on rainy days, compass label/unit clearance (`>= 11pt`), `>= 72–74pt` city-card height for `32pt` temp + H/L stacks under `padding: [12, 16]`, synced `00 - Design System` `200`/`300` hero styles, and no trailing periods on short metric captions.
+  - **Google Material 3:** Added `48dp` Filter Chip touch-height rule, explicit `rowTracks` / height math on `layout: "grid"` Bento tiles, foreground weather icons inside `star`/clover list badges (consistent corner radius), and full `Light`–`Heavy` legend endpoints.
+  - **Samsung One UI:** Enforced uniform `cornerSmoothing: 0.8`, `20px` left-inset row hairlines, Viewing Header on every top-level screen (including Radar/Locations), crisp `⋮` (`MoreVert`) + uniform action icon sizes, Galaxy-style cellular indicators, multi-path weather icons + thick `8px` pill tracks, no unrelated `Wind · AQI` merging, and no template labels like `"Now Bar"`.
+  - **OS Chrome & Viz Recipes:** Clarified Android cellular wedge vs. iOS stepped bars, `Light`–`Heavy` legend endpoints, and `sizingH: "fill"` timeline tracks.
+- **Expanded 8-Point Self-QA & `/design-audit` Checks (`rules/design-standards.md`, `/design-ui`, `/design-audit`):** Added checks for horizontal pill/timeline overflow (`sum(children + gaps + pad) <= width`), vertical padding-box overflow, `layout: "grid"` empty `rowTracks` gap collapse, detached design systems (`0` instances / `0` bound variables), empty decorative list badges, stale button names, literal template-label copy leaks, cross-screen format drift (`68°F` vs `68°`, `"1 PM"` vs `"1PM"`), style-to-screen weight drift, and hollow `arc` gauge contrast false positives.
+
+### Fixed & Documentation
+
+- **`README.md`, `CONTRIBUTING.md`, & `plugin.json`:** Replaced `<owner>/figcraft-studio` placeholders with `ayhamshalabi/FigCraft_Studio` (keeping a CLI verification note on `agy plugin install`), corrected the `figcraft-cli mcp` headless-fallback rule, updated guide line-count ranges (`~160–190` in `README.md`, `~160–240` in `CONTRIBUTING.md`), expanded Key Capabilities (`design.assert` and new Self-QA checks), clarified Option 2 working-directory and `--force` flag order, documented the existing automation-root requirement and optional Phosphor/Bootstrap icon download in Prerequisites, added `--no-system-fonts` troubleshooting, added Updating & Uninstalling instructions, added `v1.5.0` label + `CHANGELOG.md`/`CONTRIBUTING.md` links, and added `author`, `homepage`, and `repository` to `plugin.json`.
+
 ## [1.4.0] - 2026-12-19
 
 ### Added & Upgraded

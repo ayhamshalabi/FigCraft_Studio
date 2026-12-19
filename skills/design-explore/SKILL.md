@@ -17,7 +17,7 @@ Generate **2 to 3 genuinely distinct visual directions** side-by-side on a singl
 
 ## Step 0 — Mandatory Pre-Brief Web Research Gate (New Directions Only)
 
-Before drafting directions or touching the canvas for any **new** visual exploration — **even when the user explicitly requests or compares company design languages** (Apple HIG, Material 3, Fluent 2, Samsung One UI, IBM Carbon) — run **2–3 targeted web searches**:
+Before drafting directions or touching the canvas for any **new** visual exploration — **even when the user explicitly requests or compares company design languages** (Apple HIG, Material 3, Fluent 2, Samsung One UI) — run **2–3 targeted web searches**:
 
 1. **Current Official Spec Check:** Verify the latest official guidelines and native component anatomy for each requested design language to avoid drift from local `design-languages/*.md` presets.
 2. **Real-World Domain Inspiration:** Search for real-world visual inspiration for the exact app domain on the target platform(s) (e.g., native iOS Weather, Pixel Weather, Windows 11 native apps, Mobbin, official showcases) so every direction feels genuinely native and grounded in shipping design craft.
