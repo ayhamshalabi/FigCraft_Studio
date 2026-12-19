@@ -69,6 +69,10 @@ Whenever a company design language from `design-languages/*.md` is active (Apple
    - Flag rounded `8–16px` buttons/tiles/inputs on IBM Carbon (`0px` sharpness rule), sharp/small corners on One UI section cards (`26px` rounding rule), oversized mobile pills on Fluent 2 desktop (`4px` controls / `8px` cards), or interactive controls trapped in the upper Viewing Area on One UI.
    - Flag **desktop dead-space voids**: desktop frames (`>= 1280px`) leaving `> 25%` unallocated empty canvas below/right of primary content.
    - Flag **cross-platform wireframe cloning**: multi-language comparisons sharing the exact same screen layout skeleton and navigation slot count across Apple HIG, Material 3, and Fluent 2 instead of native app-archetype topologies.
+5. **`00 - Design System` Hygiene, Data-Copy Parity & Alignment Precision:**
+   - Flag **`00 - Design System` collisions**: `< 48px` vertical gaps between top-level section frames, `< 44px` clearance above `component`/`componentSet` nodes (colliding purple `❖` headers), icon grid pitch `< 88px × 68px`, or unlabeled color swatches missing token name + hex.
+   - Flag **data-copy parity mismatches**: section headings claiming a count that differs from rendered rows (e.g., `7-DAY FORECAST` displaying only 5 rows).
+   - Flag **chart & baseline misalignments**: sparkline/curve sample X coordinates drifting from column label centers, text sitting `< 12px` from adjacent visual badges/gauges, or sibling cards in a horizontal row having misaligned footer baselines.
 
 ---
 

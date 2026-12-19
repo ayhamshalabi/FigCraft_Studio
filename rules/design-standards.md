@@ -43,7 +43,12 @@ Before constructing any application or website screens:
    - **Typography scale:** Display, Headline, Title, Body, Label, and Caption text styles (`style.create`).
    - **Spacing & Radius tokens:** Strict 8px base grid (4px sub-grid for micro-spacing/icon alignment) and a single documented corner-radius scale.
 3. Build reusable base components (`component.create`, `component.createSet`) on `00 - Design System` (buttons, inputs, cards, navigation bars, chips/badges, list rows) and instantiate them on screens instead of drawing detached one-off shapes.
-4. Load an on-demand preset from `design-languages/*.md` **only** when the user requests a specific company design language (Google Material 3, Apple HIG, Samsung One UI, Microsoft Fluent 2, or IBM Carbon).
+4. **`00 - Design System` Canvas-Chrome Spacing Spec:** FigCraft draws a `~20–24px` external label above every top-level frame and a purple `❖ Name` label above every `component` / `componentSet`:
+   - Leave **`>= 48px` vertical gap** between top-level section frames (`DS/Header`, `DS/Typography`, `DS/ColorTokens`, `DS/Icons`, `DS/Components`).
+   - Leave **`>= 44px` vertical clearance** between a section's header/subtitle and the top edge of any `component` or `componentSet` below it so purple `❖` labels never collide with headings.
+   - Space icon component grids at **`>= 88px` horizontal × `>= 68px` vertical pitch** with concise names (`Sun`, `SunFill`, `Map`) so labels never truncate/collide into `❖ Ic... ❖ Ic...`.
+   - Label every color swatch with **token name + hex code** (and Light/Dark rows when both modes exist).
+5. Load an on-demand preset from `design-languages/*.md` **only** when the user requests a specific company design language (Google Material 3, Apple HIG, Samsung One UI, Microsoft Fluent 2, or IBM Carbon).
 
 ---
 
@@ -54,7 +59,7 @@ Before constructing any application or website screens:
 - **Scoped Reads Only:** Track top-level frame IDs and inspect targeted subtrees (`get_node` / scoped `inspect_document`). Avoid whole-document tree dumps (>10 KiB) when only a single screen or component is being edited.
 - **Bounded Passes:** Fix layout, alignment, spacing, or contrast defects in **one batched pass** rather than open-ended micro-tweak loops. Stop once the defect list is resolved and let the user inspect live in the FigCraft window.
 - **1-Shot Mandatory Visual Self-QA Gate (New Builds Only):**
-  - On any **new `v1` build** or **major layout pivot**, invoke `screenshot` **once** per new screen (or one composite overview screenshot of the page) *before* declaring completion. Inspect it against the **6-Point Visual QA Checklist** (zero text clipping/overflow, distinct per-item icons, multi-path icon/micro-viz craft, authentic material depth, balanced viewport density with no dead voids, and true native OS feel), then run **at most 1 bounded batched fix pass** if defects appear.
+  - On any **new `v1` build** or **major layout pivot**, invoke `screenshot` **once** per new screen (or one composite overview screenshot of the working page) **plus 1 composite screenshot of `00 - Design System`** *before* declaring completion. Inspect against the **8-Point Visual QA Checklist** (1. zero text clipping/overflow, 2. distinct per-item icons, 3. multi-path icon/micro-viz craft, 4. authentic material depth, 5. balanced viewport density with no dead voids, 6. true native OS feel, 7. `00 - Design System` canvas hygiene — zero colliding `❖`/frame labels & labeled swatches, 8. data-copy parity, sparkline-to-column X alignment, `>= 12px` text-to-badge clearance, & equal sibling card footer baselines), then run **at most 1 bounded batched fix pass** if defects appear.
   - On **minor incremental revisions** (`v1 -> v2` spacing, color, copy, or small polish tweaks), keep **zero unsolicited screenshots** — only render if the user explicitly asks for *"render preview"* or *"visual check"*.
 
 ---

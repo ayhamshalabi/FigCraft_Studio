@@ -62,8 +62,9 @@ On any **new** app, website, or multi-screen product, **STOP before drawing the 
    - Design review config (`design.configure {preset: "recommended", grid: 4, radii: [...], brand: [...]}` — use `grid: 4` when combining an 8px base grid with 4px micro-spacing so `4px`/`12px`/`20px` steps pass `spacing.off-grid`).
    - Variable collections (`variable.createCollection`, `variable.addMode`, `variable.create`) for `Color` (`Light` / `Dark` modes), `Spacing` (8px grid / 4px sub-grid), and `Radius` (single Shape Consistency Lock scale).
    - **Typography scale & text styles (`style.create`):** When a `design-languages/*.md` preset is active, follow its **authentic optical sizes and weights** (`fontWeight` / `fontVariations` — e.g., `100`–`300` Thin/Light hero numerals on Apple HIG, Baseline + Emphasized roles on Material 3 Expressive, optical Semibold/Regular on Fluent 2, `features: {"tnum": true}` for tabular metrics). Apply a compact `<= 5` size ramp **only** to custom/unbranded screens.
-   - **Distinct Icon Components First:** Check `icons.libraries` and use `icons.insert` if installed; otherwise draw crisp multi-path vector icons via `vector.generate {svg: "..."}` or `vector.create {path}` (zero 1-primitive circles/squares).
+   - **Distinct Icon Components First:** Check `icons.libraries` and use `icons.insert` if installed; otherwise draw crisp multi-path vector icons via `vector.generate {svg: "..."}` or `vector.create {path}` (zero 1-primitive circles/squares). Arrange icon components at **`>= 88px` × `>= 68px` grid pitch** with concise names (`Sun`, `SunFill`, `Map`) so purple `❖` headers never collide.
    - **Core Reusable Components (`component.create`, `component.createSet`):** primary/secondary buttons, inputs, cards/list rows, top bar, bottom nav/sidebar, and status badges. Any navigation or list component containing an icon **must** expose `component.addProperty {type: "instanceSwap"}` bound to distinct icon components (or use distinct named SVG vector children per instance) so sibling destinations never display duplicate glyphs.
+   - **`00 - Design System` Canvas Hygiene:** Leave **`>= 48px` vertical gap** between top-level section frames, **`>= 44px` clearance** between any section subtitle and a `component`/`componentSet` below it (accounting for FigCraft's `~20–24px` external labels), and label every color swatch with **token name + hex** (showing Light/Dark rows when both modes exist).
 3. Verify font availability with `file.fontReport` if custom fonts are used.
 
 ### Step 3 — Construct Screens via Batched Commands
@@ -80,14 +81,16 @@ On any **new** app, website, or multi-screen product, **STOP before drawing the 
 
 ### Step 4 — 1-Shot Mandatory Visual Self-QA Gate (`v1` & Major Layouts Only)
 
-1. Invoke `screenshot` **once** per newly built screen (or one composite overview screenshot of the working page) before declaring the `v1` build complete.
-2. Visually inspect against the **6-Point Visual QA Checklist**:
+1. Invoke `screenshot` **once** per newly built screen (or one composite overview screenshot of the working page) **plus 1 composite screenshot of `00 - Design System`** before declaring the `v1` build complete.
+2. Visually inspect against the **8-Point Visual QA Checklist**:
    1. **Zero text clipping or overflow** (check wide values such as `"4 Moderate"` inside compact cards and tight headers).
    2. **Distinct, semantically accurate icon** on every navigation item, tab, and card (zero repeated House/dot icons).
    3. **Real multi-path icon & micro-viz craft** (zero 1-primitive circles/squares, preserved inner cutouts on filled active icons, crisp gauges/bars/curves, layered radar/map contours).
    4. **Authentic surface & material depth** (real `glass` / `backgroundBlur` / Mica + `1px` strokes / tonal stepping; zero muddy flat boxes or card-in-card nesting).
    5. **Balanced viewport density** (no large dead empty bottom/right voids on desktop frames).
    6. **True native OS feel** (platform-specific topology, authentic display weights, zero cross-OS chrome leaks).
+   7. **`00 - Design System` canvas hygiene** (zero colliding `❖` component titles or gray top-level frame labels, `>= 48px` section gaps, `>= 44px` clearance above components, and labeled color swatches with token names + hex codes).
+   8. **Data-copy parity, chart alignment & sibling baseline alignment** (rendered list/row counts match titles like `7-DAY FORECAST`, sparkline/curve points sit directly over each column label center X, `>= 12px` clearance between text and adjacent badges/gauges, and sibling cards in a horizontal row share equal heights and aligned footer baselines).
 3. If any check fails, apply **at most 1 bounded batched fix pass** (`batch` / `command.batch`).
 4. Save a milestone snapshot (`file.saveVersion {name: "v1 - Initial Screens"}`) and save the `.figcraft` file (`file.save` / `file.saveAs`).
 

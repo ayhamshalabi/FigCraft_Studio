@@ -8,7 +8,7 @@ An end-to-end, token-efficient UI/UX design-to-code plugin for **Google Antigrav
 
 ## Key Capabilities
 
-- **Live-Window Primary + 1-Shot Visual Self-QA Gate:** Connects directly to your open FigCraft desktop window via `figcraft-window` (`--when-closed headless` fallback when closed), runs 1 composite `screenshot` self-QA pass on new `v1` builds and major layouts (catching clipping, duplicate icons, fake primitives, and dead space), and keeps minor `v1 -> v2` revisions zero-screenshot.
+- **Live-Window Primary + 1-Shot Visual Self-QA Gate:** Connects directly to your open FigCraft desktop window via `figcraft-window` (`--when-closed headless` fallback when closed), runs an 8-point composite `screenshot` self-QA pass on new `v1` screens **and** `00 - Design System` (catching clipping, duplicate icons, label collisions, baseline drift, and dead space), and keeps minor `v1 -> v2` revisions zero-screenshot.
 - **Non-Destructive Canvas Versioning:** Enforces `v1 -> v2 -> v3` side-by-side artboard copies, on-canvas changelogs, automatic `99 - Archive` pruning (with a strict read ban on archived nodes), and native `file.saveVersion` milestone snapshots.
 - **`00 - Design System` First:** Builds Light/Dark color variables, typography scales, spacing/radius tokens, and reusable components before drawing screens.
 - **Zero-Vision JSON Auditing:** Audits fonts (`file.fontReport`), layout/auto-layout health (`design.audit`), WCAG contrast (`inspect.contrast`), token bindings, and anti-slop craft defects directly from structured JSON.

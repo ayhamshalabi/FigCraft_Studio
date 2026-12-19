@@ -4,6 +4,18 @@ All notable changes to `figcraft-studio` are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.3.1] - 2026-12-19
+
+### Added & Polished
+
+- **`00 - Design System` Canvas-Chrome Spacing Spec (`rules/design-standards.md`, `/design-ui`):**
+  - Requires `>= 48px` vertical gaps between top-level section frames, `>= 44px` vertical clearance above `component` / `componentSet` nodes (accounting for FigCraft's external `~20–24px` gray and purple `❖` headers), `>= 88px × 68px` icon component grid pitch with concise names, and labeled color swatches (token name + hex + Light/Dark rows).
+- **Expanded 8-Point Visual Self-QA Gate (Includes `00 - Design System`):**
+  - Extends the `v1` 1-shot Visual Self-QA Gate to also screenshot `00 - Design System` once, and upgrades the checklist from 6 to **8 checks** across `rules/design-standards.md`, `/design-ui`, `/design-explore`, and `/design-audit` — adding Check #7 (`00 - Design System` canvas hygiene) and Check #8 (data-copy parity, sparkline-to-column X alignment, `>= 12px` text-to-badge clearance, and equal sibling card footer baselines).
+- **Platform Precision Notes (`design-languages/google-material-3.md`, `design-languages/apple-hig.md`):**
+  - Reinforced leading `18dp` checkmark (`✓`) on selected M3 Filter Chips + sparkline column-center X alignment in **Concrete Do vs. Don't Pairs**.
+  - Added forecast header-to-row count parity (`7-DAY FORECAST` = 7 rows) and `>= 4px` compass label-to-tick-ring clearance to Apple HIG.
+
 ## [1.3.0] - 2026-12-19
 
 ### Added & Fixed
