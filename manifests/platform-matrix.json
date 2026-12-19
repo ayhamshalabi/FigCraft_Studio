@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.1",
   "plugin": "figcraft-studio",
-  "pluginVersion": "1.0.0",
+  "pluginVersion": "1.3.0",
   "upstreamTarget": "storytold/figcraft",
   "verifiedFigcraftCliVersion": "0.21.0",
   "mcpRegistration": {
@@ -11,10 +11,7 @@
     "defaultServers": [
       "figcraft-window"
     ],
-    "optionalOptInServers": [
-      "figcraft-headless"
-    ],
-    "tokenOverheadNote": "Register only figcraft-window (with --when-closed headless) by default to avoid duplicating all 28 MCP tool schemas in context; figcraft-headless is an optional opt-in.",
+    "tokenOverheadNote": "Register only figcraft-window (with --when-closed headless) in global mcp_config.json to avoid duplicating all 28 MCP tool schemas in context (dedicated figcraft-headless is an optional opt-in documented inside /figcraft-setup).",
     "concreteAbsolutePathsRequired": true,
     "pathExpansionNote": "figcraft-cli does NOT expand %USERPROFILE%, ~, or shell variables. Always write concrete absolute paths for --automation-read-root and --automation-write-root in ~/.gemini/config/mcp_config.json rather than placing a plugin-root mcp_config.json with '.' (which Antigravity spawns with cwd set to the plugin directory).",
     "templatePlaceholders": [
@@ -111,23 +108,24 @@
     "Native FigCraft desktop application (storytold/figcraft) with figcraft-cli binary",
     "figcraft-cli reachable on PATH (or configured via FIGCRAFT_CLI_PATH)",
     "Google Antigravity (workspace .agents/plugins/figcraft-studio or global plugin install)",
-    "One-time /figcraft-setup run to register figcraft-window (with --when-closed headless; figcraft-headless optional opt-in) with concrete absolute roots in global ~/.gemini/config/mcp_config.json",
+    "One-time /figcraft-setup run to register figcraft-window (with --when-closed headless) with concrete absolute roots in global ~/.gemini/config/mcp_config.json",
+    "Optional (recommended): enable Download in FigCraft desktop's Icons tab for MIT-licensed Phosphor Icons and Bootstrap Icons (icons.search / icons.insert)",
     "Optional live-window authorization in FigCraft Preferences -> AI agents (or ArtCraft Launcher switch); falls back automatically to confined headless mode via --when-closed headless"
   ],
   "designLanguages": [
     {
       "id": "google-material-3",
-      "name": "Google Material 3 (Material You)",
+      "name": "Google Material 3 Expressive (Material You)",
       "path": "design-languages/google-material-3.md"
     },
     {
       "id": "apple-hig",
-      "name": "Apple Human Interface Guidelines (HIG)",
+      "name": "Apple Human Interface Guidelines (HIG / Liquid Glass)",
       "path": "design-languages/apple-hig.md"
     },
     {
       "id": "samsung-one-ui",
-      "name": "Samsung One UI",
+      "name": "Samsung One UI (7 / 8)",
       "path": "design-languages/samsung-one-ui.md"
     },
     {
@@ -140,6 +138,9 @@
       "name": "IBM Carbon Design System (v11)",
       "path": "design-languages/ibm-carbon.md"
     }
+  ],
+  "onDemandReferences": [
+    "references/os-chrome-and-viz.md"
   ],
   "variableExportFormats": [
     "json",

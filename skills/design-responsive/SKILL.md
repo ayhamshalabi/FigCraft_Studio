@@ -51,4 +51,4 @@ Adapt an existing FigCraft screen across **Mobile**, **Tablet**, and **Desktop**
    - `responsive.set {ids: [<tablet_id>], viewport: "tablet", group: "<ScreenGroup>"}`
    - `responsive.set {ids: [<desktop_id>], viewport: "desktop", group: "<ScreenGroup>"}`
 2. Verify registration via `responsive.list`.
-3. Run a scoped `design.audit` on the new breakpoint frames to verify zero clipped text or broken Auto Layout, save (`file.saveVersion` + `file.save`), and report the tagged frame IDs. Do **not** run PNG renders unless explicitly requested.
+3. Run a scoped `design.audit` on the new breakpoint frames, then execute **1 single composite `screenshot` Visual Self-QA pass** across the Mobile / Tablet / Desktop row to verify clean grid reflow, zero clipped text, and no dead desktop whitespace (applying at most 1 bounded fix pass if needed). Save (`file.saveVersion` + `file.save`) and report the tagged frame IDs. (Skip screenshots on minor follow-up tweaks.)

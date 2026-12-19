@@ -36,11 +36,12 @@ Use `batch` / `command.batch` to construct all four frames while preserving the 
    - Never rely on color alone: include clear error text and semantic icon/indicator with `>= 4.5:1` contrast (`inspect.contrast`).
 4. **`<Screen> / State - Long-Text Overflow`**
    - Stress-test the screen with realistic extra-long strings (e.g., 45-character user name, 2-line localized title, 7-digit currency value, long email address).
-   - Verify Auto Layout wrapping, truncation/ellipsis rules, and minimum spacing so zero text clips outside containers or collides with adjacent buttons/badges.
+   - Verify Auto Layout wrapping, truncation/ellipsis rules, and minimum spacing — running `text.fit {ids: [...], maxLines: 2, minSize: 12, orphans: true}` where fixed-width labels risk clipping — so zero text overflows containers or collides with adjacent buttons/badges.
 
 ---
 
 ## Step 3 — Verify & Save
 
-1. Run a scoped `design.audit` (`{ids: [<state_frame_ids>]}`) to catch any Auto Layout or contrast issues introduced in the state frames, fixing defects in one bounded pass.
-2. Save the `.figcraft` file (`file.save` / `file.saveAs`) and list the 4 generated frame IDs and any overflow fixes discovered. Do **not** run PNG renders unless explicitly requested.
+1. Run a scoped `design.audit` (`{ids: [<state_frame_ids>]}`) to catch any Auto Layout or contrast issues introduced in the state frames.
+2. **1-Shot Composite Visual Self-QA Pass:** Invoke **1 single composite `screenshot`** of the 4 generated state frames to visually verify Skeleton alignment, Empty-state balance, Error readability, and zero text clipping in Long-Text Overflow, running at most **1 bounded batched fix pass** if defects appear.
+3. Save the `.figcraft` file (`file.save` / `file.saveAs`) and list the 4 generated frame IDs and any overflow fixes discovered. (Skip screenshots on minor follow-up tweaks.)

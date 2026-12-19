@@ -52,6 +52,7 @@ jobs:
               "manifests/mcp.macos-linux.json",
               "manifests/mcp.windows.json",
               "manifests/platform-matrix.json",
+              "references/os-chrome-and-viz.md",
               "scripts/link-project.ps1",
               "scripts/link-project.sh",
           ]
@@ -164,11 +165,26 @@ jobs:
           if "Compact typography ramp (<= 5 distinct font sizes" in design_ui_text:
               errors.append("skills/design-ui/SKILL.md regressed to blanket compact typography cap over presets.")
 
-          # 6. Confirm README links THIRD_PARTY_NOTICES.md
+          # 6. Confirm README links THIRD_PARTY_NOTICES.md, covers all skills, and versions stay in sync
           if (root / "README.md").is_file():
               readme_text = (root / "README.md").read_text(encoding="utf-8")
               if "THIRD_PARTY_NOTICES.md" not in readme_text:
                   errors.append("README.md must reference THIRD_PARTY_NOTICES.md")
+              for sf in skill_files:
+                  skill_slug = sf.parent.name
+                  if f"/{skill_slug}" not in readme_text:
+                      errors.append(f"README.md does not document skill '/{skill_slug}'")
+
+          if (root / "plugin.json").is_file() and (root / "manifests/platform-matrix.json").is_file() and (root / "CHANGELOG.md").is_file():
+              p_ver = json.loads((root / "plugin.json").read_text(encoding="utf-8")).get("version")
+              m_ver = json.loads((root / "manifests/platform-matrix.json").read_text(encoding="utf-8")).get("pluginVersion")
+              cl_text = (root / "CHANGELOG.md").read_text(encoding="utf-8")
+              cl_match = re.search(r"^##\s+\[(\d+\.\d+\.\d+)\]", cl_text, re.M)
+              cl_ver = cl_match.group(1) if cl_match else None
+              if not (p_ver and p_ver == m_ver == cl_ver):
+                  errors.append(
+                      f"Version mismatch: plugin.json={p_ver}, platform-matrix.json={m_ver}, CHANGELOG.md={cl_ver}"
+                  )
 
           if errors:
               print("Plugin validation failed:", file=sys.stderr)

@@ -1,7 +1,7 @@
 {
   "name": "figcraft-studio",
   "displayName": "FigCraft Studio",
-  "version": "1.0.0",
+  "version": "1.3.0",
   "description": "End-to-end UI/UX design-to-code studio for Google Antigravity powered by native FigCraft desktop (storytold/figcraft) and figcraft-cli MCP. Run /figcraft-help for available commands, design languages, and steering dials.",
   "suggestedPrompts": [
     "Set up FigCraft MCP and verify my local figcraft-cli connection (/figcraft-setup)",

@@ -21,6 +21,7 @@ Perform a fast, **zero-vision-token** structured audit of a FigCraft document or
 2. Run verified programmatic inspections:
    - `figcraft-cli info --json <FILE>` (page list, node counts, top-level frames, style/variable counts).
    - `design.audit` (`{scope: "page" | "selection", ids?: [...], preset: "recommended" | "strict" | "accessibility"}`) — FigCraft's native static audit.
+   - `design.assert` (`{scope: "page" | "selection", ids?: [...], preset: "recommended", failOn: "high", minScore: 80}` — and optionally with `modes: {"Color": "Dark"}`) — read-only pass/fail quality gate checking both Light and Dark modes.
    - `file.fontReport` (`{}`) — detect missing/unavailable font families across all text layers.
    - `inspect.contrast` (`{id}`) on key text, button labels, badges, and input outlines across both `Light` and `Dark` variable modes.
    - Scoped `get_node` reads on the top-level target frame IDs only (avoiding >10 KiB whole-document dumps).
@@ -77,5 +78,5 @@ Whenever a company design language from `design-languages/*.md` is active (Apple
 2. Ask if the user wants a **single bounded remediation pass**:
    - If approved, follow the **Hard Prerequisite** first (duplicate `vN` -> `vN+1` + add on-canvas changelog note + prune >3 versions to `99 - Archive`).
    - Run `design.fix` (`{ids: [...]}`) for auto-fixable findings plus one batched `command.batch` call for structural/token fixes.
-   - Re-run `design.audit` on the new version to confirm score improvement and save (`file.save`).
+   - Re-run `design.audit` and `design.assert {ids: [...], failOn: "high", minScore: 80}` on the new version to confirm the quality gate passes, then save (`file.save`).
 3. **Optional 1-Shot Visual Confirmation:** Keep `/design-audit` JSON-first by default; invoke **1 single `screenshot`** only when the user explicitly asks for a visual fidelity check or immediately after a major `v1` remediation pass.

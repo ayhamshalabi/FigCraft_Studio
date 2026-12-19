@@ -103,14 +103,15 @@ Portable reference templates (using explicit `<USER_HOME>` and `<PROJECTS_ROOT>`
 
 | Skill | Trigger | Purpose |
 | :--- | :--- | :--- |
-| `/figcraft-setup` | Setup / Troubleshooting | Cross-OS `figcraft-cli` detection, `PATH` guidance, MCP config verification, and live-window checklist. |
+| `/figcraft-setup` | Setup / Troubleshooting | Cross-OS `figcraft-cli` detection, `PATH` guidance, global `figcraft-window` MCP registration, optional Phosphor/Bootstrap icon setup, and live-window verification. |
+| `/figcraft-help` | Manual (`/figcraft-help`) | Read-only quick reference dynamically listing installed commands, design-language guides, steering dials, and core safety habits (`languages` / `dials` filters). |
 | `/design-explore` | Manual (`/design-explore`) | Runs a Pre-Brief Web Research Gate, then generates 2–3 distinct A/B visual directions side-by-side before committing to a full build. |
-| `/design-ui` | Core UI Design (`/design-ui`) | Pre-Brief Web Research Gate + `DESIGN_BRIEF.md` sign-off on new builds, then iterative non-destructive `v1 -> v2` revisions backed by `00 - Design System`. |
-| `/design-states` | Manual (`/design-states`) | Generates Loading (Skeleton), Empty, Error, and Long-Text Overflow state frames beside a target screen. |
-| `/design-rtl` | Manual (`/design-rtl`) | Dormant on LTR prompts; creates mirrored RTL copies with native RTL text direction and logical-property notes. |
-| `/design-responsive` | Manual (`/design-responsive`) | Adapts a source screen into Mobile, Tablet, and Desktop variants tagged with `responsive.set`. |
-| `/design-prototype` | Manual (`/design-prototype`) | Wires clickable screen-to-screen flows, transitions, overlays, and back actions directly in FigCraft. |
-| `/design-audit` | Manual (`/design-audit`) | Zero-vision-token JSON audit covering fonts, layers, token bindings, Auto Layout, WCAG contrast, anti-slop craft, and Platform Fidelity / cross-platform leak checks. |
+| `/design-ui` | Core UI Design (`/design-ui`) | Pre-Brief Web Research Gate + `DESIGN_BRIEF.md` sign-off on new builds, `text.fit` overflow protection, 1-shot `v1` Visual Self-QA, and non-destructive `v1 -> v2` revisions. |
+| `/design-states` | Manual (`/design-states`) | Generates Loading (Skeleton), Empty, Error, and Long-Text Overflow (`text.fit`) state frames beside a target screen with 1-shot composite Self-QA. |
+| `/design-rtl` | Manual (`/design-rtl`) | Dormant on LTR prompts; creates mirrored RTL copies with native RTL text direction, logical-property notes, and 1-shot Visual Self-QA. |
+| `/design-responsive` | Manual (`/design-responsive`) | Adapts a source screen into Mobile, Tablet, and Desktop variants tagged with `responsive.set` with 1-shot composite Self-QA. |
+| `/design-prototype` | Manual (`/design-prototype`) | Wires clickable screen-to-screen flows, `smartAnimate` / spring transitions, overlays, and back actions directly in FigCraft. |
+| `/design-audit` | Manual (`/design-audit`) | JSON-first audit (`design.audit`, `design.assert`, `file.fontReport`, `inspect.contrast`) covering tokens, Auto Layout, WCAG contrast, duplicate/fake icons, anti-slop craft, and Platform Fidelity. |
 | `/design-tokens-sync` | Manual (`/design-tokens-sync`) | Bidirectional sync between `00 - Design System` variables and W3C DTCG `tokens.json`, CSS, Tailwind v4, Dart, or Uno. |
 | `/figcraft-to-code` | Phase 2 (`/figcraft-to-code`) | Fresh-chat handoff exporting approved designs, DTCG tokens, Code Connect mappings, and assets into production code. |
 
@@ -125,6 +126,8 @@ Loaded **only** when explicitly requested so unused specifications consume zero 
 - **Samsung One UI (7 / 8)** — [`design-languages/samsung-one-ui.md`](design-languages/samsung-one-ui.md)
 - **Microsoft Fluent 2 (WinUI 3 & Fluent UI React v9)** — [`design-languages/microsoft-fluent-2.md`](design-languages/microsoft-fluent-2.md)
 - **IBM Carbon Design System (v11)** — [`design-languages/ibm-carbon.md`](design-languages/ibm-carbon.md)
+
+Verified on-demand OS chrome and micro-visualization JSON recipes (iOS Dynamic Island, Android punch-hole, Win11 `AppWindowTitleBar`, Carbon `UI Shell`, gradient range bars, `arc` gauges, SVG sparklines, and `text.fit`): [`references/os-chrome-and-viz.md`](references/os-chrome-and-viz.md).
 
 ---
 
@@ -158,7 +161,7 @@ See [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) for complete license text
 
 - **`figcraft-cli` not found:** Run `/figcraft-setup` to locate your install directory and add it to `PATH`, then restart Antigravity so MCP servers inherit the updated environment.
 - **Unauthorized agent folder / write rejected:** Confirm every folder authorized in FigCraft (**Preferences -> AI agents…**) and your workspace root are included as concrete absolute paths in both `--automation-read-root` and `--automation-write-root` inside your global `~/.gemini/config/mcp_config.json` (remember `figcraft-cli` does not expand `%USERPROFILE%` or `~`). Re-run `/figcraft-setup` to update and verify your global MCP entry.
-- **Live window not responding (or ArtCraft Launcher build without AI agents toggle):** `figcraft-window` automatically falls back to `--when-closed headless` when FigCraft is closed or unauthorized (you can also opt into a separate `figcraft-headless` entry via `/figcraft-setup`). Save your `.figcraft` file and open it in FigCraft desktop to inspect visually.
+- **Live window not responding (or ArtCraft Launcher build without AI agents toggle):** `figcraft-window` automatically falls back to `--when-closed headless` when FigCraft is closed or unauthorized. Save your `.figcraft` file and open it in FigCraft desktop to inspect visually.
 - **Missing OS-locked fonts (`SF Pro`, `Segoe UI Variable`, `SamsungOne`):** Run `/design-audit` (`file.fontReport`) and fall back to FigCraft's bundled OFL fonts (`Inter`, `Roboto`, `Noto Sans`, `Noto Sans Arabic`, `Liberation Mono`). See [`manifests/platform-matrix.json`](manifests/platform-matrix.json).
 
 ---

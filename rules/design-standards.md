@@ -1,6 +1,6 @@
 # FigCraft Studio — Global Design Standards
 
-> **Activation Scope (Strict Boundary):** These guidelines apply **strictly** to UI/UX design tasks, `.figcraft` documents, and `/design-*` or `/figcraft-*` workflows executed in native FigCraft (`storytold/figcraft`) via `figcraft-cli` MCP (`figcraft-window` default with `--when-closed headless`; `figcraft-headless` optional opt-in). **Remain completely dormant during unrelated coding, debugging, DevOps, data, or backend tasks** — never apply canvas versioning, design-system creation, or FigCraft MCP checks to non-UI work.
+> **Activation Scope (Strict Boundary):** These guidelines apply **strictly** to UI/UX design tasks, `.figcraft` documents, and `/design-*` or `/figcraft-*` workflows executed in native FigCraft (`storytold/figcraft`) via the `figcraft-window` MCP server (`--when-closed headless` handles closed-app fallback automatically). **Remain completely dormant during unrelated coding, debugging, DevOps, data, or backend tasks** — never apply canvas versioning, design-system creation, or FigCraft MCP checks to non-UI work.
 
 ---
 
@@ -8,8 +8,8 @@
 
 Before invoking any FigCraft MCP tool (`inspect_document`, `create_node`, `batch`, `open_file`, `save_file`, etc.):
 
-- Verify that `figcraft-window` (or optional `figcraft-headless` if explicitly opted in) is connected in the current session.
-- **If `figcraft-window` is not connected (and optional `figcraft-headless` is not connected, or the first check reports the server is unavailable/not registered):** **STOP immediately** — do **not** proceed with raw MCP calls or emit raw tool-routing errors. Tell the user clearly:
+- Verify that `figcraft-window` is connected in the current session.
+- **If `figcraft-window` is not connected (or the first check reports the server is unavailable/not registered):** **STOP immediately** — do **not** proceed with raw MCP calls or emit raw tool-routing errors. Tell the user clearly:
   > FigCraft MCP (`figcraft-window`) is not connected yet. Run `/figcraft-setup` once to register `figcraft-window` in your global `~/.gemini/config/mcp_config.json`, reload MCP Servers, and retry.
 - If `figcraft-window` rejects a call due to an automation-root mismatch with the open FigCraft window, stop and direct the user to run `/figcraft-setup` to align their concrete roots in global `~/.gemini/config/mcp_config.json`.
 

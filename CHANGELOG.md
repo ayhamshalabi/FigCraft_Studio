@@ -4,6 +4,23 @@ All notable changes to `figcraft-studio` are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.3.0] - 2026-12-19
+
+### Added & Fixed
+
+- **Reusable On-Demand OS Chrome & Micro-Visualization Recipes ([`references/os-chrome-and-viz.md`](references/os-chrome-and-viz.md)):**
+  - Verified FigCraft `0.21.0` JSON snippets for iOS Dynamic Island + Weather minimal toolbar, Android punch-hole + gesture bar, Windows 11 `AppWindowTitleBar` + `NavigationView` (`instanceSwap`), IBM Carbon `UI Shell` header, multi-stop gradient range bars, `arc` radial gauges, SVG sparkline curves, layered radar maps, and `text.fit`.
+- **FigCraft `design.assert`, `text.fit`, & Built-In Icon Libraries:**
+  - Wired `design.assert` (including Light/Dark `modes` assertions) into `/design-audit` as a read-only pass/fail quality gate.
+  - Wired `text.fit` into `/design-ui` and `/design-states` to eliminate metric-card and overflow text clipping.
+  - Added optional **Phosphor Icons & Bootstrap Icons** enablement guidance in `/figcraft-setup` (`icons.libraries` / `icons.search` / `icons.insert`).
+  - Verified `proto.interaction.add` parameters in `/design-prototype` and added native `smartAnimate` + spring easing presets (`gentle`, `quick`, `bouncy`).
+- **Consistent 1-Shot Visual Self-QA Across All Generation Skills:**
+  - Aligned `/design-states`, `/design-responsive`, and `/design-rtl` with the 1-shot composite Visual Self-QA Gate (while keeping minor follow-up tweaks zero-screenshot).
+- **Single-Server Clarity, Version Sync, & CI Enforcement:**
+  - Synced `plugin.json`, `manifests/platform-matrix.json`, and `CHANGELOG.md` to `1.3.0`; documented `/figcraft-help` and `references/os-chrome-and-viz.md` in `README.md`; kept `figcraft-window` as the sole primary MCP name outside `/figcraft-setup`'s opt-in note.
+  - Added CI assertions in `.github/workflows/validate-plugin.yml` enforcing `plugin.json == platform-matrix.json == CHANGELOG.md` version parity, `README.md` coverage of every `skills/*/SKILL.md`, and presence of `references/os-chrome-and-viz.md`.
+
 ## [1.2.0] - 2026-12-19
 
 ### Changed & Added

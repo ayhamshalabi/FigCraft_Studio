@@ -69,9 +69,9 @@ On any **new** app, website, or multi-screen product, **STOP before drawing the 
 ### Step 3 — Construct Screens via Batched Commands
 
 1. Create the active working page (e.g., `01 - App Screens`) and name top-level screen frames clearly with version tags (e.g., `v1 / Home`, `v1 / Detail`).
-2. Construct each screen in **batched MCP calls** (`batch` / `command.batch`), instantiating components from `00 - Design System`, binding fills/radii/spacing to variables (`variable.bind`), and applying the active preset's **FigCraft 0.21.0 Material & Geometry Recipes** (`glass`, `backgroundBlur`, `cornerSmoothing`, `strokeSides`, multi-stop gradients, `layout: "grid"`, `arc` gauges, and smooth `vector` sparklines).
+2. Construct each screen in **batched MCP calls** (`batch` / `command.batch`), instantiating components from `00 - Design System`, binding fills/radii/spacing to variables (`variable.bind`), and applying the active preset's **FigCraft 0.21.0 Material & Geometry Recipes** (plus on-demand OS chrome & micro-viz snippets in `references/os-chrome-and-viz.md` when drawing status bars, Win11 title bars, range bars, `arc` gauges, sparklines, or radar maps).
 3. Enforce every craft rule:
-   - Auto Layout (`layout.add` or `layout: "grid"`) on all structural containers; avoid fixed-width text overflow by checking `sizingH: "fill"` / `textAutoResize` inside compact metric cards.
+   - Auto Layout (`layout.add` or `layout: "grid"`) on all structural containers; avoid fixed-width text overflow by checking `sizingH: "fill"` / `textAutoResize` and running `text.fit {ids: [...], maxLines: 1, minSize: ..., orphans: true}` on compact metric values (e.g., `"4 Moderate"`) that might clip past card bounds.
    - Distinct icon per nav destination & micro-visualizations inside data/metric cards (no plain text-only metric boxes or 2-oval map placeholders).
    - **Platform-First Topology:** Never clone one wireframe skeleton across multiple operating systems when building multi-language comparisons.
    - Semantic layer naming (`Header/TopBar`, `List/TransactionRow`, never `Frame 42`) and realistic domain copy only (zero Lorem Ipsum).

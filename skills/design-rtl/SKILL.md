@@ -59,4 +59,4 @@ Place a compact **RTL Engineering Handoff Note** beside or above the mirrored fr
 - `text-align: start` / `dir="rtl"` on root container
 - Explicit list of directional icon assets that require `scaleX(-1)` under `[dir="rtl"]`
 
-Save the `.figcraft` file (`file.save` / `file.saveAs`) and report the mirrored frame ID and font report (`file.fontReport`). Do **not** run PNG renders unless explicitly requested.
+Run **1 single `screenshot` Visual Self-QA pass** on the mirrored RTL frame to confirm right-aligned flow, clean Arabic/Hebrew diacritic line-height (zero clipping), and selective directional icon flipping (applying at most 1 bounded fix pass if needed). Save the `.figcraft` file (`file.save` / `file.saveAs`) and report the mirrored frame ID and font report (`file.fontReport`). (Skip screenshots on minor follow-up tweaks.)

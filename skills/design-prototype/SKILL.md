@@ -30,12 +30,12 @@ Connect approved FigCraft screens into an interactive clickable flow using FigCr
 
 Use `batch` / `command.batch` with verified FigCraft prototype commands:
 
-- **Screen Navigation:** `proto.interaction.add` with `{id: <trigger_node_id>, trigger: {type: "onClick"}, action: {type: "navigate"}, dest: <target_screen_id>, transition: {type: "push", direction: "left"}, durationMs: 260, easing: "easeOut"}`.
+- **Screen Navigation:** `proto.interaction.add` with `{id: <trigger_node_id>, trigger: {type: "onClick"}, action: {type: "navigate"}, dest: <target_screen_id>, transition: {type: "push", direction: "left"}, durationMs: 260, easing: "easeOut"}` (or `{type: "smartAnimate"}` with native spring easings `"gentle"`, `"quick"`, `"bouncy"`, or `{customSpring: {mass, stiffness, damping}}` for matched-layer state/card morphs).
 - **Back Navigation:** `proto.interaction.add` with `{id: <back_btn_id>, trigger: {type: "onClick"}, action: {type: "back"}, transition: {type: "push", direction: "right"}, durationMs: 240, easing: "easeOut"}`.
 - **Overlays / Sheets:** `proto.interaction.add` with `{id: <trigger_id>, trigger: {type: "onClick"}, action: {type: "openOverlay", position: "bottomCenter", close_on_outside: true}, dest: <sheet_frame_id>, transition: {type: "moveIn", direction: "top"}, durationMs: 260, easing: "easeOut"}`.
 - **Tab Bar & Instant Switches:** Use `transition: {type: "dissolve"}` (`150–180ms`) or `{type: "instant"}` for rapid bottom-bar tab switches so switching tabs feels crisp and responsive.
 - **Named Flow:** Label the prototype flow clearly with `proto.flow.add` / `proto.flow.rename` (e.g., `"Main User Flow — v2"`).
-- **Variable-Driven States (Optional):** Use `setVariable` or `setVariableMode` actions when wiring Light/Dark theme toggles or interactive counter controls inside the prototype.
+- **Variable-Driven States (Optional):** Use `{type: "setVariable", variable, value | expression}` or `{type: "setVariableMode", collection, mode}` actions when wiring Light/Dark theme toggles or interactive counter controls inside the prototype.
 
 ---
 
