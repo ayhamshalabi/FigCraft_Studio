@@ -135,6 +135,34 @@ jobs:
           design_langs = sorted((root / "design-languages").glob("*.md"))
           if not design_langs:
               errors.append("No design-languages/*.md files found.")
+          required_lang_sections = (
+              "Philosophy & Visual Signature",
+              "Layout & Navigation Decision Matrix",
+              "FigCraft 0.21.0 Material & Geometry Recipes",
+              "Typography & Color Systems",
+              "Component Blueprints & Interactive States",
+              "Concrete Do vs. Don't Pairs",
+          )
+          for lf in design_langs:
+              ltext = lf.read_text(encoding="utf-8")
+              line_count = len(ltext.splitlines())
+              if line_count < 150 or line_count > 300:
+                  errors.append(
+                      f"{lf} should be a focused comprehensive guide (~160-260 lines; found {line_count})."
+                  )
+              for sec in required_lang_sections:
+                  if sec not in ltext:
+                      errors.append(f"{lf} missing required guide section: '{sec}'")
+
+          # Guard against regressing fixed design-ui / rules contradictions
+          rules_text = (root / "rules" / "design-standards.md").read_text(encoding="utf-8")
+          if "No Unsolicited Visual Renders" in rules_text:
+              errors.append("rules/design-standards.md regressed to blanket 'No Unsolicited Visual Renders' ban.")
+          if "1-Shot Mandatory Visual Self-QA Gate" not in rules_text:
+              errors.append("rules/design-standards.md missing '1-Shot Mandatory Visual Self-QA Gate'.")
+          design_ui_text = (root / "skills" / "design-ui" / "SKILL.md").read_text(encoding="utf-8")
+          if "Compact typography ramp (<= 5 distinct font sizes" in design_ui_text:
+              errors.append("skills/design-ui/SKILL.md regressed to blanket compact typography cap over presets.")
 
           # 6. Confirm README links THIRD_PARTY_NOTICES.md
           if (root / "README.md").is_file():

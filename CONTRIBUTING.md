@@ -13,7 +13,7 @@ Thank you for helping improve `figcraft-studio`! Every contribution must preserv
 2. **Preserve Token Efficiency:**
    - Keep `rules/design-standards.md` concise—it is always loaded when the plugin is enabled.
    - Optional skills must clearly state `"Manual trigger only (/<skill-name>)"` in their YAML frontmatter `description` so they do not auto-trigger unnecessarily.
-   - Never trigger unsolicited PNG screenshots or renders in Phase 1 canvas workflows.
+   - Keep Phase 1 screenshot calls strictly bounded to **1 composite Visual Self-QA pass** on new `v1` builds / major layout pivots (zero unsolicited screenshots on minor `v1 -> v2` edits).
 3. **Preserve Phase 1 vs. Phase 2 Isolation:**
    - Canvas design rules (`rules/design-standards.md`, `skills/design-*/SKILL.md`) govern visual structure, layout, tokens, and auditing in FigCraft.
    - Code-only CSS/spring/motion interaction engineering rules belong strictly in `skills/figcraft-to-code/SKILL.md`.
@@ -30,13 +30,13 @@ Thank you for helping improve `figcraft-studio`! Every contribution must preserv
 
 1. Create `design-languages/<vendor-system>.md` (lowercase kebab-case).
 2. Start with a clear on-demand loading note (`Load this preset only when the user explicitly requests ...`).
-3. Include concise, structured sections covering:
-   - Layout & grid rules
-   - Color roles & Light/Dark token conventions
-   - Typography ramp with metric-compatible bundled OFL fallback fonts
-   - Corner-radius & elevation/shape scale
-   - Component ergonomics & platform navigation conventions
-   - High-signal anti-patterns to avoid
+3. Structure each guide as a real **~180–240 line Native Platform Guide** with all 6 required sections (enforced in CI):
+   - Philosophy & Visual Signature
+   - Layout & Navigation Decision Matrix (by app archetype)
+   - FigCraft 0.21.0 Material & Geometry Recipes (verified `node.set` / `effect.add` properties)
+   - Complete Typography & Color Systems (authentic optical weights, Light/Dark/theme hexes, bundled OFL fallbacks)
+   - Component Blueprints & Interactive States (internal anatomy, padding, `instanceSwap` icons, states)
+   - Concrete Do vs. Don't Pairs
 4. Register the new file in `manifests/platform-matrix.json` and `README.md`.
 
 ---

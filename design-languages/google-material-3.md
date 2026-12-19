@@ -1,63 +1,161 @@
-# Google Material 3 (Expressive / Material You) — Native Platform Anatomy
+# Google Material 3 Expressive (Material You) — Native Platform Guide
 
-Load this preset **only** when the user explicitly requests Google Material 3 / Material You / Android M3 styling.  
-**Official Reference:** `m3.material.io` (Material 3 Expressive, Tonal Surfaces, Shapes, Typography, Dynamic Color, Navigation).
-
----
-
-## 1. Native Chrome & Hardware Framing
-
-- **Android Phone (`412 x 915` or `360 x 800`, Compact `< 600dp`):**
-  - **Top Status Bar (`32–40dp` edge-to-edge safe area):** Left-aligned clock (e.g., `12:30` or realistic non-`9:41` time in `Roboto` Medium `14px`), centered circular **punch-hole camera cutout** (`18–22px` circle), right-aligned Android Wi-Fi triangle + solid cellular wedge + vertical battery silhouette.
-  - **Top App Bar:** `64dp` small/center-aligned or `112–152dp` medium/large collapsing bar; seamlessly shifts from `surface` to `surfaceContainer` on scroll.
-  - **Navigation Bar:** Compact/flexible bottom bar (`64–80dp` + gesture area), 3–5 destinations; active destination uses a high-contrast `64 x 32dp` pill indicator (`secondaryContainer`) behind a **filled** `24dp` Material Symbol + `secondary`/`onSurface` label.
-  - **Bottom System Gesture Bar (`24dp` safe area):** Thin centered horizontal pill (`108 x 4dp`, `9999px` radius) `8–10dp` from bottom edge.
-- **Medium (`600–839dp`, Tablet/Foldable):** 8 columns (`24dp` margin/gutter) + `80dp` left **Navigation Rail** with optional `56 x 56dp` FAB (`16dp` radius).
-- **Expanded (`>= 840dp`, Desktop/Large Tablet):** 12 columns (`24dp` margin/gutter) + permanent or modal Navigation Drawer.
-- **Grid & Hit Targets:** `4dp`/`8dp` baseline grid, `16dp` mobile margins/gutters; minimum `48 x 48dp` interactive touch targets.
+> **On-Demand Guide:** Load **only** when the user explicitly requests Google Material 3, Material You, Pixel, or Android M3 styling.  
+> **Official Reference:** `m3.material.io` (Material 3 Expressive, Tonal Surfaces, 30-Style Typography, Expanded Shape Library, Dynamic Color, Navigation).
 
 ---
 
-## 2. Signature Materials, Surfaces & Depth
+## 1. Philosophy & Visual Signature
 
-- **Tonal Surface Hierarchy (No Heavy Drop Shadows):** M3 replaces drop shadows with stepped **Dynamic Color** tonal containers extracted from a cohesive seed palette (`Primary`, `Secondary`, `Tertiary`, `Neutral`, `Error` across 13 tones):
-  - `surface` -> `surfaceContainerLowest` -> `surfaceContainerLow` -> `surfaceContainer` -> `surfaceContainerHigh` -> `surfaceContainerHighest`.
-  - Pair with `onSurface` (primary ink), `onSurfaceVariant` (secondary ink/icons), `outline`, and `outlineVariant` (`1px` subtle dividers).
-- **Color Accents & Vibrancy:** Use `primary` / `onPrimary`, `primaryContainer` / `onPrimaryContainer`, `secondaryContainer` / `onSecondaryContainer`, and `tertiaryContainer` / `onTertiaryContainer` so primary CTAs, active nav pills, and expressive badges pop while maintaining WCAG `>= 4.5:1` contrast.
-- **Light & Dark Modes (`00 - Design System`):**
-  - **Light:** `surface` neutral-98 (`#FEF7FF` / `#F8F9FA`), `primary` tone 40, `primaryContainer` tone 90.
-  - **Dark:** `surface` neutral-6 (`#141218` / `#121316` — **never pure `#000000`**), elevated containers step lighter (`surfaceContainerLow` -> `Highest`), `primary` desaturated to tone 80, `onPrimary` tone 20.
+Material 3 Expressive shifts UI from sterile minimalism to **personal, emotionally engaging, high-legibility clarity**. Inspired by Google's research showing that bold shape contrast, springy rhythm, and color hierarchy guide the eye faster, an authentic M3 Expressive screen feels **alive, rounded, warm, and unmistakably Android** — never like a flat gray clone of iOS.
 
----
-
-## 3. Typography Weights, Scale & Cross-OS Fallbacks
-
-- **Font Family:** `Roboto` / `Roboto Flex` or `Noto Sans` (bundled OFL in FigCraft); optional expressive display pairing (`Figtree` or `Poppins` bundled OFL) when brand personality calls for M3 Expressive headlines. **Font-Conflict Precedence:** `Roboto` / `Noto Sans` always override generic font bans.
-- **M3 Expressive 30-Style System (15 Baseline + 15 Emphasized):**
-  - Use **Emphasized** weights (`Medium`/`Semibold`/`Bold` on variable optical axes) for hero display moments, active states, and section anchors; keep body reading copy in crisp **Baseline** `Regular`:
-  - `Display Large 57/64`, `Display Medium 45/52`, `Headline Large 32/40`, `Headline Medium 28/36`, `Title Large 22/28`, `Title Medium 16/24 Medium (+0.15px)`, `Body Large 16/24 Regular (+0.5px)`, `Body Medium 14/20 Regular (+0.25px)`, `Label Large 14/20 Medium` (buttons/tabs), `Label Medium 12/16 Medium` (nav/chips), `Label Small 11/16 Medium` (badges).
+- **Tonal Depth Instead of Heavy Shadows:** Hierarchy comes from **Dynamic Color** tonal containers extracted from a cohesive seed hue (`surface` -> `surfaceContainerLowest`..`Highest`), not thick drop shadows or glass blur.
+- **Playful Geometric Contrast:** Combine generous `28–32dp` hero cards, `9999dp` pill buttons/chips, and distinctive **organic/scalloped shapes** (clover, arch, sunny burst, cookie) for featured icons, avatars, or hero widgets — keeping dense lists calm and scannable.
+- **Emphasized Type Rhythm:** Pair crisp **Baseline** `Regular` body copy with unmistakable **Emphasized** `Medium`/`Semibold`/`Bold` variable display headers and key numbers so users scan screens in milliseconds.
+- **Flexible Containment:** Never nest boxed white mini-cards inside a boxed gray card. Place items either on clean stepped tonal tiles OR inside a single unified rounded container separated by subtle spacing.
 
 ---
 
-## 4. Iconography, Shapes & Component Idioms
+## 2. Layout & Navigation Decision Matrix
 
-- **Material Symbols:** `24dp` optical grid (`20dp` compact), uniform `1.5–2px` stroke; **outlined** in resting states, **filled** on active navigation/selection states.
-- **M3 Expressive Shape Scale (Expanded Library + Generous Radii):**
-  - `None 0dp` | `Extra Small 4dp` (text fields, menus) | `Small 8dp` (chips) | `Medium 12dp` (standard cards) | `Large 16dp` (FABs, large cards, drawers) | `Extra Large 28dp–32dp` (dialogs, sheets, hero weather/media containers, expanded search bars) | `Full 9999dp` (pill buttons, nav active indicators, segmented pills, expressive badges).
-  - M3 Expressive encourages intentional geometric contrast (e.g., `28dp` rounded containers paired with crisp pill buttons, scalloped/soft-burst expressive badges, or pill-to-squircle active morphs).
-- **Native Controls:**
-  - **Buttons (`40dp` default, `9999dp` pill):** Filled -> Filled Tonal (`secondaryContainer`) -> Elevated -> Outlined -> Text.
-  - **Filter & Assist Chips:** `32dp` height (`8dp` radius), `1px outline` at rest, `secondaryContainer` fill + leading checkmark when selected.
-  - **Segmented Buttons:** `40dp` pill container split into 2–5 segments with `1px outline` dividers and `secondaryContainer` + checkmark on active segment.
-  - **Cards:** Choose ONE style per group (Filled `surfaceContainerHigh`/`Highest`, Elevated, or Outlined `1px outlineVariant`); `12–24dp` radius depending on expressive scale.
-  - **Text Fields (`56dp`):** Filled (top `4dp` radius + bottom active indicator) or Outlined (`4dp` radius + floating label).
+Adapt layout topology cleanly to window size classes and app archetype — never copy an iOS wireframe.
+
+| App Archetype | Viewport / Grid | Navigation Shell | Content Topology |
+| :--- | :--- | :--- | :--- |
+| **Expressive Utility** *(Pixel Weather, Clock, Recorder)* | Compact `412 x 915` (4 cols, `16dp` margin/gutter) | Edge-to-edge scrolling canvas + compact top pill search/switcher bar (`56dp`) + minimal bottom bar or floating action/toolbar. | Large expressive hero (`surfaceContainer` or color-washed organic card with **curved temp sparkline** or weather illustration), followed by **asymmetric Bento tiles** (`layout: "grid"`, `2 cols`, mixed `28dp` / `pill` / `scalloped` shapes) with radial UV/wind gauges. |
+| **Multi-Destination Mobile** *(Gmail, Photos, Maps, Budgeting)* | Compact `412 x 915` | **Flexible bottom Navigation Bar** (`64–80dp` + `24dp` gesture area), 3–5 destinations, `64 x 32dp` `secondaryContainer` active pill + filled icon. Optional `56dp` FAB (`16dp` radius) anchored bottom-right. | `64dp` Small/Center or `112–152dp` Medium/Large collapsing Top App Bar (shifts `surface` -> `surfaceContainer` on scroll); `24dp` cards or clean inset tonal lists. |
+| **Settings / Lists** *(Android Settings, Account)* | Compact `412 x 915` | Collapsing Large Top App Bar (`152dp`) with back arrow left. | Clean grouped `20–24dp` `surfaceContainerHigh` blocks OR crisp full-width `56–72dp` rows with leading `24dp` Material Symbol, `Body Large` title, `Body Medium` muted summary, trailing toggle/value. |
+| **Foldable / Tablet** *(Medium `600–839dp`)* | `840 x 1180` / `768 x 1024` (8 cols, `24dp` margin/gutter) | **`80dp` left Navigation Rail** with optional top `56dp` FAB (`16dp` radius) + centered pill active indicators. | Dual-pane supporting/detail split (`45% / 55%` or list + detail pane), generous `24dp` inner padding. |
+| **Expanded Tablet / Desktop** *(`>= 840dp`)* | `1280 x 800` (12 cols, `24dp` margin/gutter) | Permanent or modal **Navigation Drawer** (`360dp` expanded) or Navigation Rail. | Multi-column Bento grid filling viewport width with `primaryContainer` focal anchor and tonal surface separation. |
+
+- **Android Hardware Chrome (Mandatory):** Top status bar `32–40dp` safe area with left clock (e.g., `12:30` — **NEVER iOS `9:41`**), centered circular **punch-hole camera** (`20px` `#000000` circle), right Wi-Fi triangle + solid cellular wedge + vertical battery icon. Bottom **gesture bar** (`108 x 4dp`, `9999dp` radius, `8–10dp` from bottom).
+- **Hit Targets:** Minimum `48 x 48dp` for every interactive control (even when visual icon is `24dp`).
 
 ---
 
-## 5. Anti-Patterns / Never Mix Checklist
+## 3. FigCraft 0.21.0 Material & Geometry Recipes
 
-- **NEVER** put iOS `9:41`, Dynamic Island cutouts, iPhone horizontal battery/signal icons, iOS `34pt` inset grouped list chevrons, or translucent Apple Liquid Glass tab bars on an Android Material 3 screen.
-- **NEVER** use pure `#000000` black as the base dark-mode `surface` (use neutral-6 `#141218` / `#121316` with stepped tonal containers).
-- **NEVER** rely on heavy black drop shadows instead of M3 tonal surface stepping (`surfaceContainerLow` -> `Highest`).
-- **NEVER** nest cards inside cards or mix Filled, Elevated, and Outlined cards arbitrarily inside the same list.
-- **NEVER** use sharp `0px` buttons or desktop Windows/macOS window chrome on mobile Material 3 screens.
+### A. Tonal Hero Container + Expressive Bento Grid (Zero Shadows, Zero Card-in-Card)
+```json
+// 2-column Bento grid container
+{
+  "layout": "grid",
+  "gridColumns": 2,
+  "columnTracks": ["1fr", "1fr"],
+  "columnGap": 12,
+  "rowGap": 12,
+  "padding": [0, 16, 0, 16]
+}
+// Expressive hero card (subtle Dynamic Color gradient wash, NO heavy drop shadow)
+{
+  "cornerRadius": 28,
+  "fills": [{
+    "type": "linearGradient",
+    "from": [0, 0], "to": [1, 1],
+    "stops": [
+      {"position": 0.0, "color": "#D3E3FD"},
+      {"position": 1.0, "color": "#C2E7FF"}
+    ]
+  }]
+}
+```
+
+### B. M3 Expressive Organic / Scalloped Shape Badge (`star` / `polygon`)
+Use native FigCraft `star` layers for Pixel-Weather-style sunny bursts, scalloped metric badges, and expressive avatars:
+```json
+{
+  "type": "star",
+  "width": 148,
+  "height": 148,
+  "pointCount": 12,
+  "innerRadius": 0.84,
+  "cornerRadius": 16,
+  "fills": [{"type": "solid", "color": "#FFDDB3"}]
+}
+```
+*(Clover/4-lobe container: `pointCount: 4, innerRadius: 0.72, cornerRadius: 28`. Soft cookie/8-lobe badge: `pointCount: 8, innerRadius: 0.82, cornerRadius: 14`.)*
+
+### C. Radial Gauge / UV Meter (`arc`) & Hourly Temperature Curve (`vector`)
+```json
+// Track arc + value arc (240° dial)
+{ "type": "ellipse", "width": 96, "height": 96, "arcStart": 150, "arcSweep": 240, "arcInner": 0.80, "fills": [{"type": "solid", "color": "#E0E2EC"}] }
+{ "type": "ellipse", "width": 96, "height": 96, "arcStart": 150, "arcSweep": 110, "arcInner": 0.80, "fills": [{"type": "solid", "color": "#8A5000"}] }
+```
+- **Hourly Forecast:** Render either **direct vertical columns** on a single `surfaceContainerHigh` `28dp` container (no white sub-boxes!) OR individual un-wrapped tonal chips over `surface` — **never white mini-cards inside a gray outer card**. Pair with a smooth SVG `vector` Bezier temperature sparkline connecting each hour's dot.
+- **Material Symbols:** `24dp` viewBox, uniform `1.8–2px` stroke (**outlined** resting, **filled with clean interior cutouts** active — e.g., Calendar header + inner cutout day grid, never a solid black square!). Check `icons.libraries` first; otherwise use `vector.generate {svg}`.
+
+---
+
+## 4. Typography & Color Systems
+
+- **Primary Font:** `Roboto Flex` / `Roboto` (bundled OFL in FigCraft) or `Noto Sans` for global scripts; optional expressive headline pairing (`Figtree` / `Poppins` bundled OFL). **Font-Conflict Precedence:** `Roboto` / `Noto Sans` always override legacy font bans.
+
+### Complete 30-Style M3 Expressive Type Ramp (15 Baseline + 15 Emphasized)
+
+| Role | Size / Line | Tracking | Baseline Weight | Emphasized Weight (`fontVariations` / `fontWeight`) |
+| :--- | :--- | :--- | :--- | :--- |
+| `Display Large` | `57 / 64` | `-0.25dp` | `400` Regular | `500–600` (`wght: 550`) |
+| `Display Medium` | `45 / 52` | `0dp` | `400` Regular | `500–600` (`wght: 550`) |
+| `Display Small` | `36 / 44` | `0dp` | `400` Regular | `600` (`wght: 600`) |
+| `Headline Large` | `32 / 40` | `0dp` | `400` Regular | `600` (`wght: 600`) |
+| `Headline Medium` | `28 / 36` | `0dp` | `400` Regular | `600` (`wght: 600`) |
+| `Headline Small` | `24 / 32` | `0dp` | `400` Regular | `600` (`wght: 600`) |
+| `Title Large` | `22 / 28` | `0dp` | `400` Regular | `600` (`wght: 600`) |
+| `Title Medium` | `16 / 24` | `+0.15dp` | `500` Medium | `700` (`wght: 700`) |
+| `Title Small` | `14 / 20` | `+0.10dp` | `500` Medium | `700` (`wght: 700`) |
+| `Body Large` | `16 / 24` | `+0.50dp` | `400` Regular | `500` (`wght: 500`) |
+| `Body Medium` | `14 / 20` | `+0.25dp` | `400` Regular | `500` (`wght: 500`) |
+| `Body Small` | `12 / 16` | `+0.40dp` | `400` Regular | `500` (`wght: 500`) |
+| `Label Large` | `14 / 20` | `+0.10dp` | `500` Medium | `700` (`wght: 700`) |
+| `Label Medium` | `12 / 16` | `+0.50dp` | `500` Medium | `700` (`wght: 700`) |
+| `Label Small` | `11 / 16` | `+0.50dp` | `500` Medium | `700` (`wght: 700`) |
+
+*(Use `features: {"tnum": true}` on numeric gauges, clocks, and forecast columns.)*
+
+### Light & Dark Tonal Surface Palette (Example Blue Seed — adapt hue to brand/wallpaper)
+
+| Token | Light Mode | Dark Mode (NO `#000000`!) |
+| :--- | :--- | :--- |
+| `surface` | `#F8F9FF` | `#111318` |
+| `surfaceContainerLowest` | `#FFFFFF` | `#0C0E13` |
+| `surfaceContainerLow` | `#F2F3FA` | `#191C20` |
+| `surfaceContainer` | `#ECEEF4` | `#1D2024` |
+| `surfaceContainerHigh` | `#E6E8EE` | `#282A2F` |
+| `surfaceContainerHighest` | `#E0E2E8` | `#33353A` |
+| `onSurface` / `onSurfaceVariant` | `#191C20` / `#43474E` | `#E2E2E9` / `#C4C6D0` |
+| `outline` / `outlineVariant` | `#74777F` / `#C4C6D0` | `#8E9099` / `#43474E` |
+| `primary` / `onPrimary` | `#295EA7` / `#FFFFFF` | `#A9C7FF` / `#003063` |
+| `primaryContainer` / `onPrimaryContainer` | `#D6E3FF` / `#001B3D` | `#00468C` / `#D6E3FF` |
+| `secondaryContainer` / `onSecondaryContainer` | `#DAE2F9` / `#131C2B` | `#3E4759` / `#DAE2F9` |
+| `tertiaryContainer` / `onTertiaryContainer` | `#FAD8FD` / `#28132E` | `#573E5C` / `#FAD8FD` |
+| `error` / `errorContainer` | `#BA1A1A` / `#FFDAD6` | `#FFB4AB` / `#93000A` |
+
+---
+
+## 5. Component Blueprints & Interactive States
+
+Wire every repeating nav/chip/card icon using `component.addProperty {type: "instanceSwap"}` so sibling destinations stay distinct.
+
+| Component | Exact Anatomy & Sizing | Key States |
+| :--- | :--- | :--- |
+| **Navigation Bar (Flexible)** | `64–80dp` tall + `24dp` gesture area, `surfaceContainer` fill. Each item: `64 x 32dp` pill indicator (`9999dp` radius, `4dp` gap above `Label Medium 12dp`). | **Rest:** Outlined `24dp` icon + `onSurfaceVariant`. **Active:** `secondaryContainer` pill + **filled** icon (with cutouts!) + `onSurface` / `secondary` label. |
+| **Navigation Rail** *(Tablet)* | `80dp` wide, `padding: [12, 0]`, optional `56 x 56dp` FAB (`16dp` radius) top-anchored, `12dp` gap between destinations. | Same pill indicator (`56 x 32dp`) + filled active icon. |
+| **Floating Toolbar (Expressive)** | `64dp` tall pill (`9999dp` radius), `surfaceContainerHigh` or `primaryContainer`, floating `16dp` above gesture bar, `shadow [0, 4, 12, #00000026]`, 3–5 icon actions + optional attached circular FAB. | **Hover/Press:** State layer (`8%`/`12%` `onSurface` overlay). |
+| **Buttons & Split Button** | Heights: `XS 32dp`, `S 40dp`, `M 56dp`. Radius `9999dp` pill (`padding: [0, 24]`, `gap: 8`). **Split Button:** Primary pill joined by `2dp` gap to a `40dp` chevron segment (`[4, 20, 20, 4]` inner radii). | **Filled / Tonal / Outlined / Text**; **Disabled:** `12%` `onSurface` fill + `38%` text. **Pressed (Expressive):** Radius tightens subtly (`12dp`). |
+| **Filter & Assist Chips** | `32dp` tall, `8dp` radius, `padding: [0, 12–16]`, `gap: 8`. | **Rest:** `1px outline`. **Selected:** `secondaryContainer` fill + no stroke + leading `18dp` checkmark. |
+| **Segmented Buttons** | `40dp` tall pill (`9999dp`), 2–5 equal segments, `1px outline` outer & internal dividers. | **Selected:** `secondaryContainer` + leading checkmark. |
+| **Cards (1 Style per Group)** | Radius `16–28dp` (`Expressive`). Filled (`surfaceContainerHigh`/`Highest`), Elevated (`surfaceContainerLow` + `shadow [0, 1, 3, #0000001F]`), or Outlined (`1px outlineVariant`). **Zero cards inside cards.** | **Pressed:** Tonal state layer (`12%` overlay). |
+| **Text Fields (`56dp`)** | **Filled:** Top `[4, 4, 0, 0]` radius, `surfaceContainerHighest`, `1px` bottom `onSurfaceVariant`. **Outlined:** `4dp` radius, `1px outline`. | **Focus:** `2px` `primary` border/indicator + floating `primary` label. **Error:** `error` stroke + helper text. |
+| **Expressive Loading Indicator** | Soft morphing organic `star`/`polygon` glyph (`48dp`) inside `primaryContainer` circle — never bare gray spinners. | Animated in Phase 2 only. |
+
+---
+
+## 6. Concrete Do vs. Don't Pairs
+
+| Do (Native Material 3 Expressive) | Don't (Generic / Cross-OS Defect) |
+| :--- | :--- |
+| Frame compact screens with `12:30` (non-`9:41`) + circular punch-hole + Android gesture bar. | Do NOT leak iOS `9:41`, Dynamic Island pills, horizontal iPhone battery icons, or Liquid Glass bars. |
+| Use distinct Material Symbols with **clean inner cutouts** (outlined rest, filled active) via `instanceSwap`. | Do NOT draw `Today` as a solid black dot, `Forecast` as a solid black square, or a pin as a blob. |
+| Build an **asymmetric expressive Bento layout** (organic `star`/pill/arch tiles, radial gauges, temp curve) on `surfaceContainer` steps. | Do NOT clone an iOS wireframe or wrap 5 white mini-cards inside a gray Hourly Forecast card. |
+| Use neutral-6 `#111318` / `#141218` dark surfaces stepping lighter to `#33353A` with vibrant container pairs. | Do NOT use pure `#000000` black as the base dark-mode canvas or slap heavy black drop shadows on cards. |
+| Apply **Emphasized** variable weights on hero titles/KPIs paired with crisp **Baseline** `Regular` body text. | Do NOT flatten every heading and hero temperature into the same generic `600` weight across the whole app. |

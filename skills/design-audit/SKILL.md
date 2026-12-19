@@ -35,12 +35,14 @@ Organize findings across the **5 structured dimensions** (Accessibility, Theming
 1. **Missing Fonts & Parity:** Unavailable font families reported by `file.fontReport` without documented bundled OFL fallbacks (`Inter`, `Roboto`, `Noto Sans`, `Noto Sans Arabic`). Confirm Font-Conflict Precedence Rule is respected.
 2. **Unnamed / Generic Layers:** Default layer names (`Frame 42`, `Rectangle 7`, `Group 3`) instead of semantic paths (`Header/NavBar`, `Card/OrderRow`).
 3. **Hardcoded Hex Colors & Unbound Tokens:** Raw hex fills/strokes or literal spacing/radius numbers bypassing `00 - Design System` variables (`token.hardcoded-color`, `token.hardcoded-number`) or breaking Light/Dark mode switching.
-4. **Broken Auto Layout & Grid Drift:** Manual absolute positioning inside structural lists/headers/cards, fixed widths clipping text, or off-grid spacing (`spacing.off-grid` — ensure `design.configure` sets `grid: 4` when using a 4px sub-grid alongside an 8px base grid).
-5. **WCAG Contrast Failures:** Text below `4.5:1` (normal) / `3.0:1` (large >= 18pt or 14pt bold), or UI controls/borders below `3.0:1` as reported by `inspect.contrast`.
-6. **Design-Language Drift:** If a preset from `design-languages/*.md` was chosen (e.g., Material 3, Apple HIG, One UI, Fluent 2, Carbon), flag deviations in radii, shell height, typography scale, or surface layering.
+4. **Broken Auto Layout, Overflow & Grid Drift:** Manual absolute positioning inside structural lists/headers/cards, fixed-width text layers (`textAutoResize: "none"` or wide single-line strings inside narrow Auto Layout cards) risking clipping past parent bounds, or off-grid spacing (`spacing.off-grid` — ensure `design.configure` sets `grid: 4` when using a 4px sub-grid alongside an 8px base grid).
+5. **Duplicate Sibling Navigation Icons:** Any nav bar, tab bar, or `NavigationView` sidebar where `>= 2` sibling items share the same icon `mainComponentName` or identical vector `path` (indicates missing `instanceSwap` binding or duplicated hardcoded glyph).
+6. **1-Primitive Fake Icons & Maps:** Icon frames/slots containing only a single `ellipse` or `rectangle`, active filled icons missing interior cutouts (e.g., Calendar turning into a solid square), or map/radar placeholders built from `<= 2` raw ellipses.
+7. **WCAG Contrast Failures:** Text below `4.5:1` (normal) / `3.0:1` (large >= 18pt or 14pt bold), or UI controls/borders below `3.0:1` as reported by `inspect.contrast`.
+8. **Design-Language Drift:** If a preset from `design-languages/*.md` was chosen (e.g., Material 3, Apple HIG, One UI, Fluent 2, Carbon), flag deviations in radii, shell height, typography scale, or surface layering.
 
 ### B. Distilled Impeccable & Taste Skill Anti-Slop Defects
-1. **Nested Card-in-Card Clutter:** Boxes inside boxes inside boxes instead of clean typographic grouping or stepped flat surfaces.
+1. **Nested Card-in-Card Clutter:** Boxes inside boxes inside boxes — explicitly including bordered/filled mini-cards wrapped inside another bordered/filled hourly forecast strip or metric container instead of clean typographic grouping or stepped flat surfaces.
 2. **Skipped Heading Levels:** Jumping heading hierarchy (`H1` -> `H3` without `H2`) or unclear focal point.
 3. **Generic 3-Equal-Card Monotony:** Lazy identical 3-column icon+heading+paragraph card rows where asymmetric hierarchy, lists, or primary/secondary splits fit the data better.
 4. **Overcrowded Density & Kicker Clutter:** Excessive eyebrow/kicker pills above every title, gradient text on headers, one-sided colored accent bars pasted onto rounded cards, emoji used as UI icons, or Lila Rule default AI-purple glow.
@@ -50,7 +52,7 @@ Organize findings across the **5 structured dimensions** (Accessibility, Theming
 
 ### C. Platform Fidelity & Anti-Pattern Check (JSON-First, Zero Automatic PNG Renders)
 
-Whenever a company design language from `design-languages/*.md` is active (Apple HIG, Material 3, Fluent 2, Samsung One UI, IBM Carbon), inspect the scoped `get_node` JSON tree (chrome frame dimensions, status bar text nodes, fills/opacity/blur/strokes, corner radii, and font weights — **zero PNG renders**) against that preset's **Native Platform Anatomy** and **Anti-Patterns / Never Mix** checklist:
+Whenever a company design language from `design-languages/*.md` is active (Apple HIG, Material 3, Fluent 2, Samsung One UI, IBM Carbon), inspect the scoped `get_node` JSON tree (chrome frame dimensions, status bar text nodes, fills/opacity/blur/strokes, corner radii, and font weights — **zero PNG renders**) against that preset's **Native Platform Guide** and **Concrete Do vs. Don't Pairs**:
 
 1. **Cross-Platform Chrome & Hardware Leaks:**
    - Flag iOS `9:41` status text, Dynamic Island pills, iPhone battery/signal clusters, or Apple translucent tab bars leaking into Android (Material 3 / Samsung One UI).
@@ -62,8 +64,10 @@ Whenever a company design language from `design-languages/*.md` is active (Apple
    - Flag stacked glass-on-glass layers (Apple HIG) or pure `#000000` base dark surfaces on Material 3.
 3. **Typography Weights & Optical Role Fidelity:**
    - Flag off-spec display weights (e.g., heavy `Bold`/`Black` hero numerals on iOS Weather/Clock where HIG calls for `Thin`/`Light` optical display weights, or unemphasized Material 3 Expressive headers).
-4. **Geometry & Native Control Idioms:**
+4. **Geometry, Topology, Dead-Space & Native Control Idioms:**
    - Flag rounded `8–16px` buttons/tiles/inputs on IBM Carbon (`0px` sharpness rule), sharp/small corners on One UI section cards (`26px` rounding rule), oversized mobile pills on Fluent 2 desktop (`4px` controls / `8px` cards), or interactive controls trapped in the upper Viewing Area on One UI.
+   - Flag **desktop dead-space voids**: desktop frames (`>= 1280px`) leaving `> 25%` unallocated empty canvas below/right of primary content.
+   - Flag **cross-platform wireframe cloning**: multi-language comparisons sharing the exact same screen layout skeleton and navigation slot count across Apple HIG, Material 3, and Fluent 2 instead of native app-archetype topologies.
 
 ---
 
@@ -74,3 +78,4 @@ Whenever a company design language from `design-languages/*.md` is active (Apple
    - If approved, follow the **Hard Prerequisite** first (duplicate `vN` -> `vN+1` + add on-canvas changelog note + prune >3 versions to `99 - Archive`).
    - Run `design.fix` (`{ids: [...]}`) for auto-fixable findings plus one batched `command.batch` call for structural/token fixes.
    - Re-run `design.audit` on the new version to confirm score improvement and save (`file.save`).
+3. **Optional 1-Shot Visual Confirmation:** Keep `/design-audit` JSON-first by default; invoke **1 single `screenshot`** only when the user explicitly asks for a visual fidelity check or immediately after a major `v1` remediation pass.

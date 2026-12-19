@@ -4,6 +4,21 @@ All notable changes to `figcraft-studio` are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.2.0] - 2026-12-19
+
+### Changed & Added
+
+- **Comprehensive On-Demand Native Platform Guides (`design-languages/*.md`):**
+  - Expanded all 5 presets from ~60-line cheat sheets into structured ~160–185 line real guides covering: (1) Philosophy & Visual Signature, (2) Layout & Navigation Decision Matrix (separating utility vs. multi-tab vs. settings vs. flagship desktop vs. web apps — including WinUI 3 vs. Fluent React v9), (3) verified **FigCraft 0.21.0 Material & Geometry Recipes** (`effect.add {type: "glass"}`, `backgroundBlur`, `cornerSmoothing`, `strokeSides`, multi-stop gradients, `arcStart`/`arcSweep`/`arcInner`, `star`/`polygon`, `layout: "grid"`, `fontVariations`, `features: {"tnum": true}`, `vector.generate {svg}`, `icons.insert`), (4) complete Typography & Color Systems (full 30-style M3 Expressive ramp, HIG `Thin`/`Light` hero numerals, Carbon 4-theme matrix + Productive/Expressive ramps), (5) Component Blueprints & Interactive States with `instanceSwap` icon discipline, and (6) Concrete Do vs. Don't Pairs.
+- **1-Shot Mandatory Visual Self-QA Gate (`rules/design-standards.md`, `/design-ui`, `/design-explore`, `CONTRIBUTING.md`):**
+  - Replaced the blanket render ban with **1 composite `screenshot` self-QA pass** (6-Point Visual QA Checklist + max 1 bounded fix pass) on new `v1` builds and major layout pivots, while keeping minor `v1 -> v2` revisions strictly zero-screenshot.
+- **Typography Cap Fix & Platform-First IA (`/design-ui`, `/design-explore`):**
+  - Removed the conflicting `<= 5` compact typography ramp cap whenever a company design-language preset is active (applying it strictly to custom/unbranded screens).
+  - Added explicit **Platform-First Information Architecture** banning "1 wireframe skeleton, 3 skins" across multi-language comparisons.
+- **Iconography, Component-Swap & Micro-Viz Craft Rules (`rules/design-standards.md`, `/design-audit`):**
+  - Added hard bans on 1-primitive fake icons, 2-oval map placeholders, duplicate sibling nav icons (requiring `instanceSwap` or distinct SVGs), card-in-card hourly strips, and desktop dead-space voids (`> 25%`).
+  - Strengthened `/design-audit` and `.github/workflows/validate-plugin.yml` (enforcing all 6 required Language Guide sections, line-budget bounds, and regression guards against the blanket screenshot ban or preset typography cap).
+
 ## [1.1.0] - 2026-12-18
 
 ### Changed & Added

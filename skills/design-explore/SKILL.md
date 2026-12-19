@@ -49,8 +49,9 @@ Output a **1-line Design Read**, a 3-bullet summary of the 2–3 contrasting dir
 ## Step 2 — Enforce Font-Conflict Precedence & Anti-Slop Rules
 
 - **Font-Conflict Precedence Rule:** Explicit company design-language specs (`design-languages/*.md`), user-requested fonts, and cross-OS metric-compatible fallbacks (`Inter`, `Roboto`, `Noto Sans` — bundled OFL in FigCraft) ALWAYS override Taste Skill's legacy `Inter` ban. All other Taste Skill anti-slop, hierarchy, Shape Consistency Lock, and business-type rules remain strictly enforced.
-- **No Fake Variations:** Each direction must differ meaningfully in layout structure, typographic pairing/scale, surface contrast, and spatial rhythm—never just three identical screens with swapped accent colors.
-- **Anti-Slop Check:** Zero Lorem Ipsum, zero nested card-in-card clutter, zero lazy 3-equal-card rows, zero decorative eyebrow pills, zero emoji-as-icons, zero Lila Rule default AI-purple glow.
+- **No Fake Variations & Platform-First Divergence:** Each direction must differ meaningfully in layout structure, typographic pairing/scale, surface contrast, and spatial rhythm—never just three identical screens with swapped accent colors. **When comparing multiple company design languages** (e.g., Apple HIG vs. Material 3 vs. Fluent 2), each direction MUST diverge in **navigation model, screen layout topology, widget geometry, and micro-visualization style** — never re-skin one shared wireframe.
+- **Iconography & Micro-Viz Craft:** Check `icons.libraries` and use `icons.insert` if installed; otherwise draw crisp multi-path SVG icons via `vector.generate {svg}` / `vector.create {path}` (zero 1-primitive circles/squares, distinct glyph per nav item via `instanceSwap` or distinct children, and zero 2-oval map placeholders).
+- **Anti-Slop Check:** Zero Lorem Ipsum, zero nested card-in-card clutter (including mini-cards inside hourly/metric containers), zero lazy 3-equal-card rows, zero decorative eyebrow pills, zero emoji-as-icons, zero Lila Rule default AI-purple glow.
 
 ---
 
@@ -60,7 +61,8 @@ Output a **1-line Design Read**, a 3-bullet summary of the 2–3 contrasting dir
 2. Create minimal shared swatch/style notes or a compact palette strip above each direction (`Direction A`, `Direction B`, `Direction C`) spaced cleanly (`120px` horizontal gap) using batched MCP calls (`batch` / `command.batch`).
 3. Apply Auto Layout (`layout.add`), semantic layer names (`DirA/Header/NavBar`, `DirB/Hero/Main`), realistic domain copy, and one consistent corner-radius scale per direction (Shape Consistency Lock).
 4. Place a compact summary label above each artboard stating: Direction name, Design Language (if any), Font pairing, Surface Mode, and Dials (`Variance / Density / Motion`).
-5. Save the `.figcraft` file (`file.save` / `file.saveAs`). Do **not** run PNG `render` / `screenshot` calls unless the user explicitly asks for a visual check.
+5. **1-Shot Composite Visual Self-QA Pass:** Invoke **1 single composite `screenshot`** of the `01 - Exploration` page, inspect all side-by-side directions against the 6-Point Visual QA Checklist (zero text clipping, distinct accurate nav icons, multi-path icon/micro-viz craft, authentic surface materials, balanced viewport density, true platform divergence), and run **at most 1 bounded batched fix pass** if defects appear. (Skip screenshots on minor `v1 -> v2` exploration tweaks.)
+6. Save the `.figcraft` file (`file.save` / `file.saveAs`).
 
 ---
 

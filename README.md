@@ -8,7 +8,7 @@ An end-to-end, token-efficient UI/UX design-to-code plugin for **Google Antigrav
 
 ## Key Capabilities
 
-- **Live-Window Primary + Confined Headless Fallback:** Connects directly to your open FigCraft desktop window via `figcraft-window` so your eyes replace expensive vision/PNG verification loops, while `--when-closed headless` seamlessly falls back to an isolated headless session when FigCraft is closed.
+- **Live-Window Primary + 1-Shot Visual Self-QA Gate:** Connects directly to your open FigCraft desktop window via `figcraft-window` (`--when-closed headless` fallback when closed), runs 1 composite `screenshot` self-QA pass on new `v1` builds and major layouts (catching clipping, duplicate icons, fake primitives, and dead space), and keeps minor `v1 -> v2` revisions zero-screenshot.
 - **Non-Destructive Canvas Versioning:** Enforces `v1 -> v2 -> v3` side-by-side artboard copies, on-canvas changelogs, automatic `99 - Archive` pruning (with a strict read ban on archived nodes), and native `file.saveVersion` milestone snapshots.
 - **`00 - Design System` First:** Builds Light/Dark color variables, typography scales, spacing/radius tokens, and reusable components before drawing screens.
 - **Zero-Vision JSON Auditing:** Audits fonts (`file.fontReport`), layout/auto-layout health (`design.audit`), WCAG contrast (`inspect.contrast`), token bindings, and anti-slop craft defects directly from structured JSON.
@@ -116,9 +116,9 @@ Portable reference templates (using explicit `<USER_HOME>` and `<PROJECTS_ROOT>`
 
 ---
 
-## Built-In Company Design Languages (On-Demand Native Platform Anatomy)
+## Built-In Company Design Languages (On-Demand Native Platform Guides)
 
-Loaded **only** when explicitly requested so unused specifications consume zero context tokens. Each preset specifies native hardware/window chrome, signature materials & depth, typography weights, component idioms, and a strict Anti-Patterns / Never Mix checklist:
+Loaded **only** when explicitly requested so unused specifications consume zero context tokens. Each ~180–240 line guide covers philosophy, app-archetype navigation decision matrix, verified FigCraft 0.21.0 material/geometry recipes (`glass`, `backgroundBlur`, `cornerSmoothing`, `strokeSides`, `arc`, `star`, `layout: "grid"`, `vector.generate`), complete typography & color systems, component blueprints with states (`instanceSwap` icons), and concrete Do vs. Don't pairs:
 
 - **Google Material 3 Expressive (Material You)** — [`design-languages/google-material-3.md`](design-languages/google-material-3.md)
 - **Apple Human Interface Guidelines (HIG / Liquid Glass)** — [`design-languages/apple-hig.md`](design-languages/apple-hig.md)
@@ -132,7 +132,7 @@ Loaded **only** when explicitly requested so unused specifications consume zero 
 
 1. **Chat 1 — Iterative Canvas Design (Phase 1):**
    - Run `/design-explore` or `/design-ui` to build `00 - Design System` and iterate `v1 -> v2 -> v3` directly in FigCraft.
-   - Inspect changes visually inside the native FigCraft desktop window (no expensive PNG render loops).
+   - On new `v1` builds, the agent runs **1 composite Visual Self-QA screenshot** (plus max 1 bounded fix pass) to catch clipping, duplicate icons, or dead space — then minor `v1 -> v2` iterations run with **zero screenshots** inside the live FigCraft desktop window.
    - Add edge states (`/design-states`), responsive variants (`/design-responsive`), prototype links (`/design-prototype`), and run `/design-audit`.
    - Save a named milestone snapshot (`file.saveVersion`) and save the `.figcraft` file.
 2. **Chat 2 — Fresh Design-to-Code Handoff (Phase 2):**

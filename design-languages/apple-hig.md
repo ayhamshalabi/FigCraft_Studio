@@ -1,60 +1,183 @@
-# Apple Human Interface Guidelines (HIG) — Native Platform Anatomy
+# Apple Human Interface Guidelines (HIG) — Native Platform Guide
 
-Load this preset **only** when the user explicitly requests Apple HIG / iOS / iPadOS / macOS styling.  
-**Official Reference:** `developer.apple.com/design/human-interface-guidelines/` (Liquid Glass, Materials, Layout, Typography, SF Symbols).
-
----
-
-## 1. Native Chrome & Hardware Framing
-
-- **iPhone (`390 x 844` or `393 x 852`):**
-  - **Top Status Bar (`54–59pt` safe area):** Left-aligned time (`9:41` Semibold `15–17pt`), centered Dynamic Island cutout (`126 x 37pt`, pill radius), right-aligned SF cellular bars + Wi-Fi + horizontal rounded battery glyph.
-  - **Navigation Header:** Large Title (`34pt` Bold left-aligned) scrolling into a `44pt` translucent/Liquid Glass inline bar with centered `17pt` Semibold title and tinted SF Symbol actions.
-  - **Tab Bar:** Floating inset **Liquid Glass capsule** (`49–56pt` tall, `9999pt` radius, inset `16–20pt` horizontally above the bottom safe area) or translucent edge-to-edge bar with 3–5 concise icon + `10–11pt` label items; active tab uses `accentColor`.
-  - **Bottom Home Indicator (`34pt` safe area):** Centered `134 x 5pt` pill bar (`9999pt` radius) `8pt` from bottom edge.
-- **iPad (`834 x 1194` / `1024 x 1366`):** Split View with `320pt` translucent sidebar (or floating top capsule tab bar) + detail canvas, `20–24pt` margins.
-- **macOS (`1280 x 800` / `1440 x 900`):** Leading **traffic-light window controls** (Close `#FF5F57`, Minimize `#FEBC2E`, Zoom `#28C840`, `12px` circles spaced `8px` apart) inside a `52pt` unified translucent toolbar paired with a `220–260pt` vibrant sidebar.
-- **Grid & Hit Targets:** `8pt` base grid (`4pt` fine alignment), `16–20pt` iPhone horizontal insets; minimum `44 x 44pt` touch targets on iOS/iPadOS (`22–28pt` pointer targets on macOS).
+> **On-Demand Guide:** Load **only** when the user explicitly requests Apple HIG, iOS, iPadOS, or macOS styling.  
+> **Official Reference:** `developer.apple.com/design/human-interface-guidelines/` (Liquid Glass, Materials, Layout, Typography, SF Symbols).
 
 ---
 
-## 2. Signature Materials, Surfaces & Depth
+## 1. Philosophy & Visual Signature
 
-- **Liquid Glass (Controls & Navigation Layer):** Floating tab bars, toolbars, navigation capsules, and floating buttons sit on a distinct translucent layer above scrolling content — represented in FigCraft with translucent fills (`65–82%` opacity), background blur, subtle specular top highlight (`1px` `rgba(255,255,255,0.35)` light / `0.18` dark), and concentric corner curves. **Never stack glass on top of glass**, and keep primary scrolling lists/content readable on calm semantic surfaces.
-- **Atmospheric / Full-Bleed Surfaces (Weather, Media, Fitness, Maps):** Let rich full-bleed sky/artwork gradients or imagery extend edge-to-edge behind the status bar and translucent vibrancy cards (`rgba(255,255,255,0.14–0.22)` or dark tinted `rgba(28,28,30,0.45)` + blur + hairline `0.5–1px` rim) rather than opaque flat web rectangles.
-- **Standard & Grouped Semantic Tokens (`00 - Design System`, Light + Dark modes):**
-  - **Light:** `systemBackground = #FFFFFF`, `systemGroupedBackground = #F2F2F7`, `secondarySystemGroupedBackground = #FFFFFF`, `label = #000000`, `secondaryLabel = rgba(60,60,67,0.6)`, `separator = rgba(60,60,67,0.29)` (`0.5pt` feel), `accentColor = #007AFF`.
-  - **Dark (Base vs. Elevated):** `systemBackground = #000000`, `secondarySystemBackground = #1C1C1E`, `tertiarySystemBackground = #2C2C2E` (sheets/modals step up in luminance so depth reads without heavy shadows), `accentColor = #0A84FF`.
-  - **System Semantics:** `systemGreen`, `systemOrange`, `systemRed`.
+Apple HIG is built on **hierarchy, harmony, and consistency** — the UI defers completely to the user's content. Unlike web templates or boxy dashboards, a native Apple screen establishes depth through **optical light, translucency, atmospheric full-bleed color, concentric continuous curves, and restrained typography** rather than heavy shadows or opaque divider bars.
 
----
-
-## 3. Typography Weights, Scale & Cross-OS Fallbacks
-
-- **Font Family:** `SF Pro` (`SF Pro Display` `>= 20pt`, `SF Pro Text` `< 20pt`) on macOS; metric-compatible bundled OFL fallback **`Inter`** on Windows/Linux (`SF Mono` -> **`Liberation Mono`**). **Font-Conflict Precedence:** `SF Pro` / `Inter` always override generic font bans.
-- **Authentic Weight Pairings:**
-  - **Hero Numeric Displays** (Weather temperature, Clock, Health rings): `64–96pt` **Thin / Ultralight / Light** (`-1` to `-2pt` tracking, tabular figures) paired with crisp `17–20pt` Medium/Semibold labels.
-  - **Dynamic Type Default Ramp:** `Large Title 34/41 Bold`, `Title 1 28/34 Bold`, `Title 2 22/28 Bold`, `Title 3 20/25 Semibold`, `Headline 17/22 Semibold (-0.41pt)`, `Body 17/22 Regular (-0.41pt)`, `Callout 16/21 Regular`, `Subheadline 15/20 Regular`, `Footnote 13/18 Regular`, `Caption 1 12/16 Regular`, `Caption 2 11/13 Regular`.
+- **Content Layer vs. Control Layer:** Primary content (photos, skies, maps, lists, media) runs edge-to-edge behind navigation chrome. Controls and navigation float above on **Liquid Glass** — a distinct dynamic material that refracts, tints, and adapts to what scrolls beneath it.
+- **Concentric Geometry:** Every nested corner shares a visual center (`innerRadius = max(0, outerRadius - padding)`), giving hardware bezels, sheets, cards, and inner buttons one cohesive continuous curvature.
+- **Optical Restraint:** Use weight, opacity, and vertical breathing room before reaching for borders or extra backgrounds. Hero numbers in Weather, Clock, and Health breathe in `Thin`/`Light` display weights rather than heavy web bolding.
+- **One Strong Accent:** Keep system controls neutral and reserve a single semantic `accentColor` (or domain status colors like UV yellow / AQI green) for interactive intent.
 
 ---
 
-## 4. Iconography, Shapes & Component Idioms
+## 2. Layout & Navigation Decision Matrix
 
-- **SF Symbols Style:** Rounded-terminal vector icons matched to surrounding SF Pro text weight; support monochrome, hierarchical (layered opacity), palette, and multicolor semantic rendering (e.g., yellow sun + white cloud in Weather).
-- **Concentric Continuous Curves (`innerRadius = outerRadius - padding`):**
-  - `Small Control / Field`: `10pt` | `Primary Button / Banner`: `12pt` (or `9999pt` capsule) | `Card / Widget`: `16–22pt` | `Sheet / Alert`: `24–32pt` | `Capsule / Pill`: `9999pt`.
-- **Native Controls:**
-  - **Inset Grouped Lists:** `10–12pt` rounded `secondarySystemGroupedBackground` blocks over `systemGroupedBackground`, `44pt+` rows, `16pt` left-inset hairline dividers, right-aligned muted values + `chevron.right`.
-  - **Segmented Control:** `32pt` tall translucent pill/rounded track (`8–9pt` or capsule) with elevated white/dark active thumb.
-  - **Sheets:** Centered `36 x 5pt` top grabber pill, leading `Cancel` / trailing `Done` or circular glass close button.
-  - **Sliders & Switches:** `51 x 31pt` pill toggle (`#34C759` active), thin `4pt` slider track with `28pt` circular white thumb + soft shadow.
+Choose the native Apple shell that matches the **app archetype** — never force a 4-tab bar onto every app.
+
+| App Archetype | Viewport / Safe Areas | Navigation Shell | Content Topology |
+| :--- | :--- | :--- | :--- |
+| **Utility / Single-Focus** *(Weather, Stocks, Compass, Clock Timer)* | iPhone `393 x 852` (`59pt` top / `34pt` bottom) | **Minimal bottom toolbar** (`44–49pt`): Map/Utility icon left, pagination dots centered, List icon right (translucent/glass). **NO 4-tab bar.** | Full-bleed atmospheric gradient/imagery behind status bar; centered hero figure + 1–2 line summary; translucent rounded vibrancy modules stacked in `16–20pt` outer margins. |
+| **Multi-Root App** *(Music, Photos, Mail, Fitness)* | iPhone `393 x 852` (`59pt` top / `34pt` bottom) | **Floating inset Liquid Glass capsule tab bar** (`56pt` tall, `9999pt` radius, inset `16–20pt` above Home Indicator), 3–5 concise tabs; optional detached circular Search capsule trailing right. | Large Title (`34pt Bold`) collapsing into `44pt` inline glass header; full-width vertical scroll with `20pt` gutters and card shelves. |
+| **Settings / Inspector** *(Settings, Account, Preferences)* | iPhone `393 x 852` | Inline `44pt` nav bar (`Back` chevron left, centered `17pt Semibold` title). | `systemGroupedBackground` canvas with `10–12pt` **Inset Grouped List** blocks (`16pt` outer margin), `44pt+` rows, `16pt`-inset `0.5pt` hairlines. |
+| **Dashboard / Health / Finance** *(Health, Wallet)* | iPhone `393 x 852` | Large Title + trailing circular avatar/glass action + floating tab capsule. | Asymmetric vertical summary stack: crisp white/elevated `#1C1C1E` `16–20pt` cards over `#F2F2F7`/`#000000` with embedded sparklines, rings, and range bars. |
+| **iPad / List-Detail** | `834 x 1194` or `1024 x 1366` | Split View (`320pt` translucent sidebar + detail pane) or floating top capsule tab bar. | `20–24pt` margins, generous horizontal breathing room, modal sheets centered (`540–620pt` wide) rather than full-width. |
+| **macOS Desktop** | `1280 x 800` or `1440 x 900` | `52pt` unified translucent toolbar with leading **traffic lights** (`#FF5F57`, `#FEBC2E`, `#28C840`, `12px` circles, `8px` gap) + `220–260pt` vibrant sidebar. | Content fills pane smoothly with `20pt` inset; compact `22–28pt` pointer hit targets; crisp `0.5–1px` pane separator. |
+
+- **iPhone Hardware Chrome (Mandatory):** Top status bar `54–59pt` safe area with left `9:41` (`15–17pt` Semibold), centered **Dynamic Island** (`126 x 37pt`, `#000000`, `9999pt` radius), right cellular bars + Wi-Fi + horizontal rounded battery glyph. Bottom centered **Home Indicator** (`134 x 5pt`, `9999pt` radius, `8pt` from bottom).
+- **Grid & Hit Targets:** `8pt` base grid (`4pt` fine alignment). Minimum `44 x 44pt` touch targets on iOS/iPadOS.
 
 ---
 
-## 5. Anti-Patterns / Never Mix Checklist
+## 3. FigCraft 0.21.0 Material & Geometry Recipes
 
-- **NEVER** use Android status bars, punch-hole camera cutouts, 3-button Android nav bars, Material FABs, or Windows title bars on Apple HIG screens.
-- **NEVER** put flat opaque web-style solid headers or hard white rectangular cards onto atmospheric iOS apps (Weather, Maps, Media) where edge-to-edge vibrancy and translucent material cards belong.
-- **NEVER** stack Liquid Glass on top of Liquid Glass or apply heavy blur to dense primary scrolling text lists.
-- **NEVER** render hero Weather/Clock numerals in heavy `Bold`/`Black` web-marketing weights when HIG calls for `Thin`/`Light` optical display elegance.
-- **NEVER** use sharp `0px` corners, heavy dark Android-era drop shadows, or non-concentric mismatched radii inside nested containers.
+Use verified FigCraft engine properties — never fake Liquid Glass or vibrancy with opaque flat hex rectangles:
+
+### A. Liquid Glass — `Regular` Variant (Tab Bar Capsule, Toolbar, Nav Pills)
+```json
+// 1. node.create / node.set
+{
+  "cornerRadius": 9999,
+  "cornerSmoothing": 0.6,
+  "fills": [{"type": "solid", "color": "#FFFFFF40"}],
+  "strokes": [{"type": "solid", "color": "#FFFFFF59"}],
+  "strokeWeight": 1,
+  "strokeAlign": "inside",
+  "strokeSides": [1, 1, 1, 1]
+}
+// 2. effect.add (native glass + subtle lift shadow)
+{ "type": "glass", "effect": { "radius": 20, "refraction": 0.35, "depth": 8, "dispersion": 0.15, "lightAngle": -45, "lightIntensity": 0.55, "splay": 0.2 } }
+{ "type": "dropShadow", "effect": { "color": "#00000024", "offset": [0, 8], "radius": 24, "spread": -4 } }
+```
+*(Dark mode tint: fill `#1C1C1E59`, rim stroke `#FFFFFF2E`. Use `Clear` glass variant — lower opacity `#FFFFFF1F` + higher refraction — **only** over rich photography/video/maps, adding a subtle scrim underneath for legibility. **Never stack glass on glass.**)*
+
+### B. Atmospheric Full-Bleed Backdrop + Vibrancy Card (Weather, Media, Maps)
+```json
+// Screen backdrop (full-bleed edge-to-edge behind status bar)
+{
+  "fills": [{
+    "type": "linearGradient",
+    "from": [0.5, 0], "to": [0.5, 1],
+    "stops": [
+      {"position": 0.0, "color": "#1A4B7C"},
+      {"position": 0.45, "color": "#3472A8"},
+      {"position": 1.0, "color": "#6093BC"}
+    ]
+  }]
+}
+// Translucent vibrancy module card (blur, NOT nested glass-on-glass)
+{
+  "cornerRadius": 18,
+  "cornerSmoothing": 0.6,
+  "fills": [{"type": "solid", "color": "#12345452"}],
+  "strokes": [{"type": "solid", "color": "#FFFFFF29"}],
+  "strokeWeight": 0.75,
+  "strokeAlign": "inside"
+}
+// effect.add
+{ "type": "backgroundBlur", "effect": { "radius": 24 } }
+```
+
+### C. Hero Optical Numeral & Temperature / Range Micro-Viz
+```json
+// Weather / Clock Hero Numeral (Thin/ExtraLight — never Bold!)
+{
+  "fontFamily": "SF Pro Display",
+  "fontWeight": 200,
+  "fontSize": 92,
+  "lineHeight": 92,
+  "letterSpacing": -2,
+  "features": {"tnum": true}
+}
+// 7-Day Temperature Range Bar (inside 6px tall pill track)
+{
+  "cornerRadius": 9999,
+  "fills": [{
+    "type": "linearGradient",
+    "from": [0, 0.5], "to": [1, 0.5],
+    "stops": [
+      {"position": 0.0, "color": "#5AC8FA"},
+      {"position": 0.5, "color": "#FFD60A"},
+      {"position": 1.0, "color": "#FF9500"}
+    ]
+  }]
+}
+```
+- **Gauges & Compass Rings:** Use `ellipse` with `arcStart`, `arcSweep`, `arcInner` (e.g., `arcStart: 135, arcSweep: 270, arcInner: 0.85`) plus a circular indicator dot — zero flat text-only metric boxes.
+- **Icons:** Check `icons.libraries`; otherwise author crisp rounded-cap multi-path SVGs via `vector.generate {svg}` / `vector.create {path}` (SF Symbols multicolor style for weather: layered yellow sun `#FFD60A` + crisp white cloud path).
+
+---
+
+## 4. Typography & Color Systems
+
+- **Primary Font:** `SF Pro Display` (`>= 20pt`), `SF Pro Text` (`< 20pt`), `SF Mono` (code/coords).
+- **Cross-OS Bundled OFL Fallbacks:** **`Inter`** (UI/display, `fontWeight: 200–700`) and **`Liberation Mono`**. **Font-Conflict Precedence:** `SF Pro` / `Inter` always override legacy font bans.
+
+### iOS Dynamic Type Ramp (Default Size — Full Optical Weights)
+
+| Style | Size / Line | Weight | Tracking | Primary Use |
+| :--- | :--- | :--- | :--- | :--- |
+| `Hero Display` | `84–96 / 84–96` | `200` (Thin/Light) | `-2.0pt` | Weather temperature, Clock, single KPI hero |
+| `Large Title` | `34 / 41` | `700` (Bold) | `+0.37pt` | Top-level scroll screen titles |
+| `Title 1` | `28 / 34` | `700` (Bold) | `+0.36pt` | Modal / section hero headers |
+| `Title 2` | `22 / 28` | `700` (Bold) | `+0.35pt` | Sheet headings, emphasized card values |
+| `Title 3` | `20 / 25` | `600` (Semibold) | `+0.38pt` | Sub-screen headers, atmospheric city names |
+| `Headline` | `17 / 22` | `600` (Semibold) | `-0.41pt` | Inline nav titles, row titles, CTA labels |
+| `Body` | `17 / 22` | `400` (Regular) | `-0.41pt` | Reading copy, primary list labels |
+| `Callout` | `16 / 21` | `400` (Regular) | `-0.32pt` | Secondary card summaries |
+| `Subheadline` | `15 / 20` | `400` (Regular) | `-0.24pt` | Weather conditions, subtitles |
+| `Footnote` | `13 / 18` | `400` (Regular) | `-0.08pt` | Card section captions (`UPPERCASE` on atmospheric modules) |
+| `Caption 1` | `12 / 16` | `400` / `500` | `0pt` | Timestamps, secondary metadata |
+| `Caption 2` | `11 / 13` | `500` (Medium) | `+0.07pt` | Tab bar labels, compact chart ticks |
+
+### Semantic Light & Dark Color Tokens (`00 - Design System`)
+
+| Token | Light Mode | Dark Mode | Role |
+| :--- | :--- | :--- | :--- |
+| `systemBackground` | `#FFFFFF` | `#000000` | Primary flat screen canvas |
+| `secondarySystemBackground` | `#F2F2F7` | `#1C1C1E` | Secondary panels / elevated sheets |
+| `tertiarySystemBackground` | `#FFFFFF` | `#2C2C2E` | Stacked controls / elevated modal surface |
+| `systemGroupedBackground` | `#F2F2F7` | `#000000` | Settings & grouped table backdrop |
+| `secondarySystemGroupedBg` | `#FFFFFF` | `#1C1C1E` | Inset grouped card container |
+| `label` | `#000000` | `#FFFFFF` | Primary text (`>= 4.5:1`) |
+| `secondaryLabel` | `#3C3C4399` | `#EBEBF599` | Subtitles, metadata, icons |
+| `tertiaryLabel` | `#3C3C434D` | `#EBEBF54D` | Placeholder text, disabled states |
+| `separator` | `#3C3C434A` | `#54545899` | `0.5pt` hairline dividers |
+| `accentColor` | `#007AFF` | `#0A84FF` | Primary interactive tint |
+| `systemGreen` / `Orange` / `Red` | `#34C759` / `#FF9500` / `#FF3B30` | `#30D158` / `#FF9F0A` / `#FF453A` | Semantic status |
+
+---
+
+## 5. Component Blueprints & Interactive States
+
+Always bind icons via `component.addProperty {type: "instanceSwap"}` on repeatable nav/row components so sibling items stay distinct.
+
+| Component | Exact Anatomy & Sizing | Key States |
+| :--- | :--- | :--- |
+| **Floating Tab Bar Capsule** | `56pt` tall, `9999pt` radius, `padding: [6, 8]`, `Liquid Glass Regular`, 3–5 evenly spaced items (`24pt` SF Symbol + `10–11pt` label, `2pt` gap). | **Rest:** `#3C3C43CC` / `#FFFFFFB8` outline icon. **Selected:** Soft capsule inner pill (`#00000014` light / `#FFFFFF24` dark) + filled icon in `accentColor` (or white on dark). **Pressed:** Subtle scale/opacity feedback. |
+| **Minimal Utility Bottom Toolbar** *(Weather/Maps)* | Full width, `49pt` + `34pt` safe area, `padding: [0, 20]`, `mainAlign: "spaceBetween"`. Left `22pt` icon button, centered `6pt` page dots (current = white + `12px` location arrow dot), right `22pt` list icon. | **Rest:** White `85%` over dark sky (or `label` on light). **Active:** `100%` opacity + `44pt` circular hit area. |
+| **Navigation Header (Large → Inline)** | Expanded: `padding: [8, 16, 10, 16]`, `34pt Bold` left title, trailing `44pt` circular glass action (`x`/`+`/`...`). Collapsed: `44pt` tall glass bar, centered `17pt Semibold` title. | **Top:** Transparent over canvas. **Scrolled:** Liquid Glass / thin blur backing fades in seamlessly. |
+| **Inset Grouped List Block** | `10–12pt` radius (`cornerSmoothing: 0.6`), `secondarySystemGroupedBg`, rows `minHeight: 44pt`, `padding: [11, 16]`, `16pt` left-inset `0.5pt` `separator` between rows (never below last row). | **Rest:** Clean flat fill. **Pressed:** `#E5E5EA` (light) / `#2C2C2E` (dark). **Disabled:** `0.4` opacity. |
+| **Vibrancy Metric Module** *(2-col Weather tile)* | Square-ish (`height: 152–168pt`), `18pt` radius, `padding: [14, 16]`, `gap: 8`. Header row: `12pt` icon + `12pt` `UPPERCASE` `65%` white label. Body: `28–34pt` crisp value (allow wrap or compact phrasing — **never clip!**) + micro-viz + 1-line footnote. | **Rest:** Translucent vibrancy fill + `0.75px` rim. **Pressed/Expanded:** Slight luminance lift opening sheet. |
+| **Hourly Forecast Strip** *(No nested cards!)* | Single horizontal vibrancy container (`padding: [14, 16]`), `1px` `18%` white header divider, 6 evenly spaced vertical columns (`Now`, `1 PM`...), `22–24pt` multicolor weather SVG, `17pt` Semibold temp — **zero boxes around individual hours**. | **Now:** Crisp `Semibold` label + optional live dot indicator. |
+| **Segmented Control** | `32pt` tall, `9pt` radius (or `9999pt` capsule), `padding: 2`, `#7676801F` track. Active thumb: `#FFFFFF` (light) / `#636366` (dark), `dropShadow [0, 2, 6, #0000001F]`. | **Selected:** Elevated pill + `13pt Semibold`. **Rest:** `13pt Medium`. |
+| **Bottom Sheet** | Top corners `28–32pt` (`cornerSmoothing: 0.6`), centered `36 x 5pt` `#3C3C434D` grabber `6pt` from top. Header: `Cancel` leading (or `44pt` circular glass `X`), centered `17pt Semibold` title, `Done` accent trailing. | **Dark mode:** Stepped `#1C1C1E` / `#2C2C2E` fill so elevation reads without shadows. |
+| **Primary Button & Toggle** | Button: `50pt` tall, `12pt` or `9999pt` capsule, `accentColor` fill, `17pt Semibold` white. Toggle: `51 x 31pt` pill, `#34C759` active / `#78788029` off, `27pt` white knob with soft shadow. | **Disabled:** `#7878801F` fill + `tertiaryLabel` text. |
+
+---
+
+## 6. Concrete Do vs. Don't Pairs
+
+| Do (Native Apple HIG) | Don't (Generic / Cross-OS Defect) |
+| :--- | :--- |
+| Use a minimal **Map · Page Dots · List** bottom toolbar for single-focus Weather/Clock utilities. | Do NOT slap a fake 4-tab bar (`Today / 7-Day / Radar / Cities`) onto an Apple Weather screen. |
+| Render hero temperatures/clocks in `84–96pt` **`fontWeight: 200` (Thin/Light)** with `tnum`. | Do NOT render hero numerals in heavy `Regular`/`Bold` `48–56pt` web weights. |
+| Apply `effect.add {type: "glass"}` or `backgroundBlur` + `cornerSmoothing: 0.6` + `0.75px` rim over full-bleed gradients. | Do NOT use muddy flat opaque navy/gray rectangles or stack glass on top of glass. |
+| Draw crisp multicolor SF-style SVG icons (sun rays behind cloud, map folds, list lines). | Do NOT draw a Sun as a bare yellow circle, a Today tab as a flat circle, or a Radar map as two ovals. |
+| Wrap or size metric text (`sizingH: "fill"`) with concise units so `"4 Moderate"` fits cleanly inside `padding: 16`. | Do NOT let fixed-width text clip past card edges (`"4 Moderat|"`). |
+| Show iPhone `9:41` + Dynamic Island + horizontal battery + `134 x 5pt` Home Indicator (or macOS left traffic lights). | Do NOT leak Android punch-hole cutouts, Material FABs, 3-button nav bars, or Windows caption controls. |

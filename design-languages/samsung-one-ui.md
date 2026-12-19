@@ -1,62 +1,160 @@
-# Samsung One UI (7 / 8) — Native Platform Anatomy
+# Samsung One UI (7 / 8) — Native Platform Guide
 
-Load this preset **only** when the user explicitly requests Samsung One UI / Galaxy mobile or tablet styling.  
-**Official Reference:** `developer.samsung.com/one-ui` (Viewing & Interaction Areas, Squircle Geometry, Now Bar, Accessibility Scaling).
-
----
-
-## 1. Native Chrome & Hardware Framing
-
-- **Galaxy Phone (`360 x 800` or `412 x 915`):**
-  - **Top Status Bar (`32–36dp` safe area):** Left-aligned clock (realistic non-`9:41` time), centered circular **punch-hole camera cutout**, right-aligned One UI signal bars, Wi-Fi, and rounded pill battery icon (with optional percentage inside).
-  - **Signature Two-Zone Ergonomic Split:**
-    - **Viewing Area (Upper ~35–40%):** Generous, uncluttered header (`220–280px` expanded, `>= 24dp` top/side breathing room) showing large readable title and glanceable status — **no interactive primary controls trapped at the top corners**.
-    - **Interaction Area (Lower ~60–65%):** Reachable one-handed thumb zone containing action bar transitions (search, add, overflow), `26px`-rounded grouped cards, toggles, and primary bottom CTAs.
-  - **Now Bar (Lock Screen / AOD / Live Status Pill):** Optional pill-shaped live activity bar (`9999px` radius) anchored near the bottom of Lock/AOD screens or integrated beside the status cutout for real-time media, timers, scores, or navigation.
-  - **Bottom Navigation & System Gesture Bar:** Floating pill bottom bar (`9999px` radius suspended `16px` above safe area) or compact `56–64px` bottom bar, plus Android thin centered gesture bar (`24dp` safe area).
-- **Galaxy Tablet / Fold Unfolded (`840 x 1180+`):** Dual-pane master/detail layout (`320–360px` left rail/list + fluid `26px`-rounded right detail surface).
-- **Grid & Hit Targets:** `8px` structural grid (`4px` micro), `16–20px` outer card margins, minimum `48 x 48px` touch targets.
+> **On-Demand Guide:** Load **only** when the user explicitly requests Samsung One UI, Galaxy mobile, tablet, or Fold styling.  
+> **Official Reference:** `developer.samsung.com/one-ui` (Viewing & Interaction Areas, Squircle Geometry, Now Bar, Accessibility Scaling).
 
 ---
 
-## 2. Signature Materials, Surfaces & Depth
+## 1. Philosophy & Visual Signature
 
-- **Soft High-Contrast Grouped Blocks (Minimal Shadows):** One UI separates hierarchy primarily via crisp luminance contrast between the outer canvas and large rounded section containers — keeping drop shadows very subtle or absent on resting cards, reserving soft blur/translucency for floating navigation pills, Quick Settings panels, and bottom popups.
-- **Semantic Tokens (`00 - Design System`, Light + AMOLED Dark):**
-  - **Light:** `bgCanvas = #F6F6F8` (soft cool off-white), `bgCard = #FFFFFF` (`26px` rounded blocks), `bgElevated = #FFFFFF`, `textPrimary = #010102`, `textSecondary = #636366`, `dividerHairline = rgba(0,0,0,0.08)` (inset inside cards only), `accentPrimary = #0381FE`.
-  - **Dark (AMOLED True Black):** `bgCanvas = #000000`, `bgCard = #17171A`, `bgElevated = #252529`, `textPrimary = #FAFAFA`, `textSecondary = #9C9CA3`, `dividerHairline = rgba(255,255,255,0.10)`, `accentPrimary = #3E91FF`.
-  - Semantics: `accentSoft`, `semanticSuccess`, `semanticWarning`, `semanticError`.
+One UI exists to make **tall, large-screen phones effortlessly usable with one hand**. Rather than shrinking web layouts or placing critical actions in unreachable top corners, One UI splits every screen into a calm, glanceable **Viewing Area** at the top and a thumb-reachable **Interaction Area** below — wrapped in friendly **continuous squircle curvature** and high-contrast **AMOLED-efficient grouped blocks**.
 
----
-
-## 3. Typography Weights, Scale & Cross-OS Fallbacks
-
-- **Font Family:** `SamsungOne` / `One UI Sans` when installed; metric-compatible bundled OFL fallback **`Roboto`** or **`Noto Sans`** on systems without Samsung fonts. **Font-Conflict Precedence:** `SamsungOne` / `Roboto` / `Noto Sans` always override generic font bans.
-- **Spatial One UI Type Ramp (Must scale cleanly up to 200% accessibility text):**
-  - `Viewing Header Title`: `32–36 / 40–44` Regular or Light (centered or generously inset in upper viewing area)
-  - `Collapsed App Bar Title`: `20 / 26` Semibold
-  - `Section Subheader`: `13 / 18` Semibold (muted, `16–20px` left inset above rounded blocks)
-  - `List Item Primary`: `17 / 22` Regular/Medium | `List Item Secondary`: `13 / 18` Regular
-  - `Body Copy`: `15 / 22` Regular | `Button / Tab`: `14–15 / 20` Semibold | `Caption / Badge`: `12 / 16` Medium.
+- **Viewing vs. Interaction Split:** The upper `35–40%` displays large readable titles, hero context, and status — zero crowded primary buttons. All actionable lists, toggles, search bars, dialogs, and navigation sit comfortably in the lower `60–65%` thumb zone.
+- **Friendly Softness Without Mud:** Unmistakable **`26px` rounded grouped section cards** (`cornerSmoothing: 0.8`) sit cleanly over a soft neutral light canvas (`#F6F6F8`) or pure **AMOLED black** dark canvas (`#000000` -> `#17171A` cards). Depth reads from crisp luminance contrast — minimal/no heavy drop shadows.
+- **One-Handed Continuity:** Even dialogs, confirmation sheets, and floating pill navigation bars anchor to the **lower third** of the viewport so thumbs never stretch.
+- **Fluid Accessibility:** Typography and spacing must expand gracefully up to `200%` text scale without clipping or overlapping sibling controls.
 
 ---
 
-## 4. Iconography, Shapes & Component Idioms
+## 2. Layout & Navigation Decision Matrix
 
-- **One UI Iconography:** Friendly rounded-cap `2px` line icons paired with One UI **squircle** app-icon and widget badges (continuous superellipse curvature — neither sharp squares nor plain uniform circles).
-- **Generous Soft Rounding:** `Grouped Section Card`: **`26px`** | `Bottom Dialog / Sheet`: **`26–28px`** (anchored near bottom thumb zone!) | `Primary CTA / Search / Chips / Switches`: **`9999px`** full pill | `Thumbnails / Compact Tiles`: `14–18px`.
-- **Native Controls:**
-  - **Grouped Blocks:** Full-width `26px`-radius `bgCard` containers separated by `12–16px` vertical gaps over `bgCanvas`, with `16px`-inset hairlines between rows.
-  - **Bottom-Anchored Dialogs:** Positioned in the lower third of the viewport (`26–28px` radius) with side-by-side pill or text-divider `Cancel` | `Confirm` buttons.
-  - **Pill Switches:** `46 x 26px` rounded pill track with clean vertical separator when placed on a dual-action list row.
-  - **Slider & Progress Bars:** Thick rounded pill tracks (`6–8px`) with crisp circular thumb and tinted active fill.
+| App Archetype | Viewport / Grid | Viewing Area & Collapse Math | Navigation & Interaction Zone |
+| :--- | :--- | :--- | :--- |
+| **Utility / Single-Focus** *(Galaxy Weather, Clock, Calculator)* | `412 x 915` or `360 x 800` (`16–20px` outer card margin) | **Expanded header (`240–280px`):** Centered/generous hero status (large temperature + subtle sky visual, `>= 24dp` margins). | Action icons (`+`, menu, search) drop to the **thumb-transition row** right below the header; stacked `26px` grouped metric cards with `12–16px` gaps. |
+| **Multi-Destination Mobile** *(Galaxy Store, Samsung Health, Gallery)* | `412 x 915` | Collapsing `240px` Viewing Header -> transitions on scroll to **`56px` Compact App Bar** (`20px` Semibold title left + trailing actions). | **Floating Pill Bottom Navigation** (`56–64px` tall, `9999px` radius, suspended `16px` above gesture bar, 3–4 items) or classic bottom bar. |
+| **Settings / Lists** *(One UI Settings, Device Care)* | `412 x 915` | `240px` centered title (`34px` Regular/Light) -> collapses smoothly to `56px`. | Full-width **`26px` grouped `bgCard` blocks** separated by `12–16px` gaps and `13px` muted section subheaders (`20px` left inset). |
+| **Lock Screen / AOD Live Surface** | `412 x 915` | Large expressive clock + glanceable weather/date in upper zone. | **Now Bar** pill (`48–56px` tall, `9999px` radius) centered near bottom edge for live media, timers, scores, or maps. |
+| **Galaxy Tablet / Fold Unfolded** | `840 x 1180+` | Compact top title strip per pane. | Dual-pane master/detail (`320–360px` left list rail + fluid `26px`-rounded right detail surface, `16px` gutter). |
+
+- **Galaxy Hardware Chrome (Mandatory):** Top status bar (`32–36dp` safe area) with left clock (non-`9:41`, e.g., `12:30`), centered circular **punch-hole camera** (`18–20px` `#000000`), right signal bars + Wi-Fi + rounded pill battery (optional `%` inside). Bottom Android gesture bar (`108 x 4dp`, `9999px` radius, `8–10dp` from bottom).
+- **Grid & Hit Targets:** `8px` structural grid (`4px` micro). Minimum `48 x 48px` touch targets.
 
 ---
 
-## 5. Anti-Patterns / Never Mix Checklist
+## 3. FigCraft 0.21.0 Material & Geometry Recipes
 
-- **NEVER** use iOS `9:41`, Dynamic Island cutouts, iOS `10pt` inset grouped lists, or Apple Liquid Glass navigation bars on a Samsung One UI screen.
-- **NEVER** crowd primary buttons, tabs, or dialogs into the top 30% of the viewport (violates One UI's Viewing vs. Interaction thumb-reach rule).
-- **NEVER** use sharp `0px` or small `4–8px` corners on main section cards (One UI section containers require unmistakable `26px` rounding / squircle softness).
-- **NEVER** skip AMOLED `#000000` outer canvas + `#17171A` elevated cards in One UI Dark Mode or rely on heavy drop shadows between stacked cards.
-- **NEVER** center confirmation dialogs awkwardly in the upper half of tall Galaxy screens when bottom-anchored thumb-reachable placement belongs.
+### A. Signature `26px` One UI Grouped Block (True Squircle Curvature)
+```json
+{
+  "cornerRadius": 26,
+  "cornerSmoothing": 0.8,
+  "fills": [{"type": "solid", "color": "#FFFFFF"}],
+  "padding": [4, 0, 4, 0],
+  "layout": "vertical",
+  "gap": 0
+}
+// Dark mode (AMOLED): outer canvas = #000000, card fill = #17171A, internal inset divider = #FFFFFF1A (1px, paddingLeft: 16)
+```
+
+### B. Floating Pill Navigation Bar & Now Bar (Soft Translucent Blur)
+```json
+{
+  "height": 60,
+  "cornerRadius": 9999,
+  "fills": [{"type": "solid", "color": "#FFFFFFE0"}],
+  "strokes": [{"type": "solid", "color": "#0000000F"}],
+  "strokeWeight": 1,
+  "effects": [
+    {"type": "backgroundBlur", "radius": 24},
+    {"type": "dropShadow", "color": "#00000018", "offset": [0, 6], "radius": 20, "spread": 0}
+  ]
+}
+// Dark mode: fill #252529D9, stroke #FFFFFF17
+```
+
+### C. Bottom-Anchored Confirmation Dialog & Squircle Icon Badge
+```json
+// Dialog anchored in lower third of screen (NEVER centered high in top half!)
+{
+  "cornerRadius": 28,
+  "cornerSmoothing": 0.8,
+  "fills": [{"type": "solid", "color": "#FFFFFF"}],
+  "padding": [24, 24, 20, 24],
+  "effects": [{"type": "dropShadow", "color": "#0000001F", "offset": [0, 12], "radius": 32, "spread": 0}]
+}
+// App/Widget icon squircle container
+{
+  "width": 44, "height": 44,
+  "cornerRadius": 14,
+  "cornerSmoothing": 0.85
+}
+```
+### D. Thick Pill Range / Progress Track & Weather Micro-Viz Recipe
+```json
+// Signature One UI rounded progress/UV/temp track (6–8px tall, full pill)
+{
+  "height": 8,
+  "cornerRadius": 9999,
+  "fills": [{"type": "solid", "color": "#0381FE24"}],
+  "layout": "horizontal",
+  "crossAlign": "center"
+}
+// Active range fill: cornerRadius 9999, solid accentPrimary or multi-stop linearGradient (blue -> yellow -> orange).
+// Hourly forecast strip: single 26px bgCard container with direct vertical columns — ZERO nested mini-cards!
+```
+- **Micro-Visualizations & 200% Text Scaling:** Use `ellipse` `arcStart`/`arcSweep`/`arcInner` step/UV gauges with circular end-cap indicators and smooth SVG `vector` curves. Set structural rows to `sizingV: "hug"` + `minHeight: 56` and avoid hard fixed heights on text cards so layouts expand gracefully up to `200%` Galaxy accessibility font scaling without clipping.
+- **Icons:** Friendly rounded-cap `2px` line icons (check `icons.libraries` first; otherwise `vector.generate {svg}` / `vector.create {path}` — zero 1-primitive placeholders).
+
+---
+
+## 4. Typography & Color Systems
+
+- **Primary Font:** `SamsungOne` / `One UI Sans` when installed; metric-compatible bundled OFL fallback **`Roboto`** or **`Noto Sans`**. **Font-Conflict Precedence:** `SamsungOne` / `Roboto` / `Noto Sans` always override legacy font bans.
+
+### Spatial One UI Type Ramp (`features: {"tnum": true}` on counters/metrics)
+
+| Style | Size / Line | Weight | Primary Use |
+| :--- | :--- | :--- | :--- |
+| `Hero Display` | `56–72 / 64–80` | `300` Light / `400` Regular | Weather temp, Health summary, Clock |
+| `Viewing Header Title` | `34 / 42` | `400` Regular (or `300` Light) | Centered/generous upper viewing area title |
+| `Collapsed App Bar Title` | `20 / 26` | `600` Semibold | Compact scrolled header (`56px`) |
+| `Dialog Title` | `18 / 24` | `600` Semibold | Bottom-anchored dialog heading |
+| `List Item Primary` | `17 / 22` | `400` Regular / `500` Medium | Settings & list rows |
+| `Body Copy` | `15 / 22` | `400` Regular | Descriptions, summaries, dialog text |
+| `Button / Tab Label` | `15 / 20` | `600` Semibold | Pill CTAs, bottom nav/dialog buttons |
+| `Section Subheader` | `13 / 18` | `600` Semibold | Muted header `16–20px` left-inset above `26px` cards |
+| `List Item Secondary` | `13 / 18` | `400` Regular | Row subtitles & helper status |
+| `Caption / Badge` | `12 / 16` | `500` Medium | Timestamps, pill tags, micro-chart labels |
+
+### Light & AMOLED True-Black Color Tokens (`00 - Design System`)
+
+| Token | Light Mode | Dark Mode (AMOLED) | Role |
+| :--- | :--- | :--- | :--- |
+| `bgCanvas` | `#F6F6F8` | `#000000` | Outer screen backdrop (true black saves OLED power) |
+| `bgCard` | `#FFFFFF` | `#17171A` | `26px` rounded grouped section containers |
+| `bgElevated` | `#FFFFFF` | `#252529` | Bottom dialogs, floating pills, popups |
+| `textPrimary` | `#010102` | `#FAFAFA` | Primary ink (`>= 4.5:1`) |
+| `textSecondary` | `#636366` | `#9C9CA3` | Subtitles, section headers, inactive icons |
+| `textDisabled` | `#A1A1A6` | `#5C5C62` | Disabled labels/controls |
+| `dividerHairline` | `#00000014` | `#FFFFFF1A` | `1px` inset hairline inside grouped blocks ONLY |
+| `accentPrimary` / `accentSoft` | `#0381FE` / `#0381FE1A` | `#3E91FF` / `#3E91FF29` | Samsung Blue primary & highlight |
+| `semanticSuccess` / `Warning` / `Error` | `#1E8E3E` / `#E37400` / `#D93025` | `#5BB974` / `#FDD663` / `#F28B82` | Status tokens |
+
+---
+
+## 5. Component Blueprints & Interactive States
+
+Wire every repeating nav/row/shortcut icon using `component.addProperty {type: "instanceSwap"}` so sibling destinations stay distinct.
+
+| Component | Exact Anatomy & Sizing | Key States |
+| :--- | :--- | :--- |
+| **Expanding Viewing Header** | Upper `240–280px` open zone, `padding: [36, 24, 24, 24]`, centered `34px` title + 1-line subtitle. Collapses smoothly into `56px` left-aligned bar. | **Expanded:** Clean viewing-only space. **Collapsed:** Translucent/canvas bar with crisp `20px Semibold` title. |
+| **Action Bar (Thumb Transition)** | `48–52px` row directly beneath Viewing Header, `padding: [0, 16]`, right-aligned `48 x 48px` icon buttons (Search, Add, More `⋮`). | **Pressed:** Circular soft `#00000012` / `#FFFFFF1A` ripple highlight. |
+| **Grouped Section Card (`26px`)** | Full width inside `16px` horizontal margins, `cornerRadius: 26`, `cornerSmoothing: 0.8`, `bgCard`. Internal rows `minHeight: 56px`, `padding: [12, 20]`, `1px` inset hairline (`20px` left inset; omit on last row). | **Pressed:** Full-row rounded highlight. **Disabled:** `0.4` opacity. |
+| **Dual-Action Switch Row** | Standard row + vertical `1px x 24px` divider separating text tap target from `46 x 26px` pill toggle (`#0381FE` active / `#8E8E9366` off, `20px` white knob). | **On / Off:** Distinct track color + thumb position; never rely on color alone. |
+| **Bottom-Anchored Dialog** | Width = viewport minus `24px`, anchored `16–24px` above gesture bar, `28px` radius, `bgElevated`. Side-by-side `Cancel` \| `Confirm` (`44px` tall, `1px` center divider or pill CTAs). | **Overlay:** `#00000059` dim scrim behind dialog. |
+| **Floating Pill Nav Bar** | `60px` tall, `9999px` radius, suspended `16px` above gesture bar, 3–4 evenly spaced items (`instanceSwap` `24px` icon + `12px` label). | **Active:** `accentSoft` pill capsule + `accentPrimary` icon/label. **Rest:** `textSecondary`. |
+| **Now Bar (Live Activity Pill)** | `48–56px` tall pill (`9999px` radius), leading circular artwork/app icon, middle 1–2 line concise status, trailing quick action (`play/pause` or dismiss). | **Expanded / Compact:** Tapping expands live media/timer sheet above bottom edge. |
+| **Search Pill & Filter Chips** | Search: `48px` tall, `9999px` radius, `bgCard`, leading magnifier + trailing mic. Chips: `36px` tall pill, `padding: [0, 16]`. | **Selected Chip:** `accentPrimary` fill + white text (or `accentSoft` + `accentPrimary`). |
+
+---
+
+## 6. Concrete Do vs. Don't Pairs
+
+| Do (Native Samsung One UI) | Don't (Generic / Cross-OS Defect) |
+| :--- | :--- |
+| Reserve the **upper 35–40%** as a calm Viewing Area and place controls/dialogs in the **lower 60–65% thumb zone**. | Do NOT cram primary action buttons, tabs, or confirmation dialogs into the top half of a tall Galaxy screen. |
+| Use **`26px` radius + `cornerSmoothing: 0.8`** grouped blocks over `#F6F6F8` (Light) or **AMOLED `#000000` -> `#17171A` (Dark)**. | Do NOT use sharp `0px`/`4px` corners, iOS `10pt` grouped blocks, or muddy dark-gray drop shadows between cards. |
+| Frame screens with Galaxy clock (non-`9:41`) + **circular punch-hole** + pill battery + bottom gesture bar. | Do NOT leak iOS `9:41`, Dynamic Island cutouts, iOS Liquid Glass tabs, or desktop window chrome. |
+| Include distinct `instanceSwap` icons with crisp `2px` rounded strokes across floating nav/list rows. | Do NOT repeat a single placeholder icon or draw 1-primitive circles/squares inside icon slots. |
+| Anchor confirmation dialogs in the **lower third** with generous `Cancel` \| `Confirm` thumb buttons. | Do NOT drop tiny centered desktop-style modals in the middle-top of the screen. |

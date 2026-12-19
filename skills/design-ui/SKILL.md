@@ -49,7 +49,8 @@ On any **new** app, website, or multi-screen product, **STOP before drawing the 
 - **Optional Steering Dials:** `DESIGN_VARIANCE` (1–10), `VISUAL_DENSITY` (1–10), `MOTION_INTENSITY` (1–10, recorded for Phase 2 `/figcraft-to-code` handoff).
 - **Typography & Fallbacks:** Primary font + FigCraft bundled OFL fallback (`Inter`, `Roboto`, `Noto Sans`).
 - **Inspiration & Platform Fidelity Notes (Required):**
-  - 3–5 concrete visual takeaways distilled from Step 0 (exact native hardware/window chrome, surface material/depth treatment, authentic typography weights, and domain-specific layout idioms — plus key anti-patterns to avoid).
+  - 3–5 concrete visual takeaways distilled from Step 0 (exact native hardware/window chrome, domain-appropriate navigation topology confirming **no cross-OS wireframe copy-paste**, surface material/depth treatment, authentic typography weights, and micro-visualization idioms — plus key anti-patterns to avoid).
+  - Planned **FigCraft 0.21.0 recipes** for this design (e.g., native `glass` vs. `backgroundBlur` vs. Mica + `1px` `strokeSides`, `cornerSmoothing`, `arc` gauges, `linearGradient` range bars, `star`/`polygon` shapes, `vector.generate {svg}` icons).
   - Sources consulted (2–3 official doc / real-world showcase references).
 
 **Wait for explicit user sign-off on `DESIGN_BRIEF.md` before mutating a single node on the FigCraft canvas.**
@@ -60,32 +61,45 @@ On any **new** app, website, or multi-screen product, **STOP before drawing the 
 2. Use batched calls (`batch` / `command.batch`) to create:
    - Design review config (`design.configure {preset: "recommended", grid: 4, radii: [...], brand: [...]}` — use `grid: 4` when combining an 8px base grid with 4px micro-spacing so `4px`/`12px`/`20px` steps pass `spacing.off-grid`).
    - Variable collections (`variable.createCollection`, `variable.addMode`, `variable.create`) for `Color` (`Light` / `Dark` modes), `Spacing` (8px grid / 4px sub-grid), and `Radius` (single Shape Consistency Lock scale).
-   - Compact typography ramp (<= 5 distinct font sizes, `600` SemiBold headings) and text styles (`style.create`) matching the chosen design language or custom ramp.
-   - Core reusable components (`component.create`, `component.createSet`): primary/secondary buttons, inputs, cards/list rows, top bar, bottom nav/sidebar, and status badges.
+   - **Typography scale & text styles (`style.create`):** When a `design-languages/*.md` preset is active, follow its **authentic optical sizes and weights** (`fontWeight` / `fontVariations` — e.g., `100`–`300` Thin/Light hero numerals on Apple HIG, Baseline + Emphasized roles on Material 3 Expressive, optical Semibold/Regular on Fluent 2, `features: {"tnum": true}` for tabular metrics). Apply a compact `<= 5` size ramp **only** to custom/unbranded screens.
+   - **Distinct Icon Components First:** Check `icons.libraries` and use `icons.insert` if installed; otherwise draw crisp multi-path vector icons via `vector.generate {svg: "..."}` or `vector.create {path}` (zero 1-primitive circles/squares).
+   - **Core Reusable Components (`component.create`, `component.createSet`):** primary/secondary buttons, inputs, cards/list rows, top bar, bottom nav/sidebar, and status badges. Any navigation or list component containing an icon **must** expose `component.addProperty {type: "instanceSwap"}` bound to distinct icon components (or use distinct named SVG vector children per instance) so sibling destinations never display duplicate glyphs.
 3. Verify font availability with `file.fontReport` if custom fonts are used.
 
 ### Step 3 — Construct Screens via Batched Commands
 
 1. Create the active working page (e.g., `01 - App Screens`) and name top-level screen frames clearly with version tags (e.g., `v1 / Home`, `v1 / Detail`).
-2. Construct each screen in **batched MCP calls** (`batch` / `command.batch`), instantiating components from `00 - Design System` and binding fills/radii/spacing to variables (`variable.bind`).
+2. Construct each screen in **batched MCP calls** (`batch` / `command.batch`), instantiating components from `00 - Design System`, binding fills/radii/spacing to variables (`variable.bind`), and applying the active preset's **FigCraft 0.21.0 Material & Geometry Recipes** (`glass`, `backgroundBlur`, `cornerSmoothing`, `strokeSides`, multi-stop gradients, `layout: "grid"`, `arc` gauges, and smooth `vector` sparklines).
 3. Enforce every craft rule:
-   - Auto Layout (`layout.add`) on all structural containers.
-   - Semantic layer naming (`Header/TopBar`, `List/TransactionRow`, never `Frame 42`).
-   - Realistic domain copy only (zero Lorem Ipsum).
+   - Auto Layout (`layout.add` or `layout: "grid"`) on all structural containers; avoid fixed-width text overflow by checking `sizingH: "fill"` / `textAutoResize` inside compact metric cards.
+   - Distinct icon per nav destination & micro-visualizations inside data/metric cards (no plain text-only metric boxes or 2-oval map placeholders).
+   - **Platform-First Topology:** Never clone one wireframe skeleton across multiple operating systems when building multi-language comparisons.
+   - Semantic layer naming (`Header/TopBar`, `List/TransactionRow`, never `Frame 42`) and realistic domain copy only (zero Lorem Ipsum).
    - **Font-Conflict Precedence Rule:** Company design-language specs (`design-languages/*.md`), user-requested fonts, and cross-OS fallbacks (`Inter`, `Roboto`, `Noto Sans`) strictly override Taste Skill's legacy `Inter` ban; all other anti-slop rules still apply in full.
-   - **Anti-Slop Checks:** No nested card-in-card clutter, no lazy 3-equal-card rows, no decorative kicker pills, no gradient headings, no one-sided colored accent bars on rounded boxes, no emoji-as-icons, no Lila Rule AI-purple glow, no skipped heading levels.
+   - **Anti-Slop Checks:** No nested card-in-card clutter (including bordered/filled hourly tiles inside a bordered/filled card), no lazy 3-equal-card rows, no decorative kicker pills, no gradient headings, no one-sided colored accent bars on rounded boxes, no emoji-as-icons, no Lila Rule AI-purple glow, no skipped heading levels.
+
+### Step 4 — 1-Shot Mandatory Visual Self-QA Gate (`v1` & Major Layouts Only)
+
+1. Invoke `screenshot` **once** per newly built screen (or one composite overview screenshot of the working page) before declaring the `v1` build complete.
+2. Visually inspect against the **6-Point Visual QA Checklist**:
+   1. **Zero text clipping or overflow** (check wide values such as `"4 Moderate"` inside compact cards and tight headers).
+   2. **Distinct, semantically accurate icon** on every navigation item, tab, and card (zero repeated House/dot icons).
+   3. **Real multi-path icon & micro-viz craft** (zero 1-primitive circles/squares, preserved inner cutouts on filled active icons, crisp gauges/bars/curves, layered radar/map contours).
+   4. **Authentic surface & material depth** (real `glass` / `backgroundBlur` / Mica + `1px` strokes / tonal stepping; zero muddy flat boxes or card-in-card nesting).
+   5. **Balanced viewport density** (no large dead empty bottom/right voids on desktop frames).
+   6. **True native OS feel** (platform-specific topology, authentic display weights, zero cross-OS chrome leaks).
+3. If any check fails, apply **at most 1 bounded batched fix pass** (`batch` / `command.batch`).
 4. Save a milestone snapshot (`file.saveVersion {name: "v1 - Initial Screens"}`) and save the `.figcraft` file (`file.save` / `file.saveAs`).
 
 ---
 
 ## Workflow B — Iterative Revisions (`v2`, `v3`...)
 
-1. **Skip Web Research on Minor Edits:** Do **not** run Step 0 web searches for incremental `v1 -> v2` spacing, color, copy, or alignment tweaks unless the user explicitly requests fresh inspiration or switches design language.
+1. **Skip Web Research & Screenshots on Minor Edits:** Do **not** run Step 0 web searches or Step 4 `screenshot` calls for incremental `v1 -> v2` spacing, color, copy, or alignment tweaks unless the user explicitly asks for *"render preview"*, *"visual check"*, fresh inspiration, or a major layout pivot / design-language switch.
 2. Execute the **Hard Prerequisite** above first (duplicate artboard -> add on-canvas changelog note -> prune >3 versions to `99 - Archive`).
 3. Inspect **only** the target frame ID (`get_node`) rather than dumping the entire document.
 4. Apply all requested edits in **one bounded batched pass** (`batch` / `command.batch`).
 5. Save (`file.saveVersion` on major pivots + `file.save`) and report the updated frame IDs and changelog summary to the user.
-6. **No Unsolicited Renders:** Never run `screenshot` or `figcraft-cli render` during live edits unless the user explicitly asks for *"render preview"* or *"visual check"*.
 
 ---
 
