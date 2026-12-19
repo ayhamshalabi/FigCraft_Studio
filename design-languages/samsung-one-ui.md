@@ -118,6 +118,8 @@ One UI exists to make **tall, large-screen phones effortlessly usable with one h
 
 ### Light & AMOLED True-Black Color Tokens (`00 - Design System`)
 
+> **Binding Rule:** Create these in the canonical `"Color"` collection with exact modes `["Light", "Dark"]` (always specify **both** modes explicitly, plus `onAccent` and derived `{alpha}` tokens). Bind every fill, stroke, text color, gradient stop, and `icons.insert` child `VECTOR` via `{$var: ...}` / `variable.bind` — never copy raw hex literals onto screens.
+
 | Token | Light Mode | Dark Mode (AMOLED) | Role |
 | :--- | :--- | :--- | :--- |
 | `bgCanvas` | `#F6F6F8` | `#000000` | Outer screen backdrop (true black saves OLED power) |

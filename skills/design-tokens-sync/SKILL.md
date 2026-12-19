@@ -27,8 +27,8 @@ Determine which operation the user wants:
 
 ## Step 2 — Export Workflow (FigCraft -> Codebase)
 
-1. Inspect existing collections via `variable.list` so you know exact collection names and modes (`Light`, `Dark`, etc.).
-2. Export canonical W3C DTCG tokens via FigCraft's verified engine command:
+1. Inspect existing collections via `variable.list` so you know exact collection names and modes — confirm `"Color"` uses exact Title Case modes `["Light", "Dark"]` (mode names are case-sensitive in CSS `[data-color="Dark"]`, DTCG, and Uno `ThemeDictionaries`), with zero accidental `#000000` missing-mode fallbacks or unintended `Light == Dark` duplicates.
+2. Export canonical W3C DTCG tokens via FigCraft's verified engine command (derived `{alpha}` and `{mix}` color variables resolve automatically per mode):
    - `variable.export {format: "dtcg", path: "<workspace>/tokens.json"}` (optional `collections: [...]` and `mode: "Light"`).
 3. If the user also wants direct framework stylesheets/constants, run the matching verified format(s):
    - `variable.export {format: "css", path: "<path>/tokens.css"}`
@@ -48,7 +48,7 @@ Determine which operation the user wants:
    - Call `file.saveVersion {name: "Pre-Token-Import Backup", description: "Snapshot before variable.import"}` so the user can always roll back cleanly via `version.restore`.
 2. Run FigCraft's verified import command:
    - `variable.import {variables: "<path/to/tokens.json>"}` (accepts both W3C DTCG `$value` files and FigCraft `variable.export` JSON files).
-3. Report returned `{collections, variables, updated, styles, warnings}` counts and verify `00 - Design System` bindings remain intact.
+3. Run `variable.list` to audit the imported modes (confirm exact `"Light"` / `"Dark"` names, zero silent `#000000` missing-mode fallbacks, and zero accidental `Light == Dark` duplicates), report returned `{collections, variables, updated, styles, warnings}` counts, and verify `00 - Design System` bindings remain intact.
 4. Save the `.figcraft` file (`file.save` / `file.saveAs`).
 
 ---

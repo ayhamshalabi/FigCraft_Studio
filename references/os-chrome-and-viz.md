@@ -4,10 +4,49 @@
 
 ---
 
+## 0. Variable Binding & Light/Dark Mode Syntax (Verified FigCraft `0.21.0`)
+
+> **Placeholder Rule:** Hex values inside the structural recipes in Sections 1–3 below illustrate visual intent **only**. Whenever a `Color` variable collection exists on `00 - Design System`, replace every literal fill, stroke, and text hex with `{$var: "<token>"}` or follow up with `variable.bind`.
+
+```json
+// 1. Canonical collection & dual-mode variables (ALWAYS pass BOTH "Light" and "Dark" — exact Title Case!)
+// Omitting "Dark" in `values` silently defaults Dark to #000000; single `value` silently copies Light into Dark.
+{ "command": "variable.createCollection", "params": { "name": "Color", "modes": ["Light", "Dark"] } },
+{ "command": "variable.create", "params": { "collection": "Color", "name": "bg/canvas", "type": "color", "values": { "Light": "#F5F1EA", "Dark": "#161311" } } },
+{ "command": "variable.create", "params": { "collection": "Color", "name": "ink/primary", "type": "color", "values": { "Light": "#231F1B", "Dark": "#F5F0E8" } } },
+{ "command": "variable.create", "params": { "collection": "Color", "name": "ink/onAccent", "type": "color", "values": { "Light": "#FFFDFA", "Dark": "#161311" } } },
+// Derived alpha variable for mode-aware gradient fade scrims & translucent tints
+{ "command": "variable.create", "params": { "collection": "Color", "name": "bg/canvas-0", "type": "color", "values": { "Light": { "alpha": { "variable": "bg/canvas", "opacity": 0 } }, "Dark": { "alpha": { "variable": "bg/canvas", "opacity": 0 } } } } },
+
+// 2. Inline $var works directly on `fill`, `stroke`, and `page.setBackground` (frames, shapes, text, vectors)
+{ "command": "page.setBackground", "params": { "id": "<page_id>", "color": { "$var": "bg/canvas" } } },
+{ "as": "card", "command": "node.create", "params": { "type": "frame", "name": "Card/Metric", "props": { "fill": { "$var": "bg/surface" }, "stroke": { "$var": "border/hairline" }, "strokeWeight": 1 }, "children": [
+  { "type": "text", "name": "Label", "text": "Ready", "props": { "fill": { "$var": "ink/primary" }, "fontSize": 16 } }
+] } },
+
+// 3. `fills: [...]` / `strokes: [...]` arrays and gradient `stops` REJECT `$var` — bind right after creation!
+{ "as": "scrim", "command": "node.create", "params": { "type": "rectangle", "name": "Nav/FadeScrim", "width": 402, "height": 112, "props": { "fills": [{ "type": "linearGradient", "from": [0.5, 0], "to": [0.5, 1], "stops": [{ "position": 0, "color": "#F5F1EA00" }, { "position": 1, "color": "#F5F1EA" }] }] } } },
+{ "command": "variable.bind", "params": { "ids": [{ "$ref": "scrim" }], "field": "fills/0/stops/0/color", "variable": "bg/canvas-0" } },
+{ "command": "variable.bind", "params": { "ids": [{ "$ref": "scrim" }], "field": "fills/0/stops/1/color", "variable": "bg/canvas" } },
+
+// 4. Paint styles & icon vectors (`icons.insert` takes hex only — bind its child VECTOR id, not the wrapper frame!)
+{ "command": "style.bind", "params": { "style": "Surface/Default", "field": "fill", "variable": "bg/surface" } },
+{ "command": "variable.bind", "params": { "ids": ["<icon_vector_child_id>"], "field": "fill", "variable": "ink/primary" } },
+
+// 5. Dual-mode verification gate (`token.hardcoded-color` is severity `low` — pass failOn: "low"!)
+{ "command": "design.assert", "params": { "ids": ["<screen_ids>"], "rules": ["token.hardcoded-color"], "failOn": "low" } },
+{ "command": "design.assert", "params": { "ids": ["<screen_ids>"], "rules": ["color.contrast"], "modes": { "Color": "Light" }, "failOn": "high" } },
+{ "command": "design.assert", "params": { "ids": ["<screen_ids>"], "rules": ["color.contrast"], "modes": { "Color": "Dark" }, "failOn": "high" } },
+{ "command": "variable.setMode", "params": { "ids": ["<page_or_screen_ids>"], "collection": "Color", "mode": "Dark" } }
+```
+
+---
+
 ## 1. Icon Source Order (Zero 1-Primitive Fake Icons)
 
 1. **Check installed FigCraft icon packs first:** Call `icons.libraries {}`.
    - If `phosphor` or `bootstrap` is installed, search via `icons.search {query: "sun", library: "phosphor", variant: "regular"}` and insert with `icons.insert {library: "phosphor", name: "sun", variant: "regular", size: 20, color: "#FFFFFF"}`.
+   - **Required binding step:** `icons.insert` returns a wrapper `FRAME` containing child `VECTOR` layer(s) with hardcoded hex fill/stroke — inspect `{id, depth: 2}` and bind every child `VECTOR` via `variable.bind {ids: [<vector_id>], field: "fill", variable: "<token>"}` (or `"stroke"`).
 2. **Offline fallback (multi-path SVG):** Use `vector.generate {svg: "<svg viewBox=\"0 0 24 24\" ...>...</svg>", size: 20, parent: <frame_id>}` or `node.create {type: "vector", path: "...", width: 20, height: 20}`.
 3. **Never** represent icons as a single circle/rectangle or collapse an active filled icon into a solid square with no interior cutouts.
 

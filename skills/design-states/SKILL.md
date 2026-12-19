@@ -23,7 +23,7 @@ Generate the four essential production resilience states beside any target scree
 
 ## Step 2 — Generate All 4 Resilience Frames (Batched)
 
-Use `batch` / `command.batch` to construct all four frames while preserving the project's `00 - Design System` variables, Auto Layout rules, and Shape Consistency Lock:
+Use `batch` / `command.batch` to construct all four frames while preserving the project's `00 - Design System` variables (binding **every** fill, stroke, text color, gradient stop, and `icons.insert` child `VECTOR` via `{$var: ...}` / `variable.bind` — zero raw hex), Auto Layout rules, and Shape Consistency Lock:
 
 1. **`<Screen> / State - Loading (Skeleton)`**
    - Keep real persistent navigation chrome (top bar, bottom nav/sidebar) intact so layout does not jump.
@@ -45,6 +45,6 @@ Use `batch` / `command.batch` to construct all four frames while preserving the 
 
 ## Step 3 — Verify & Save
 
-1. Run a scoped `design.audit` (`{ids: [<state_frame_ids>]}`) to catch any Auto Layout or contrast issues introduced in the state frames.
+1. Run a scoped `design.audit` (`{ids: [<state_frame_ids>]}` in both `Light` and `Dark` modes) plus `design.assert {ids: [<state_frame_ids>], rules: ["token.hardcoded-color"], failOn: "low"}` (0 findings) and `color.contrast` checks for both modes.
 2. **1-Shot Composite Visual Self-QA Pass:** Invoke **1 single composite `screenshot`** of the 4 generated state frames to visually verify Skeleton alignment, Empty-state balance, Error readability, and zero text clipping in Long-Text Overflow, running at most **1 bounded batched fix pass** if defects appear.
 3. Save the `.figcraft` file (`file.save` / `file.saveAs`) and list the 4 generated frame IDs and any overflow fixes discovered. (Skip screenshots on minor follow-up tweaks.)

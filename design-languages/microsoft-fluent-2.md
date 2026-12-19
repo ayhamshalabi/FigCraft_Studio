@@ -138,6 +138,8 @@ Fluent 2 is designed for **calm, focused, daylight-inspired desktop and producti
 
 ### Semantic Light & Dark Color Tokens (`00 - Design System`)
 
+> **Binding Rule:** Create these in the canonical `"Color"` collection with exact modes `["Light", "Dark"]` (always specify **both** modes explicitly, plus `onBrand` and derived `{alpha}` tokens). Bind every fill, stroke, text color, gradient stop, and `icons.insert` child `VECTOR` via `{$var: ...}` / `variable.bind` — never copy raw hex literals onto screens.
+
 | Token | Light Mode | Dark Mode | Role |
 | :--- | :--- | :--- | :--- |
 | `micaBase` / `neutralBg3` | `#F3F3F5` | `#202022` | Window frame & `NavigationView` backdrop |

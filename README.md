@@ -2,7 +2,7 @@
 
 An end-to-end, token-efficient UI/UX design-to-code plugin for **Google Antigravity**, powered by native **[FigCraft](https://github.com/storytold/figcraft)** desktop (`storytold/figcraft`) and its built-in `figcraft-cli mcp` server.
 
-**Version:** `v1.5.0` · [`CHANGELOG.md`](CHANGELOG.md) · [`CONTRIBUTING.md`](CONTRIBUTING.md)
+**Version:** `v1.5.1` · [`CHANGELOG.md`](CHANGELOG.md) · [`CONTRIBUTING.md`](CONTRIBUTING.md)
 
 > **Target Clarification:** This plugin targets the standalone, open-source, pure-Rust **FigCraft** desktop application (`storytold/figcraft`) and `figcraft-cli`. It does **not** use Figma's REST API, FigJam, or third-party Figma plugins.
 

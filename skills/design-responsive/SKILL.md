@@ -40,7 +40,7 @@ Adapt an existing FigCraft screen across **Mobile**, **Tablet**, and **Desktop**
    - **Content & Grid Reflow:**
      - Reflow multi-column desktop grids cleanly into 2-column tablet grids and single-column vertical mobile stacks using Auto Layout (`layout.add`).
      - Convert wide desktop data tables into structured summary list rows or horizontally scrollable pinned-first-column layouts on Mobile (never shrink desktop table text below `12px`).
-     - Preserve `00 - Design System` variable bindings and component instances across all breakpoints; enforce the Shape Consistency Lock and Font-Conflict Precedence Rule.
+     - Preserve `00 - Design System` variable bindings (`{$var: ...}` / `variable.bind` on every fill, stroke, text color, gradient stop, and icon vector — zero raw hex), active `"Color"` mode overrides (`variable.setMode`), and component instances across all breakpoints; enforce the Shape Consistency Lock and Font-Conflict Precedence Rule.
 
 ---
 
@@ -51,4 +51,4 @@ Adapt an existing FigCraft screen across **Mobile**, **Tablet**, and **Desktop**
    - `responsive.set {ids: [<tablet_id>], viewport: "tablet", group: "<ScreenGroup>"}`
    - `responsive.set {ids: [<desktop_id>], viewport: "desktop", group: "<ScreenGroup>"}`
 2. Verify registration via `responsive.list`.
-3. Run a scoped `design.audit` on the new breakpoint frames, then execute **1 single composite `screenshot` Visual Self-QA pass** across the Mobile / Tablet / Desktop row to verify clean grid reflow, zero clipped text, and no dead desktop whitespace (applying at most 1 bounded fix pass if needed). Save (`file.saveVersion` + `file.save`) and report the tagged frame IDs. (Skip screenshots on minor follow-up tweaks.)
+3. Run a scoped `design.audit` on the new breakpoint frames (both `Light` and `Dark` modes) plus `design.assert {ids: [<breakpoint_ids>], rules: ["token.hardcoded-color"], failOn: "low"}` (0 findings), then execute **1 single composite `screenshot` Visual Self-QA pass** across the Mobile / Tablet / Desktop row to verify clean grid reflow, zero clipped text, and no dead desktop whitespace (applying at most 1 bounded fix pass if needed). Save (`file.saveVersion` + `file.save`) and report the tagged frame IDs. (Skip screenshots on minor follow-up tweaks.)

@@ -115,6 +115,8 @@ Use native FigCraft `star` layers for Pixel-Weather-style sunny bursts, scallope
 
 ### Light & Dark Tonal Surface Palette (Example Blue Seed — adapt hue to brand/wallpaper)
 
+> **Binding Rule:** Create these in the canonical `"Color"` collection with exact modes `["Light", "Dark"]` (always specify **both** modes explicitly, including `onPrimary`/`onSecondaryContainer` and derived `{alpha}` tokens). Bind every fill, stroke, text color, gradient stop, and `icons.insert` child `VECTOR` via `{$var: ...}` / `variable.bind` — never copy raw hex literals onto screens.
+
 | Token | Light Mode | Dark Mode (NO `#000000`!) |
 | :--- | :--- | :--- |
 | `surface` | `#F8F9FF` | `#111318` |

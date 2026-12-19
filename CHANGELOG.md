@@ -4,6 +4,20 @@ All notable changes to `figcraft-studio` are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.5.1] - 2026-12-20
+
+### Fixed
+
+- **Mandatory Color Variable Binding (Zero Hardcoded Hex):** Added verified FigCraft `0.21.0` binding rules across `rules/design-standards.md`, `/design-ui`, `/design-explore`, `/design-states`, `/design-responsive`, `/design-rtl`, `/design-audit`, `references/os-chrome-and-viz.md` (new Section 0), and all 4 `design-languages/*.md` guides:
+  - Use inline `{$var: "<token>"}` on `fill`, `stroke`, and `page.setBackground` for every frame, shape, text layer, vector, and component.
+  - Documented the `0.21.0` array/gradient-stop trap (`fills: [...]` / `strokes: [...]` reject `{$var}`) and required immediate `variable.bind` on `fills/0/stops/<i>/color`, `fills/<i>/color`, `strokes/<i>/color`, and `effects/<i>/color` (plus `style.bind` on paint styles).
+  - Documented the `icons.insert` trap (takes hex only and wraps child `VECTOR` layer(s) in a `FRAME`), requiring immediate `variable.bind` on every child `VECTOR`.
+- **Light/Dark Variable Mode Hygiene & Dual-Mode Gate:**
+  - Standardized the canonical `"Color"` collection with exact Title Case modes `["Light", "Dark"]` and documented FigCraft `0.21.0`'s silent fallback traps (omitting `"Dark"` in `values` fills Dark with `#000000`; passing a single `value` copies Light into Dark; mode names are case-sensitive).
+  - Required explicit `ink/onAccent` foreground tokens for colored buttons/badges, derived `{alpha}` / `{mix}` tokens for mode-aware gradient scrims and translucent tints, and `>= 4.5:1` contrast verification for `ink/*` (including `ink/muted`) in both modes.
+  - Added a mandatory pre-screenshot gate requiring `design.assert {rules: ["token.hardcoded-color"], failOn: "low"}` (`0` findings — `failOn: "high"` misses `low`-severity unbound colors), `color.contrast` checks in both `modes: {"Color": "Light"}` and `{"Color": "Dark"}`, `variable.list` sanity checks, and a Dark-mode `variable.setMode` visual check before restoring the default mode.
+  - Updated `/design-tokens-sync` to audit mode casing, missing-mode `#000000` fallbacks, and unintended `Light == Dark` duplicates on export/import.
+
 ## [1.5.0] - 2026-12-19
 
 ### Removed

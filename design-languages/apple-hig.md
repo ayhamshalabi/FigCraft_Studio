@@ -138,6 +138,8 @@ Use verified FigCraft engine properties — never fake Liquid Glass or vibrancy 
 
 ### Semantic Light & Dark Color Tokens (`00 - Design System`)
 
+> **Binding Rule:** Create these in the canonical `"Color"` collection with exact modes `["Light", "Dark"]` (always specify **both** modes explicitly, plus `ink/onAccent` and derived `{alpha}` scrim tokens). Bind every fill, stroke, text color, gradient stop, and `icons.insert` child `VECTOR` via `{$var: ...}` / `variable.bind` — never copy raw hex literals onto screens.
+
 | Token | Light Mode | Dark Mode | Role |
 | :--- | :--- | :--- | :--- |
 | `systemBackground` | `#FFFFFF` | `#000000` | Primary flat screen canvas |
