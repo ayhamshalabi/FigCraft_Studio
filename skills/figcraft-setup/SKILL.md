@@ -145,3 +145,6 @@ Once the user confirms MCP servers have been reloaded:
    - Whether `figcraft-cli` is reachable on `PATH`.
    - The concrete automation roots registered in global `~/.gemini/config/mcp_config.json`.
    - Whether `figcraft-window` connected to the live FigCraft window cleanly or fell back to confined headless mode.
+3. On a successful setup, print this 2-line quick-start pointer:
+   - Start designing screens with `/design-ui` (or `/design-explore` to compare visual directions).
+   - Run `/figcraft-help` anytime to list all commands, installed design languages, and steering dials.

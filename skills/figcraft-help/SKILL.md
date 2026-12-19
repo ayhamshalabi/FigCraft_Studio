@@ -1,0 +1,90 @@
+---
+name: figcraft-help
+description: >-
+  Manual trigger only (/figcraft-help). Displays a read-only quick reference of
+  available FigCraft Studio commands, installed design-language presets,
+  steering dials, and core safety habits; invoke only when explicitly requested.
+---
+
+# FigCraft Help (`/figcraft-help`)
+
+Print a concise, up-to-date quick reference cheat sheet for **FigCraft Studio** by inspecting the plugin's own `skills/` and `design-languages/` directories dynamically.
+
+> **Strict Read-Only & Zero-Side-Effect Policy:**
+> - **Manual / explicit invocation ONLY:** Remain completely dormant in normal chats so this skill consumes zero context tokens unless the user explicitly runs `/figcraft-help` (or asks for a FigCraft Studio command/preset cheat sheet).
+> - **Read-only plugin inspection ONLY:** Read only files inside this plugin's `skills/` and `design-languages/` directories.
+> - **NEVER** call any FigCraft MCP tools (`figcraft-window`, `figcraft-headless`, `inspect_document`, `batch`, etc.).
+> - **NEVER** open, modify, or save `.figcraft` canvas files or edit plugin files.
+> - **NEVER** run `screenshot`, `render`, or `figcraft-cli` commands.
+
+---
+
+## Step 1 — Locate Plugin Root & Check Optional Filter
+
+1. Resolve the active `figcraft-studio` plugin root relative to this skill file (`../../` from `skills/figcraft-help/SKILL.md`, typically `~/.gemini/config/plugins/figcraft-studio` or `<workspace>/.agents/plugins/figcraft-studio`). Never hardcode personal user paths.
+2. Check if the user supplied an optional filter argument:
+   - **`languages`** (also matches `language`, `presets`, `design-languages`): Skip skill listing and output **only** Section B (Installed Design Languages + usage example).
+   - **`dials`** (also matches `steering`, `modes`): Skip disk inspection if not needed and output **only** Section C (Optional Steering Controls + usage example).
+   - **No filter (default):** Run dynamic discovery and output all four sections (A, B, C, and D).
+
+---
+
+## Step 2 — Dynamic Discovery (Do Not Hardcode Lists)
+
+Unless filtered out by Step 1:
+
+1. **Discover Skills (`skills/*/SKILL.md`):**
+   - List every subdirectory inside `<plugin-root>/skills/`.
+   - Read the YAML frontmatter (`name` and `description`) from each `skills/<folder>/SKILL.md` and condense each description to a single crisp sentence for the cheat sheet.
+   - Group discovered commands cleanly into:
+     - **Setup & Reference** (setup and help utilities such as `/figcraft-setup`, `/figcraft-help`)
+     - **Phase 1 — Canvas Design & Audit** (all `/design-*` canvas creation, exploration, states, RTL, responsive, prototype, audit, and token-sync skills, plus any newly added Phase 1 skills)
+     - **Phase 2 — Fresh-Chat Code Handoff** (code generation/handoff skills such as `/figcraft-to-code` and any newly added Phase 2 skills)
+2. **Discover Design Languages (`design-languages/*.md`):**
+   - List every `.md` file inside `<plugin-root>/design-languages/`.
+   - Extract the filename slug (without `.md`, e.g., `apple-hig`, `google-material-3`, `samsung-one-ui`, `microsoft-fluent-2`, `ibm-carbon`, plus any custom presets added later) and read the first Markdown `#` heading line of each file to get its display name.
+
+---
+
+## Step 3 — Output Concise Quick Reference Cheat Sheet
+
+Render only the requested section(s) cleanly in Markdown, keeping the output scannable and copy-paste friendly.
+
+### Section A — Available `/` Commands
+Present a compact table (Command | Purpose) grouped under:
+1. **Setup & Reference**
+2. **Phase 1 — Canvas Design & Audit**
+3. **Phase 2 — Fresh-Chat Code Handoff**
+
+*(Populate every row strictly from Step 2 dynamic discovery so future skills appear automatically.)*
+
+### Section B — Installed Design Languages (`design-languages/`)
+List every `.md` preset discovered in `design-languages/` (slug + display title) and note that presets are loaded **on demand only** when requested (zero background token overhead).
+
+Include a 1-line copy-paste usage example using a discovered preset slug:
+```text
+/design-ui Create a mobile coffee ordering app using apple-hig
+```
+
+### Section C — Optional Steering Controls
+
+- **Surface Intent Modes:**
+  - `Operate` — apps, dashboards, productivity tools, settings (scanability & ergonomics first)
+  - `Persuade` — landing pages, pricing, onboarding conversion (focused narrative & primary CTA)
+  - `Read` — documentation, articles, long-form reading (comfortable line length & typographic rhythm)
+  - `Experience` — portfolios, galleries, editorial showcases (visual pacing & generous negative space)
+- **Steering Dials (`1–10`):**
+  - `DESIGN_VARIANCE` — `1` familiar convention | `5` balanced signature | `10` bold editorial asymmetry
+  - `VISUAL_DENSITY` — `1` airy whitespace | `5` standard app rhythm | `10` compact data-dense workspace
+  - `MOTION_INTENSITY` — `1` minimal/static | `4` crisp default | `10` expressive *(recorded in `DESIGN_BRIEF.md` during Phase 1; applied only in Phase 2 `/figcraft-to-code`)*
+
+Include a 1-line copy-paste steering example:
+```text
+/design-ui Design a B2B billing dashboard — Operate, DESIGN_VARIANCE=4, VISUAL_DENSITY=7, MOTION_INTENSITY=3
+```
+
+### Section D — Core Safety Habits
+- **Non-Destructive Versioning (`v1` -> `v2`):** Revisions always duplicate the active frame/page side-by-side with an on-canvas changelog note (`file.saveVersion` on major pivots).
+- **`99 - Archive` Pruning:** Keep only the 2–3 most recent versions on the active page; older versions move to `99 - Archive` (never read unless explicitly requested).
+- **Two-Chat Handoff:** Keep Phase 1 canvas design in Chat 1, then run `/figcraft-to-code` in a fresh Chat 2 so design iterations cost zero coding tokens.
+- **Filter Tip:** Run `/figcraft-help languages` for presets only, or `/figcraft-help dials` for steering modes and dials only.
