@@ -29,7 +29,7 @@ Adapt layout topology cleanly to window size classes and app archetype — never
 | **Foldable / Tablet** *(Medium `600–839dp`)* | `840 x 1180` / `768 x 1024` (8 cols, `24dp` margin/gutter) | **`80dp` left Navigation Rail** with optional top `56dp` FAB (`16dp` radius) + centered pill active indicators. | Dual-pane supporting/detail split (`45% / 55%` or list + detail pane), generous `24dp` inner padding. |
 | **Expanded Tablet / Desktop** *(`>= 840dp`)* | `1280 x 800` (12 cols, `24dp` margin/gutter) | Permanent or modal **Navigation Drawer** (`360dp` expanded) or Navigation Rail. | Multi-column Bento grid filling viewport width with `primaryContainer` focal anchor and tonal surface separation. |
 
-- **Android Hardware Chrome (Mandatory):** Top status bar `32–40dp` safe area with left clock (e.g., `12:30` — **NEVER iOS `9:41`**), centered circular **punch-hole camera** (`20px` `#000000` circle), right Wi-Fi triangle + solid cellular wedge + vertical battery icon. Bottom **gesture bar** (`108 x 4dp`, `9999dp` radius, `8–10dp` from bottom).
+- **Stock Android 17 Hardware Chrome (Mandatory — M3 Expressive):** Build `Chrome/Android-StatusBar` (`412 × 36dp` stock Android 17 / 16 QPR1 Pixel bar) **once as a reusable component on `00 - Design System`** verbatim from `references/os-chrome-and-viz.md` §2B and instantiate it at `(0, 0)` on every screen — bold left clock (`12:30`, `14.5sp` `600` `Roboto` — **NEVER iOS `9:41`**), **centered circular punch-hole camera** (`x: 197, y: 9`, `18 × 18dp` `#000000`), right cluster in **Cellular → Wi-Fi → Battery** order (`16.9 × 11.5` 4 bars + `16 × 11.5` 3-segment angular-edge Wi-Fi + `22 × 12` **solid horizontal pill battery** w/ `1.6 × 4.5` right nub). Never use `spaceBetween` around the cutout or redraw icons per screen. Bottom **gesture bar** (`108 × 4dp`, `9999dp` radius, `8–10dp` from bottom).
 - **Hit Targets:** Minimum `48 x 48dp` for every interactive control (even when visual icon is `24dp`).
 
 ---
@@ -157,7 +157,7 @@ Wire every repeating nav/chip/card icon using `component.addProperty {type: "ins
 
 | Do (Native Material 3 Expressive) | Don't (Generic / Cross-OS Defect) |
 | :--- | :--- |
-| Frame compact screens with `12:30` (non-`9:41`) + circular punch-hole + Android gesture bar. | Do NOT leak iOS `9:41`, Dynamic Island pills, horizontal iPhone battery icons, or Liquid Glass bars. |
+| Frame compact screens with the canonical **stock Android 17** `Chrome/Android-StatusBar` component (`12:30` bold + exact centered `18 × 18dp` punch-hole + **Cellular → Wi-Fi → solid horizontal pill battery** w/ right nub) + Android gesture bar. | Do NOT use legacy pre-Android 16 vertical battery / cellular triangle / Wi-Fi-first order, hand-redraw inconsistent bars, or leak iOS `9:41`, Dynamic Island pills, double-bezel iOS batteries, or Liquid Glass bars. |
 | Use distinct Material Symbols with **clean inner cutouts** (outlined rest, filled active) via `instanceSwap`. | Do NOT draw `Today` as a solid black dot, `Forecast` as a solid black square, or a pin as a blob. |
 | Build an **asymmetric expressive Bento layout** (organic `star`/pill/arch tiles, radial gauges, temp curve) on `surfaceContainer` steps. | Do NOT clone an iOS wireframe or wrap 5 white mini-cards inside a gray Hourly Forecast card. |
 | Use neutral-6 `#111318` / `#141218` dark surfaces stepping lighter to `#33353A` with vibrant container pairs. | Do NOT use pure `#000000` black as the base dark-mode canvas or slap heavy black drop shadows on cards. |

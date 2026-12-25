@@ -4,6 +4,39 @@ All notable changes to `figcraft-studio` are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.6.0] - 2026-12-26
+
+### Added
+
+- **Native Animation Tab Timelines & Motion Tokens ([`references/motion-recipes.md`](references/motion-recipes.md), `/design-prototype`):**
+  - Upgraded `/design-prototype` from click-only flows to full UI-matched motion across **both** FigCraft `0.21.0` engines: interactive screen/component transitions (`proto.*`) and custom Animation Tab keyframe timelines (`motion.*`) isolated on a dedicated **`03 - Motion Lab`** page (avoiding per-page timeline collisions and `t=0` offsets on production screens).
+  - Added canonical **`"Motion"` variable collection** (`Default` vs. `Reduced` modes for `number` ms durations and `easing` tokens bound via `proto.interaction.bind`) plus reusable `Motion/*` Animation Styles (`style.create {type: "animation"}`).
+  - Added verified recipes for `motion.timeline`, `motion.fromStates`, `motion.clip` style links, tagged `motion.keyframe` (`Scalar` / `Vec2` / `Color`) + `motion.keyframeEase`, `motion.export` (`json`, `css`, `gif`, `mp4`, `webm`, `svg`), and `file.exportPrototypeHtml`.
+  - Auto-plans motion from the active OS design language + `MOTION_INTENSITY` dial and confirms a single Flow + Timeline plan table before mutating; keeps `motion.audio` strictly opt-in.
+  - Updated `/figcraft-to-code` Step 3 to automatically export `motion.json` (and `motion.css` for web stacks) when `"Motion"` variables or a `03 - Motion Lab` page exist.
+  - Updated `MOTION_INTENSITY` wording in `/figcraft-help`, `/design-explore`, and `/design-ui` to reflect `/design-prototype` usage alongside Phase 2 `/figcraft-to-code`.
+
+### Changed
+
+- **Always-On Token Overhead Reduction (`rules/design-standards.md` — −76.8%):**
+  - Slimmed `rules/design-standards.md` from 104 lines / 16,178 chars (~4,045 tokens) to 21 lines / 3,752 chars (~938 tokens) by keeping only compact 1-line hard invariants (including the CI-required `1-Shot Mandatory Visual Self-QA Gate` and `8-Point Visual QA Checklist`) and moving verbose guidance verbatim with zero loss into single primary homes (`skills/design-ui/SKILL.md`, `references/os-chrome-and-viz.md`, `skills/design-explore/SKILL.md`, and `skills/design-audit/SKILL.md`).
+- **Canonical iOS 27 & Stock Android 17 Status Bar Components (`references/os-chrome-and-viz.md`, `design-languages/*.md`, `/design-ui`, `/design-audit`, `/design-explore`, `/design-rtl`):**
+  - Replaced placeholder comments and empty status-icon frames with render-verified FigCraft `0.21.0` reusable `component` definitions (built once on `00 - Design System`, instantiated at `(0, 0)` on every mobile screen, never centered via `spaceBetween`, and exempted from RTL mirroring).
+  - **Apple iOS 27 (`Chrome/iOS-StatusBar`):** `402 × 54 pt` bar inside `62 pt` top safe area (iPhone 17 / 17 Pro / 18 Pro `402 × 874 pt` class), mathematically centered `125 × 37 pt` Dynamic Island (`x: 138.5, y: 11`), softer rounder 4 cellular bars, 3-band Wi-Fi SVG, and double-bezel capsule battery with right terminal pin.
+  - **Stock Android 17 (`Chrome/Android-StatusBar`):** `412 × 36 dp` Material 3 Expressive bar (shared across Material 3 and One UI guides), bolder `14.5 sp` `600` clock, centered `18 × 18 dp` punch-hole (`x: 197, y: 9`), flipped **Cellular → Wi-Fi → Battery** order (4 chunkier bars, 3-segment angular-edge Wi-Fi, solid horizontal pill battery with right nub).
+  - Added `/design-audit` checks for detached status bars, off-center cutouts, legacy pre-Android 16 vertical batteries/triangles/Wi-Fi-first order, missing `BatteryCap` nubs, and iOS 27 ↔ Android 17 leaks.
+- **Rewritten `README.md`:** Simplified for everyday readers with a Before/After table, **global installation only** across multiple AI agent apps (Google Antigravity, Claude Code, OpenAI Codex CLI, Gemini CLI, and other MCP/`SKILL.md` agents), and a dedicated **Thank You & Open-Source Credits** section linking every upstream author's GitHub profile.
+
+### Fixed
+
+- Fixed `proto.interaction.add` schema bug in `/design-prototype` (`dest` now placed inside `action` instead of top-level alongside `action`).
+- Fixed verified HTML prototype export command name to `file.exportPrototypeHtml`.
+- Documented camelCase (`proto.*`) vs. PascalCase (`style.create` / `motion.keyframeEase`) easing casing rules and verified `textAlign`, `textAlignVertical: "middle"`, and `mainAlign: "max"` keys in `references/os-chrome-and-viz.md`.
+
+### Removed
+
+- Removed `CONTRIBUTING.md` (and removed it from `README.md` links and `.github/workflows/validate-plugin.yml` `required_files`).
+
 ## [1.5.1] - 2026-12-20
 
 ### Fixed

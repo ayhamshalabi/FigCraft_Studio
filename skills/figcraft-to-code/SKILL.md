@@ -58,7 +58,7 @@ Never guess which version is final.
      - Web SVG/PNG icons: `figcraft-cli export --format svg --node <ID|NAME> --out <OUT> <FILE>`
      - Multi-scale mobile asset bundles: `figcraft-cli export --layout <flat|flutter|ios|android> --out <OUT_DIR> <FILE>`
      - Android Vector Drawables: `figcraft-cli export --format xml --vd-compat bestEffort --out <OUT_DIR> <FILE>`
-3. **Scoped Spec Extraction:** Read **only** the approved version's screen frames (`design_context` or targeted `get_node`) to extract exact Auto Layout flex/grid structure, typography styles, bound variables, and RTL logical properties if `/design-rtl` was created.
+3. **Scoped Spec Extraction & Motion Export:** Read **only** the approved version's screen frames (`design_context` or targeted `get_node`) to extract exact Auto Layout flex/grid structure, typography styles, bound variables, and RTL logical properties if `/design-rtl` was created. If the `.figcraft` file contains a `"Motion"` variable collection or a **`03 - Motion Lab`** page, automatically export `motion.export {page: <motion_lab_id>, format: "json", path: "motion.json"}` (plus `{format: "css", path: "motion.css"}` for web stacks) alongside `tokens.json` so Phase 2 code preserves exact designer-tuned curves, delays, and reduced-motion timings.
 
 ---
 

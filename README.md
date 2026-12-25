@@ -1,43 +1,55 @@
-# FigCraft Studio (`figcraft-studio`)
+# FigCraft Studio
 
-An end-to-end, token-efficient UI/UX design-to-code plugin for **Google Antigravity**, powered by native **[FigCraft](https://github.com/storytold/figcraft)** desktop (`storytold/figcraft`) and its built-in `figcraft-cli mcp` server.
+**Turn your AI coding agent into a disciplined UI/UX designer — right inside native [FigCraft](https://github.com/storytold/figcraft).**
 
-**Version:** `v1.5.1` · [`CHANGELOG.md`](CHANGELOG.md) · [`CONTRIBUTING.md`](CONTRIBUTING.md)
+Most AI-generated UIs look the same: random colors, cramped spacing, generic layouts, ugly improvised phone status bars, and overwrites that destroy your previous draft. **FigCraft Studio** fixes that. It gives your AI agent a real design workflow: reusable design systems, authentic OS chrome, non-destructive `v1 -> v2` revisions, automated quality checks, and a clean handoff to production code.
 
-> **Target Clarification:** This plugin targets the standalone, open-source, pure-Rust **FigCraft** desktop application (`storytold/figcraft`) and `figcraft-cli`. It does **not** use Figma's REST API, FigJam, or third-party Figma plugins.
-
----
-
-## Key Capabilities
-
-- **Live-Window Primary + 1-Shot Visual Self-QA Gate:** Connects directly to your open FigCraft desktop window via `figcraft-window` (`--when-closed headless` fallback when closed), runs an 8-point composite `screenshot` self-QA pass on new `v1` screens **and** `00 - Design System` (catching clipping/padding overflow, horizontal timeline overflow, `layout: "grid"` `rowTracks` gap collapse, duplicate/empty icons & badges, template-label copy leaks, detached tokens/components, label collisions, baseline drift, and dead space), and keeps minor `v1 -> v2` revisions zero-screenshot.
-- **Non-Destructive Canvas Versioning:** Enforces `v1 -> v2 -> v3` side-by-side artboard copies, on-canvas changelogs, automatic `99 - Archive` pruning (with a strict read ban on archived nodes), and native `file.saveVersion` milestone snapshots.
-- **`00 - Design System` First:** Builds Light/Dark color variables, typography scales, spacing/radius tokens, and reusable components before drawing screens.
-- **Zero-Vision JSON Auditing:** Audits fonts (`file.fontReport`), layout/auto-layout health (`design.audit` / `design.assert`), WCAG contrast (`inspect.contrast`), token bindings, and anti-slop craft defects directly from structured JSON.
-- **On-Demand Company Design Languages:** Loads Material 3, Apple HIG, Samsung One UI, or Microsoft Fluent 2 presets only when requested—zero context bloat when unused.
-- **Two-Chat Design-to-Code Handoff:** Keeps canvas iteration in Chat 1 and exports approved designs + W3C DTCG `tokens.json` + Code Connect mappings into a fresh coding chat (`/figcraft-to-code`) in Chat 2.
+> **Version:** `v1.6.0` · [`CHANGELOG.md`](CHANGELOG.md) · [`LICENSE`](LICENSE)  
+> **Note:** Built for the free, open-source **[FigCraft](https://github.com/storytold/figcraft)** desktop app (`storytold/figcraft`) and its built-in `figcraft-cli` — **not** Figma's REST API, FigJam, or third-party Figma plugins.
 
 ---
 
-## Prerequisites
+## Why You Need It
 
-1. **Native FigCraft Desktop (`storytold/figcraft`) & `figcraft-cli`** (verified on `v0.21.0`).
-   - Ensure `figcraft-cli` is reachable on your system `PATH` (or run `/figcraft-setup` inside Antigravity for guided cross-OS setup).
-2. **Google Antigravity** (workspace or global plugin support).
-3. **Optional Live-Window Authorization (Recommended):**
-   - Open FigCraft desktop -> **Preferences -> AI agents…** (or the **ArtCraft Launcher** AI-MCP switch on launcher-managed builds).
-   - Enable **Let AI agents use this window** and authorize your workspace or agent root folder.
-   - If FigCraft is closed (`--when-closed headless`) or the **AI agents** toggle is disabled, `figcraft-window` serves a confined headless session automatically. If **AI agents** is enabled while the open window's authorized folder falls outside your configured automation roots, `figcraft-cli` refuses the call with an error (**no** headless fallback).
-4. **Optional Built-In Icon Packs (Recommended):**
-   - Open FigCraft desktop's **Icons** tab and click **Download** to install MIT-licensed **Phosphor Icons** and **Bootstrap Icons** (`icons.search` / `icons.insert`). Without them, skills fall back to multi-path inline SVGs (`vector.generate`).
+| Without FigCraft Studio | With FigCraft Studio |
+| --- | --- |
+| Generic "AI slop" cards, purple glows, and Lorem Ipsum | Calm, business-appropriate styling, real copy, and crisp anti-slop craft |
+| Overwrites your design when you ask for a small tweak | Duplicates `v1 -> v2 -> v3` side-by-side with an on-canvas changelog note |
+| Hardcoded colors that break in Dark Mode | `00 - Design System` first with bound `Light` / `Dark` variables |
+| Ugly, off-center, improvised iOS & Android status bars | Two exact, reusable components: **iOS (Dynamic Island)** & **Stock Android** |
+| Burns context tokens on screenshots and giant rules | ~938-token always-on rule file, dormant in non-UI chats, JSON-first audits |
+| Mixes messy design iteration with app code | Clean **two-chat workflow**: design in Chat 1, export tokens & code in Chat 2 |
 
 ---
 
-## Installation
+## What It Does (In Plain English)
 
-### Option 1 (Recommended Default): Global Install (Zero Friction)
+1. **Builds a real design system first** — Creates a `00 - Design System` page with `Light`/`Dark` color tokens, typography styles, spacing/radius rules, and reusable components before drawing screens.
+2. **Never ruins a good draft** — Every revision copies `v1 -> v2` beside the original, adds a changelog note, and tucks old drafts into `99 - Archive`.
+3. **Gets native OS details right** — Ships on-demand guides for **Apple HIG**, **Google Material 3**, **Samsung One UI**, and **Microsoft Fluent 2**, plus exact canonical **iOS** and **Stock Android** status bar components.
+4. **Checks its own work** — Runs programmatic token/contrast/layout checks (`design.audit`, `design.assert`, `file.fontReport`) plus a single **8-point visual self-QA check** on new `v1` builds — keeping minor edits fast and screenshot-free.
+5. **Stays out of your way** — Completely dormant when you are debugging, writing backend code, or doing DevOps.
+6. **Hands off clean code** — Opens cleanly in a fresh chat (`/figcraft-to-code`) to export W3C DTCG `tokens.json`, assets, and polished code (React, Tailwind, CSS, Jetpack Compose, SwiftUI, or Flutter).
 
-Install once globally so every project in Antigravity has `figcraft-studio` available automatically — with zero duplicated plugin copies. The bundled rules (`rules/design-standards.md`) are strictly scoped to UI design tasks, `.figcraft` files, and `/design-*` or `/figcraft-*` workflows, so they stay dormant during unrelated coding work.
+---
+
+## Before You Start
+
+1. **Install [FigCraft](https://github.com/storytold/figcraft) desktop** (verified on `v0.21.0`) and make sure `figcraft-cli` is on your `PATH`.
+2. **Enable Live Window (recommended):** Open FigCraft → **Preferences → AI agents…** → turn on **Let AI agents use this window** and authorize your workspace folder. *(If FigCraft is closed, `--when-closed headless` handles headless mode automatically.)*
+3. **Optional icon packs (recommended):** Open FigCraft's **Icons** tab and click **Download** for MIT-licensed **Phosphor Icons** and **Bootstrap Icons**. Without them, skills fall back to crisp inline SVGs.
+
+---
+
+## Global Installation (Any AI Agent App)
+
+Install once globally so FigCraft Studio is ready across all your projects. It uses open **`SKILL.md` agent skills** + the standard **`stdio` MCP protocol** (`figcraft-cli mcp`), so it works in Google Antigravity, Claude Code, OpenAI Codex CLI, Gemini CLI, and other MCP-capable agents.
+
+> **Important for MCP paths:** `figcraft-cli` requires **existing, concrete absolute paths** for `--automation-read-root` and `--automation-write-root` — it does **not** expand `~`, `%USERPROFILE%`, or shell variables. Replace `<USER_HOME>` and `<PROJECTS_ROOT>` with your real directories (see [`manifests/mcp.windows.json`](manifests/mcp.windows.json) and [`manifests/mcp.macos-linux.json`](manifests/mcp.macos-linux.json)).
+
+### 1. Google Antigravity (Recommended Native Plugin)
+
+Clone directly into your global Antigravity plugins folder:
 
 - **Windows (PowerShell):**
   ```powershell
@@ -47,153 +59,177 @@ Install once globally so every project in Antigravity has `figcraft-studio` avai
   ```bash
   git clone https://github.com/ayhamshalabi/FigCraft_Studio.git ~/.gemini/config/plugins/figcraft-studio
   ```
-- **Antigravity CLI (when `agy` is installed — verify exact URL syntax for your `agy` version):**
+- **Or via `agy` CLI** *(verify exact syntax for your installed `agy` version)*:
   ```bash
   agy plugin install https://github.com/ayhamshalabi/FigCraft_Studio
   ```
 
-### Option 2 (Isolated Workspace Alternative): Central Clone + One-Command Link Script
+Then run **`/figcraft-setup`** in Antigravity to register `figcraft-window` in your global `~/.gemini/config/mcp_config.json` and **reload MCP Servers**.
 
-If you prefer enabling `figcraft-studio` only in selected repositories without copying the plugin into each project, clone it once anywhere on disk, then run the helper script **from inside the cloned repository root** to link individual projects into `<project>/.agents/plugins/figcraft-studio`:
+---
 
-- **Windows (PowerShell — NTFS Directory Junction, no admin required):**
-  ```powershell
-  .\scripts\link-project.ps1 C:\Projects\my-app
-  # Replace an existing link:
-  .\scripts\link-project.ps1 C:\Projects\my-app -Force
-  ```
-- **macOS / Linux (symlink):**
-  ```bash
-  ./scripts/link-project.sh /path/to/my-app
-  # Replace an existing link:
-  ./scripts/link-project.sh --force /path/to/my-app
-  ```
+### 2. Claude Code
 
-*(Neither script will delete a real directory.)*
+1. Clone the repository globally (keeping `design-languages/`, `references/`, and `rules/` together so relative links work):
+   ```bash
+   git clone https://github.com/ayhamshalabi/FigCraft_Studio.git ~/FigCraft_Studio
+   ```
+2. Link (or copy) the 11 skill folders into Claude Code's global skills folder (`~/.claude/skills/`):
+   - **macOS / Linux:**
+     ```bash
+     mkdir -p ~/.claude/skills && ln -s ~/FigCraft_Studio/skills/* ~/.claude/skills/
+     ```
+   - **Windows (PowerShell):**
+     ```powershell
+     git clone https://github.com/ayhamshalabi/FigCraft_Studio.git "$env:USERPROFILE\FigCraft_Studio"
+     New-Item -ItemType Directory -Force "$env:USERPROFILE\.claude\skills" | Out-Null
+     Get-ChildItem "$env:USERPROFILE\FigCraft_Studio\skills" -Directory | ForEach-Object { Copy-Item $_.FullName "$env:USERPROFILE\.claude\skills\$($_.Name)" -Recurse -Force }
+     ```
+3. Register `figcraft-cli mcp` globally (replace `<USER_HOME>` and `<PROJECTS_ROOT>` with absolute paths):
+   ```bash
+   claude mcp add --scope user figcraft-window -- figcraft-cli mcp \
+     --automation-read-root "<USER_HOME>/Documents/ArtCraft/Agents/FigCraft" \
+     --automation-write-root "<USER_HOME>/Documents/ArtCraft/Agents/FigCraft" \
+     --automation-read-root "<PROJECTS_ROOT>" \
+     --automation-write-root "<PROJECTS_ROOT>" \
+     --when-closed headless --timeout 300
+   ```
+4. *(Tip)* Add a 1-line pointer in `~/.claude/CLAUDE.md` telling Claude where `~/FigCraft_Studio` lives so skills can read `rules/design-standards.md`, `design-languages/`, and `references/` on demand.
 
-### Multi-Platform MCP Configuration (Global User Config)
+---
 
-This plugin intentionally ships **without** a plugin-root `mcp_config.json`. Antigravity spawns plugin-bundled MCP servers with `cwd` set to the plugin directory (which would mis-confine relative `"."` roots inside the plugin folder), and `figcraft-cli` requires **existing concrete absolute paths** for `--automation-read-root` and `--automation-write-root` (every configured directory must already exist on disk; `figcraft-cli` does **not** expand `%USERPROFILE%`, `~`, or shell variables).
+### 3. OpenAI Codex CLI
 
-Instead, run `/figcraft-setup` **once** to register **only bare `figcraft-window`** (with `--when-closed headless`) in your machine-local global `~/.gemini/config/mcp_config.json` (`%USERPROFILE%\.gemini\config\mcp_config.json` on Windows), then **reload MCP Servers** in Antigravity (**Additional Options (...) > MCP Servers**). Keeping a single `figcraft-window` server cuts MCP tool-schema token overhead in half while still automatically falling back to headless mode when FigCraft is closed (`figcraft-headless` remains an optional opt-in).
+1. Clone the repository globally and link (or copy) the skills into `~/.codex/skills/`:
+   - **macOS / Linux:**
+     ```bash
+     git clone https://github.com/ayhamshalabi/FigCraft_Studio.git ~/FigCraft_Studio
+     mkdir -p ~/.codex/skills && ln -s ~/FigCraft_Studio/skills/* ~/.codex/skills/
+     ```
+   - **Windows (PowerShell):**
+     ```powershell
+     git clone https://github.com/ayhamshalabi/FigCraft_Studio.git "$env:USERPROFILE\FigCraft_Studio"
+     New-Item -ItemType Directory -Force "$env:USERPROFILE\.codex\skills" | Out-Null
+     Get-ChildItem "$env:USERPROFILE\FigCraft_Studio\skills" -Directory | ForEach-Object { Copy-Item $_.FullName "$env:USERPROFILE\.codex\skills\$($_.Name)" -Recurse -Force }
+     ```
+2. Register `figcraft-cli mcp` globally (replace `<USER_HOME>` and `<PROJECTS_ROOT>` with absolute paths):
+   ```bash
+   codex mcp add figcraft-window -- figcraft-cli mcp \
+     --automation-read-root "<USER_HOME>/Documents/ArtCraft/Agents/FigCraft" \
+     --automation-write-root "<USER_HOME>/Documents/ArtCraft/Agents/FigCraft" \
+     --automation-read-root "<PROJECTS_ROOT>" \
+     --automation-write-root "<PROJECTS_ROOT>" \
+     --when-closed headless --timeout 300
+   ```
+3. *(Tip)* Point `~/.codex/AGENTS.md` to `~/FigCraft_Studio` so Codex can load `rules/design-standards.md`, `design-languages/`, and `references/` when designing.
 
-Portable reference templates (using explicit `<USER_HOME>` and `<PROJECTS_ROOT>` placeholders) are provided under `manifests/`:
+---
 
-- [`manifests/mcp.macos-linux.json`](manifests/mcp.macos-linux.json)
-- [`manifests/mcp.windows.json`](manifests/mcp.windows.json)
-- [`manifests/platform-matrix.json`](manifests/platform-matrix.json)
+### 4. Gemini CLI
+
+1. Clone globally and link (or copy) the skills into `~/.gemini/skills/` (or `~/.agents/skills/`):
+   ```bash
+   git clone https://github.com/ayhamshalabi/FigCraft_Studio.git ~/FigCraft_Studio
+   mkdir -p ~/.gemini/skills && ln -s ~/FigCraft_Studio/skills/* ~/.gemini/skills/
+   ```
+2. Run `/skills reload` inside Gemini CLI (if already open).
+3. Add the `figcraft-window` MCP block from [`manifests/mcp.macos-linux.json`](manifests/mcp.macos-linux.json) or [`manifests/mcp.windows.json`](manifests/mcp.windows.json) into your Gemini CLI MCP settings with concrete absolute paths.
+
+---
+
+### 5. Any Other AI Agent (Cursor, Windsurf, Cline, Zed, etc.)
+
+1. Clone `https://github.com/ayhamshalabi/FigCraft_Studio.git` anywhere on your machine.
+2. Add the single `figcraft-window` `stdio` MCP entry from [`manifests/mcp.windows.json`](manifests/mcp.windows.json) or [`manifests/mcp.macos-linux.json`](manifests/mcp.macos-linux.json) to your agent's global MCP config, replacing `<USER_HOME>` and `<PROJECTS_ROOT>` with real absolute paths.
+3. Point your agent's rules/instructions to `rules/design-standards.md` and whichever `skills/*/SKILL.md` workflow you want to run.
+
+*(This repo intentionally has no root `mcp_config.json` because some apps spawn plugin MCP servers with the plugin folder as `cwd`, which breaks relative paths. Always configure concrete roots in your global user config.)*
 
 ---
 
 ## Quick Start
 
-1. Open any project in Antigravity and run the one-time setup wizard:
+1. **First-time setup** *(in Antigravity; other agents use the MCP commands above)*:
    ```text
    /figcraft-setup
    ```
-   This detects your OS and `figcraft-cli` binary, guides `PATH` registration (with explicit approval before any system change), detects your FigCraft agent folder (`Documents/ArtCraft/Agents/FigCraft`), asks for your main projects root folder, writes bare `figcraft-window` (`--when-closed headless`) with concrete absolute roots into your global `~/.gemini/config/mcp_config.json`, and keeps the plugin directory 100% free of personal paths.
-2. **Reload MCP Servers** in Antigravity (**Additional Options (...) > MCP Servers**, or restart Antigravity if `PATH` was updated) so `figcraft-window` connects live.
-3. Explore visual directions or design your first screens:
+2. **Explore 3 visual directions before building:**
    ```text
-   /design-explore 3 visual directions for a specialty coffee shop ordering app
+   /design-explore 3 directions for a calm specialty coffee ordering app
    ```
+3. **Design full screens with a real design system:**
    ```text
    /design-ui Create a mobile budgeting app with a 00 - Design System page using Google Material 3
    ```
-4. Run a zero-vision audit before handoff:
+4. **Audit before handoff (zero screenshots, pure JSON):**
    ```text
    /design-audit
+   ```
+5. **Turn the approved design into code** *(in a fresh chat)*:
+   ```text
+   /figcraft-to-code Implement the approved v2 screens in React + Tailwind
    ```
 
 ---
 
-## Lifecycle Skills
+## All 11 Commands
 
-| Skill | Trigger | Purpose |
-| :--- | :--- | :--- |
-| `/figcraft-setup` | Setup / Troubleshooting | Cross-OS `figcraft-cli` detection, `PATH` guidance, global `figcraft-window` MCP registration, optional Phosphor/Bootstrap icon setup, and live-window verification. |
-| `/figcraft-help` | Manual (`/figcraft-help`) | Read-only quick reference dynamically listing installed commands, design-language guides, steering dials, and core safety habits (`languages` / `dials` filters). |
-| `/design-explore` | Manual (`/design-explore`) | Runs a Pre-Brief Web Research Gate, then generates 2–3 distinct A/B visual directions side-by-side before committing to a full build. |
-| `/design-ui` | Core UI Design (`/design-ui`) | Pre-Brief Web Research Gate + `DESIGN_BRIEF.md` sign-off on new builds, `text.fit` overflow protection, 1-shot `v1` Visual Self-QA, and non-destructive `v1 -> v2` revisions. |
-| `/design-states` | Manual (`/design-states`) | Generates Loading (Skeleton), Empty, Error, and Long-Text Overflow (`text.fit`) state frames beside a target screen with 1-shot composite Self-QA. |
-| `/design-rtl` | Manual (`/design-rtl`) | Dormant on LTR prompts; creates mirrored RTL copies with native RTL text direction, logical-property notes, and 1-shot Visual Self-QA. |
-| `/design-responsive` | Manual (`/design-responsive`) | Adapts a source screen into Mobile, Tablet, and Desktop variants tagged with `responsive.set` with 1-shot composite Self-QA. |
-| `/design-prototype` | Manual (`/design-prototype`) | Wires clickable screen-to-screen flows, `smartAnimate` / spring transitions, overlays, and back actions directly in FigCraft. |
-| `/design-audit` | Manual (`/design-audit`) | JSON-first audit (`design.audit`, `design.assert`, `file.fontReport`, `inspect.contrast`) covering tokens, Auto Layout, WCAG contrast, duplicate/fake icons, anti-slop craft, and Platform Fidelity. |
-| `/design-tokens-sync` | Manual (`/design-tokens-sync`) | Bidirectional sync between `00 - Design System` variables and W3C DTCG `tokens.json`, CSS, Tailwind v4, Dart, or Uno. |
-| `/figcraft-to-code` | Phase 2 (`/figcraft-to-code`) | Fresh-chat handoff exporting approved designs, DTCG tokens, Code Connect mappings, and assets into production code. |
+| Command | When to Use | What It Does |
+| --- | --- | --- |
+| `/figcraft-setup` | First time / troubleshooting | Finds `figcraft-cli`, guides `PATH` setup, registers global `figcraft-window` MCP, and checks live connection. |
+| `/figcraft-help` | Anytime | Quick reference of commands, design-language presets, and steering dials. |
+| `/design-explore` | Before committing | Researches references and draws 2–3 genuinely different visual directions side-by-side. |
+| `/design-ui` | Core design & edits | Writes a `DESIGN_BRIEF.md`, builds `00 - Design System`, creates screens with canonical OS status bars, runs 1-shot `v1` QA, and versions `v1 -> v2`. |
+| `/design-states` | Edge cases | Adds Loading (Skeleton), Empty, Error, and Long-Text Overflow frames beside any screen. |
+| `/design-rtl` | Arabic / Hebrew UI | Mirrors a screen into RTL with native direction, selective icon flipping, and logical CSS notes *(status bars stay hardware-pinned)*. |
+| `/design-responsive` | Multi-device | Generates Mobile, Tablet, and Desktop variants tagged with `responsive.set`. |
+| `/design-prototype` | Flows & animation | Wires UI-matched interactive flows (`smartAnimate`, springs, `Motion` tokens, micro-states) plus custom Animation Tab timelines on `03 - Motion Lab`. |
+| `/design-audit` | QA & cleanup | JSON-first audit checking fonts, layer names, hardcoded colors, WCAG contrast, Auto Layout, status bar centering/geometry, and anti-slop rules. |
+| `/design-tokens-sync` | Token sync | Syncs `00 - Design System` variables with DTCG `tokens.json`, CSS, Tailwind v4, Dart, or Uno. |
+| `/figcraft-to-code` | Fresh coding chat | Exports approved versions, DTCG tokens, Code Connect mappings, and assets into polished production code. |
 
 ---
 
-## Built-In Company Design Languages (On-Demand Native Platform Guides)
+## Built-In Design Languages & References (Loaded On Demand)
 
-Loaded **only** when explicitly requested so unused specifications consume zero context tokens. Each ~160–190 line guide covers philosophy, app-archetype navigation decision matrix, verified FigCraft 0.21.0 material/geometry recipes (`glass`, `backgroundBlur`, `cornerSmoothing`, `strokeSides`, `arc`, `star`, `layout: "grid"`, `vector.generate`), complete typography & color systems, component blueprints with states (`instanceSwap` icons), and concrete Do vs. Don't pairs:
+Only loaded when you ask for them — zero wasted context tokens:
 
-- **Google Material 3 Expressive (Material You)** — [`design-languages/google-material-3.md`](design-languages/google-material-3.md)
-- **Apple Human Interface Guidelines (HIG / Liquid Glass)** — [`design-languages/apple-hig.md`](design-languages/apple-hig.md)
+- **Google Material 3 Expressive** — [`design-languages/google-material-3.md`](design-languages/google-material-3.md)
+- **Apple Human Interface Guidelines (Liquid Glass)** — [`design-languages/apple-hig.md`](design-languages/apple-hig.md)
 - **Samsung One UI (7 / 8)** — [`design-languages/samsung-one-ui.md`](design-languages/samsung-one-ui.md)
-- **Microsoft Fluent 2 (WinUI 3 & Fluent UI React v9)** — [`design-languages/microsoft-fluent-2.md`](design-languages/microsoft-fluent-2.md)
-
-Verified on-demand references (loaded only when needed so unused context stays zero):
-
-- **OS Chrome & Micro-Visualization JSON Recipes** (iOS Dynamic Island, Android punch-hole, Win11 `AppWindowTitleBar`, gradient range bars, `arc` gauges, SVG sparklines, and `text.fit`): [`references/os-chrome-and-viz.md`](references/os-chrome-and-viz.md)
-- **Phase 2 Design-to-Code Polish Checklist** (strictly isolated to `/figcraft-to-code` — accessibility, motion performance, mobile-native web, zero CLS, compound components, View Transitions, and i18n): [`references/code-polish-checklist.md`](references/code-polish-checklist.md)
+- **Microsoft Fluent 2 (WinUI 3 & React v9)** — [`design-languages/microsoft-fluent-2.md`](design-languages/microsoft-fluent-2.md)
+- **Canonical OS Status Bars & Micro-Visualizations** — [`references/os-chrome-and-viz.md`](references/os-chrome-and-viz.md) *(exact iOS 27 Dynamic Island & stock Android 17 Pixel status bar components, gradient bars, radial gauges, sparklines, and `text.fit`)*
+- **Motion & Prototype Recipes** — [`references/motion-recipes.md`](references/motion-recipes.md) *(verified `proto.*`, `Motion` variable tokens, Animation Styles, and `03 - Motion Lab` `motion.*` timeline recipes — loaded only by `/design-prototype`)*
+- **Phase 2 Code Polish Checklist** — [`references/code-polish-checklist.md`](references/code-polish-checklist.md) *(accessibility, motion performance, mobile-native web, zero CLS — used only in `/figcraft-to-code`)*
 
 ---
 
-## Recommended Two-Chat Token-Saving Workflow
+## The Two-Chat Workflow (Saves Huge Tokens)
 
-1. **Chat 1 — Iterative Canvas Design (Phase 1):**
-   - Run `/design-explore` or `/design-ui` to build `00 - Design System` and iterate `v1 -> v2 -> v3` directly in FigCraft.
-   - On new `v1` builds, the agent runs **1 composite Visual Self-QA screenshot** (plus max 1 bounded fix pass) to catch clipping, duplicate icons, or dead space — then minor `v1 -> v2` iterations run with **zero screenshots** inside the live FigCraft desktop window.
-   - Add edge states (`/design-states`), responsive variants (`/design-responsive`), prototype links (`/design-prototype`), and run `/design-audit`.
-   - Save a named milestone snapshot (`file.saveVersion`) and save the `.figcraft` file.
-2. **Chat 2 — Fresh Design-to-Code Handoff (Phase 2):**
-   - Open a **brand-new Antigravity chat** (dropping all canvas iteration history from context).
-   - Run `/figcraft-to-code` pointing to your approved `.figcraft` file and target stack (React, Tailwind, CSS, Jetpack Compose, SwiftUI, or Flutter).
-   - The skill exports W3C DTCG `tokens.json`, Code Connect mappings, and vector/bitmap assets, then implements clean UI code with tactile interaction polish and `prefers-reduced-motion` support.
+1. **Chat 1 — Design:** Explore, build `00 - Design System`, iterate `v1 -> v2 -> v3`, add states/responsive/prototypes, run `/design-audit`, and save a milestone (`file.saveVersion`).
+2. **Chat 2 — Code:** Open a **fresh chat** (dropping all canvas iteration history), run `/figcraft-to-code`, pick your approved version, and generate clean, token-backed code with tactile interaction polish and `prefers-reduced-motion` support.
 
 ---
 
-## Credits & Open-Source Attributions
+## Updating, Uninstalling & Troubleshooting
 
-`figcraft-studio` incorporates distilled, adapted UI craft heuristics, anti-slop rules, and Phase 2 interaction engineering principles from free, open-source community projects:
-
-- **Taste Skill, Taste Skill Classics & Unlazy** by Leonxlnx — MIT License
-- **Emil Design Engineering (`emilkowalski/skills`)** by Emil Kowalski — MIT License (runtime motion/mobile/CLS rules strictly isolated to Phase 2 `/figcraft-to-code`; static micro-craft & stress fixtures adapted for Phase 1)
-- **Impeccable (`pbakaus/impeccable`)** by Paul Bakaus — Apache License 2.0
-- **UI Skills (`ibelick/ui-skills` & `ibelick/skills`)** by Julien Thibeaut — MIT License
-- **Vercel Labs Web Interface Guidelines & MIT UI Skills (`vercel-labs/web-interface-guidelines`, `composition-patterns`, `react-view-transitions`)** by Vercel Labs — MIT License (strictly isolated to Phase 2 `/figcraft-to-code`)
-
-See [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) for complete license texts, copyright notices, and Apache-2.0 modification notices.
+- **Update:** Run `git pull` inside your cloned `FigCraft_Studio` folder (e.g., `~/.gemini/config/plugins/figcraft-studio` or `~/FigCraft_Studio`).
+- **Uninstall:** Delete that folder and remove your global `figcraft-window` MCP entry (and any skill links/copies in `~/.claude/skills/`, `~/.codex/skills/`, or `~/.gemini/skills/`).
+- **`figcraft-cli` not found:** Make sure FigCraft's install directory is in your system `PATH`, then restart your agent app.
+- **Root mismatch / write rejected:** Every `--automation-read-root` and `--automation-write-root` path must already exist on disk as a concrete absolute path. Re-run `/figcraft-setup` (or check your agent's MCP config) to match the folder authorized in FigCraft **Preferences → AI agents…**.
+- **Missing OS fonts (`SF Pro`, `Segoe UI Variable`, `SamsungOne`):** Run `/design-audit` (`file.fontReport`). FigCraft bundles OFL fallbacks (`Inter`, `Roboto`, `Noto Sans`, `Noto Sans Arabic`, `Liberation Mono`). See [`manifests/platform-matrix.json`](manifests/platform-matrix.json).
 
 ---
 
-## Updating & Uninstalling
+## Thank You & Open-Source Credits
 
-- **Update (Option 1 — global install, or Option 2 central clone):** Run `git pull` inside your cloned plugin directory (`~/.gemini/config/plugins/figcraft-studio` or your central `FigCraft_Studio` clone).
-- **Uninstall (Option 1):** Delete `~/.gemini/config/plugins/figcraft-studio` (`$env:USERPROFILE\.gemini\config\plugins\figcraft-studio` on Windows), or remove/disable it in Antigravity's Plugins view.
-- **Uninstall (Option 2):** Remove the project link (`rmdir C:\Projects\my-app\.agents\plugins\figcraft-studio` for Windows NTFS junctions, or `rm /path/to/my-app/.agents/plugins/figcraft-studio` on macOS/Linux) — your central clone remains intact.
-- **Optional MCP cleanup:** Remove the `figcraft-window` entry from `~/.gemini/config/mcp_config.json` and reload MCP Servers.
+FigCraft Studio stands on the shoulders of generous open-source builders. A huge thank you to every creator and team whose work inspired or powered parts of this plugin:
 
----
+- **[storytold (ArtCraft)](https://github.com/storytold)** — Creators of **[FigCraft](https://github.com/storytold/figcraft)** and `figcraft-cli`, the fast open-source design engine that makes this entire workflow possible.
+- **[Leonxlnx](https://github.com/Leonxlnx)** — Author of **[taste-skill](https://github.com/Leonxlnx/taste-skill)**, **[taste-skill-classics](https://github.com/Leonxlnx/taste-skill-classics)**, and **[unlazy](https://github.com/Leonxlnx/unlazy)** *(MIT License)* — Design Read, business-type matching, anti-slop bans, steering dials, plain-language copywriting, and acceptance criteria.
+- **[Emil Kowalski](https://github.com/emilkowalski)** — Author of **[emilkowalski/skills](https://github.com/emilkowalski/skills)** *(MIT License)* — Emil Design Engineering motion/spring discipline, mobile-native web polish, zero-CLS rules, static visual micro-craft, and adversarial UI stress tests.
+- **[Paul Bakaus](https://github.com/pbakaus)** — Author of **[impeccable](https://github.com/pbakaus/impeccable)** ([impeccable.style](https://impeccable.style)) *(Apache License 2.0)* — surface intent modes, anti-slop checks, bounded audits with `P0–P3` severity bands, platform "slop tests", and steering cues.
+- **[Julien Thibeaut (Ibelick)](https://github.com/ibelick)** — Author of **[ui-skills](https://github.com/ibelick/ui-skills)** and **[skills](https://github.com/ibelick/skills)** *(MIT License)* — evidence-first audit posture, accessibility, baseline UI, and motion-performance checklists.
+- **[Vercel Labs](https://github.com/vercel-labs)** — Authors of **[web-interface-guidelines](https://github.com/vercel-labs/web-interface-guidelines)** and MIT-licensed skills in **[agent-skills](https://github.com/vercel-labs/agent-skills)** (`composition-patterns`, `react-view-transitions`) *(MIT License)* — Phase 2 web guidelines, compound components, and native View Transitions.
 
-## Troubleshooting
-
-- **`figcraft-cli` not found:** Run `/figcraft-setup` to locate your install directory and add it to `PATH`, then restart Antigravity so MCP servers inherit the updated environment.
-- **Unauthorized agent folder / write rejected:** Every folder passed to `--automation-read-root` and `--automation-write-root` in your global `~/.gemini/config/mcp_config.json` must **already exist** on disk as a concrete absolute path (remember `figcraft-cli` does not expand `%USERPROFILE%` or `~`). When **AI agents** is enabled in FigCraft (**Preferences -> AI agents…**), any open window whose authorized folder falls outside those roots returns an error with **no** headless fallback. Re-run `/figcraft-setup` to align your roots and verify your global MCP entry.
-- **FigCraft closed or AI agents disabled:** `figcraft-window` serves a confined headless session automatically when FigCraft is closed (`--when-closed headless`) or when the **AI agents** toggle is disabled. Save your `.figcraft` file and open it in FigCraft desktop to inspect visually.
-- **Missing OS-locked fonts (`SF Pro`, `Segoe UI Variable`, `SamsungOne`):** Run `/design-audit` (`file.fontReport`) and fall back to FigCraft's bundled OFL fonts (`Inter`, `Roboto`, `Noto Sans`, `Noto Sans Arabic`, `Liberation Mono`). See [`manifests/platform-matrix.json`](manifests/platform-matrix.json).
-- **Deterministic cross-machine renders:** Pass `--no-system-fonts` to `figcraft-cli` (or set `FIGCRAFT_NO_SYSTEM_FONTS=1`) so text lays out using FigCraft's built-in fonts only.
-
----
-
-## Contributing & Changelog
-
-See [`CONTRIBUTING.md`](CONTRIBUTING.md) for contribution guidelines and CI checks, and [`CHANGELOG.md`](CHANGELOG.md) for full release history.
-
----
-
-## License
-
-MIT License — see [`LICENSE`](LICENSE).
+For full copyright notices, MIT license texts, and Apache-2.0 modification notices, see [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).

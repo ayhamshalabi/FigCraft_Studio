@@ -8,6 +8,11 @@
 
 > **Placeholder Rule:** Hex values inside the structural recipes in Sections 1–3 below illustrate visual intent **only**. Whenever a `Color` variable collection exists on `00 - Design System`, replace every literal fill, stroke, and text hex with `{$var: "<token>"}` or follow up with `variable.bind`.
 
+**Verified FigCraft `0.21.0` Binding Traps (Canonical Reference):**
+- **Dual-mode `"Color"` collection (`variable.createCollection`, `variable.addMode`, `variable.create`):** Always pass explicit **both** modes (`values: {"Light": ..., "Dark": ...}`) using exact Title Case **case-sensitive** mode names `["Light", "Dark"]` — omitting `"Dark"` silently fills Dark with solid `#000000`, and passing a single `value` silently copies Light into Dark. Include `ink/onAccent` and derived alpha/mix tokens (`{alpha: {variable: "bg/canvas", opacity: 0}}` / `{mix: {from, to, t}}`). Verify `>= 4.5:1` contrast for every `ink/*` and accent text token (including `ink/muted`) against `bg/canvas`, `bg/surface`, and `bg/subtle` in **both** modes.
+- **Arrays & gradient stops:** `fills: [...]` / `strokes: [...]` arrays and gradient `stops` reject `{$var: ...}` (`fills must be paints or colours`). Create gradients/multi-paints with placeholder stops, then immediately run `variable.bind {ids: [<id>], field: "fills/0/stops/<i>/color" | "fills/<i>/color" | "strokes/<i>/color" | "effects/<i>/color", variable: "<token>"}`.
+- **`icons.insert` child `VECTOR` trap:** `icons.insert` accepts only hex `color` and inserts a wrapper `FRAME` containing child `VECTOR` layer(s). Immediately run `variable.bind {ids: [<vector_id>], field: "fill", variable: "<token>"}` (or `"stroke"`) on every child `VECTOR` — never only on the wrapper frame.
+
 ```json
 // 1. Canonical collection & dual-mode variables (ALWAYS pass BOTH "Light" and "Dark" — exact Title Case!)
 // Omitting "Dark" in `values` silently defaults Dark to #000000; single `value` silently copies Light into Dark.
@@ -48,46 +53,126 @@
    - If `phosphor` or `bootstrap` is installed, search via `icons.search {query: "sun", library: "phosphor", variant: "regular"}` and insert with `icons.insert {library: "phosphor", name: "sun", variant: "regular", size: 20, color: "#FFFFFF"}`.
    - **Required binding step:** `icons.insert` returns a wrapper `FRAME` containing child `VECTOR` layer(s) with hardcoded hex fill/stroke — inspect `{id, depth: 2}` and bind every child `VECTOR` via `variable.bind {ids: [<vector_id>], field: "fill", variable: "<token>"}` (or `"stroke"`).
 2. **Offline fallback (multi-path SVG):** Use `vector.generate {svg: "<svg viewBox=\"0 0 24 24\" ...>...</svg>", size: 20, parent: <frame_id>}` or `node.create {type: "vector", path: "...", width: 20, height: 20}`.
-3. **Never** represent icons as a single circle/rectangle or collapse an active filled icon into a solid square with no interior cutouts.
+3. **Never** draw a Sun as a single circle, a Calendar as a solid rectangle, a Radar map as two flat ovals, or collapse an active filled icon into a solid square with no interior cutouts; match the platform's stroke/fill grammar.
 
 ---
 
 ## 2. Native OS Chrome Snippets
 
-### A. Apple iOS — Status Bar (`393 x 59`), Home Indicator (`393 x 34`), & Minimal Weather Toolbar
+### A. Apple iOS 27 — Canonical Status Bar (`402 × 54 pt`, `62 pt` safe area), Home Indicator, & Minimal Weather Toolbar
+
+> **Instantiate, Never Redraw:** Create `Chrome/iOS-StatusBar` **once as a reusable component on `00 - Design System`** and instantiate it at `(x: 0, y: 0)` on every iPhone screen (iPhone 17 / 17 Pro / 18 Pro `402 × 874 pt` class; `62 pt` top safe area). Do **not** use `mainAlign: "spaceBetween"` around the Dynamic Island (left clock width ≠ right cluster width pushes the island off-center). Physical cutout uses `#000000` (optionally bind to an intentional `"hardware/cutout"` token with `{"Light": "#000000", "Dark": "#000000"}` to keep `token.hardcoded-color` at strict `0`). Define `"ink/batteryBorder"` as derived `{ "alpha": { "variable": "ink/primary", "opacity": 0.4 } }`. On dark/photo backdrops (e.g., Weather sky), apply `variable.setMode` `"Dark"` to the status bar instance so `ink/primary` switches to `#FFFFFF`.
+
 ```json
-// Status bar frame (place at y: 0, width: 393, height: 59)
+// Canonical iOS 27 Status Bar component (verified FigCraft 0.21.0 — render-checked at 3x!)
+// Frame: 402 x 54 pt (leave 62 pt screen top safe-area inset so content clears the Dynamic Island).
+// iOS 27 refinements: slightly bolder/rounder pill-capped bars, softer 3-band Wi-Fi, continuous rounded capsule battery.
 {
-  "type": "frame", "name": "Chrome/iOS-StatusBar", "width": 393, "height": 59,
-  "props": { "fill": "none", "layout": "horizontal", "mainAlign": "spaceBetween", "crossAlign": "center", "padding": [12, 24, 10, 28] },
+  "type": "component", "name": "Chrome/iOS-StatusBar", "x": 0, "y": 0, "width": 402, "height": 54,
+  "props": { "fill": "none" },
   "children": [
-    { "type": "text", "name": "Time", "text": "9:41", "props": { "fontFamily": "Inter", "fontWeight": 600, "fontSize": 16, "fill": "#FFFFFF", "features": {"tnum": true} } },
-    { "type": "rectangle", "name": "DynamicIsland", "width": 126, "height": 37, "props": { "fill": "#000000", "cornerRadius": 9999 } },
-    { "type": "frame", "name": "SystemCluster", "props": { "fill": "none", "layout": "horizontal", "gap": 6, "crossAlign": "center" }, "children": [
-      /* 4 stepped signal bars + Wi-Fi SVG vector + horizontal rounded battery frame (25x12, cornerRadius: 3.5, inner fill) */
-    ] }
+    {
+      "type": "text", "name": "Time", "text": "9:41", "x": 0, "y": 18.5, "width": 138.5, "height": 22,
+      "props": {
+        "fontFamily": "Inter", "fontWeight": 600, "fontSize": 17, "lineHeight": 22, "letterSpacing": -0.4,
+        "textAlign": "center", "textAlignVertical": "middle", "textAutoResize": "none",
+        "fill": { "$var": "ink/primary" }, "features": { "tnum": true }
+      }
+    },
+    {
+      "type": "rectangle", "name": "DynamicIsland", "x": 138.5, "y": 11, "width": 125, "height": 37,
+      "props": { "fill": "#000000", "cornerRadius": 9999 }
+    },
+    {
+      "type": "frame", "name": "SystemCluster", "x": 263.5, "y": 11, "width": 138.5, "height": 37,
+      "props": { "fill": "none", "layout": "horizontal", "mainAlign": "center", "crossAlign": "center", "gap": 7 },
+      "children": [
+        {
+          "type": "frame", "name": "Icon/Cellular", "width": 19.6, "height": 12.5, "props": { "fill": "none" },
+          "children": [
+            { "type": "rectangle", "name": "Bar1", "x": 0.0,  "y": 7.7, "width": 3.4, "height": 4.8,  "props": { "fill": { "$var": "ink/primary" }, "cornerRadius": 1.5 } },
+            { "type": "rectangle", "name": "Bar2", "x": 5.4,  "y": 5.3, "width": 3.4, "height": 7.2,  "props": { "fill": { "$var": "ink/primary" }, "cornerRadius": 1.5 } },
+            { "type": "rectangle", "name": "Bar3", "x": 10.8, "y": 2.7, "width": 3.4, "height": 9.8,  "props": { "fill": { "$var": "ink/primary" }, "cornerRadius": 1.5 } },
+            { "type": "rectangle", "name": "Bar4", "x": 16.2, "y": 0.0, "width": 3.4, "height": 12.5, "props": { "fill": { "$var": "ink/primary" }, "cornerRadius": 1.5 } }
+          ]
+        },
+        {
+          "type": "vector", "name": "Icon/WiFi", "width": 17.5, "height": 12.5, "closed": true,
+          "path": "M 0.55 3.70 A 11.60 11.60 0 0 1 16.95 3.70 A 1.20 1.20 0 0 1 15.26 5.39 A 9.20 9.20 0 0 0 2.24 5.39 A 1.20 1.20 0 0 1 0.55 3.70 Z M 3.41 6.56 A 7.55 7.55 0 0 1 14.09 6.56 A 1.20 1.20 0 0 1 12.39 8.26 A 5.15 5.15 0 0 0 5.11 8.26 A 1.20 1.20 0 0 1 3.41 6.56 Z M 6.56 9.71 A 3.10 3.10 0 0 1 10.94 9.71 L 9.35 11.55 Q 8.75 12.25 8.15 11.55 Z",
+          "props": { "fill": { "$var": "ink/primary" } }
+        },
+        {
+          "type": "frame", "name": "Icon/Battery", "width": 28.5, "height": 13.5, "props": { "fill": "none" },
+          "children": [
+            { "type": "rectangle", "name": "BatteryBody", "x": 0,  "y": 0,   "width": 26,  "height": 13.5, "props": { "fill": "none", "stroke": { "$var": "ink/batteryBorder" }, "strokeWeight": 1, "strokeAlign": "inside", "cornerRadius": 4.6 } },
+            { "type": "rectangle", "name": "BatteryFill", "x": 2,  "y": 2,   "width": 22,  "height": 9.5,  "props": { "fill": { "$var": "ink/primary" }, "cornerRadius": 2.8 } },
+            { "type": "rectangle", "name": "BatteryCap",  "x": 27, "y": 4.5, "width": 1.5, "height": 4.5,  "props": { "fill": { "$var": "ink/batteryBorder" }, "cornerRadius": [0, 1.5, 1.5, 0] } }
+          ]
+        }
+      ]
+    }
   ]
 }
-// Home Indicator (place at bottom of 852pt screen, y: 839)
-{ "type": "rectangle", "name": "Chrome/iOS-HomeIndicator", "x": 129.5, "y": 839, "width": 134, "height": 5, "props": { "fill": "#FFFFFFCC", "cornerRadius": 9999 } }
+// Home Indicator (place at bottom of 874pt screen, y: 861; or y: 839 on 852pt)
+{ "type": "rectangle", "name": "Chrome/iOS-HomeIndicator", "x": 134, "y": 861, "width": 134, "height": 5, "props": { "fill": "#FFFFFFCC", "cornerRadius": 9999 } }
 // Apple Weather Minimal Bottom Toolbar (Map left · Page Dots center · List right — NO 4-tab bar)
 {
-  "type": "frame", "name": "Chrome/iOS-WeatherToolbar", "width": 393, "height": 49,
+  "type": "frame", "name": "Chrome/iOS-WeatherToolbar", "width": 402, "height": 49,
   "props": { "fill": "#12345466", "layout": "horizontal", "mainAlign": "spaceBetween", "crossAlign": "center", "padding": [0, 20, 0, 20], "strokes": [{"type": "solid", "color": "#FFFFFF24"}], "strokeSides": [1, 0, 0, 0], "strokeWeight": 0.75 }
 }
 ```
-*(Apply `effect.add {ids: [<toolbar_id>], type: "backgroundBlur", effect: {radius: 24}}` or `type: "glass"` on floating Liquid Glass capsules.)*
+*(Apply `effect.add {ids: [<toolbar_id>], type: "backgroundBlur", effect: {radius: 24}}` or `type: "glass"` on floating Liquid Glass capsules. Use `SF Pro Text` when installed; `Inter` is the bundled OFL fallback.)*
 
-### B. Android (Material 3 / Samsung One UI) — Punch-Hole Status Bar (`412 x 36`) & Gesture Bar
+### B. Stock Android 17 (Pixel / Material 3 Expressive) — Canonical Status Bar (`412 × 36 dp`) & Gesture Bar
+
+> **One Canonical Android Device Bar:** Reuse this exact **stock Android 17** (Material 3 Expressive, introduced in Android 16 QPR1) status bar across **all** Android mobile guides (Material 3 and One UI). Since Android 16 QPR1 / 17, the right cluster order is **Cellular → Wi-Fi → Solid Horizontal Pill Battery** with a bolder `600` clock (`Roboto` `14.5sp`). Create `Chrome/Android-StatusBar` **once as a reusable component on `00 - Design System`** and instantiate it at `(x: 0, y: 0)` on every Android screen. Do **not** use `mainAlign: "spaceBetween"` around the punch-hole cutout. Optional dynamic battery states: charging `#34A853` green (+ bolt), Battery Saver `#FBBC04` yellow (+ `+`), low `#EA4335` red; optional bold `%` inside; for partial charge without `%`, set `BatteryBody` fill to `ink/batteryBorder` and place a left-anchored `ink/primary` `BatteryFill` rectangle inside it.
+
 ```json
-// Status bar (non-9:41 time, circular center punch-hole camera, Android solid cellular wedge/Wi-Fi/battery — never iOS stepped rounded bars!)
+// Canonical Stock Android 17 (M3E) Status Bar component (verified FigCraft 0.21.0 — render-checked at 3x!)
+// Frame: 412 x 36 dp (18x18 center punch-hole at x=197, y=9; non-9:41 bold clock; order: Cellular -> Wi-Fi -> Horizontal Battery).
 {
-  "type": "frame", "name": "Chrome/Android-StatusBar", "width": 412, "height": 36,
-  "props": { "fill": "none", "layout": "horizontal", "mainAlign": "spaceBetween", "crossAlign": "center", "padding": [6, 20, 6, 20] },
+  "type": "component", "name": "Chrome/Android-StatusBar", "x": 0, "y": 0, "width": 412, "height": 36,
+  "props": { "fill": "none" },
   "children": [
-    { "type": "text", "name": "Clock", "text": "12:30", "props": { "fontFamily": "Roboto", "fontWeight": 500, "fontSize": 14, "fill": "#191C20", "features": {"tnum": true} } },
-    { "type": "ellipse", "name": "CameraCutout", "width": 20, "height": 20, "props": { "fill": "#000000" } },
-    { "type": "frame", "name": "AndroidStatusIcons", "props": { "fill": "none", "layout": "horizontal", "gap": 6, "crossAlign": "center" } }
+    {
+      "type": "text", "name": "Clock", "text": "12:30", "x": 20, "y": 8, "width": 56, "height": 20,
+      "props": {
+        "fontFamily": "Roboto", "fontWeight": 600, "fontSize": 14.5, "lineHeight": 20,
+        "textAlign": "left", "textAlignVertical": "middle", "textAutoResize": "none",
+        "fill": { "$var": "ink/primary" }, "features": { "tnum": true }
+      }
+    },
+    {
+      "type": "ellipse", "name": "CameraCutout", "x": 197, "y": 9, "width": 18, "height": 18,
+      "props": { "fill": "#000000" }
+    },
+    {
+      "type": "frame", "name": "AndroidStatusIcons", "x": 228, "y": 8, "width": 164, "height": 20,
+      "props": { "fill": "none", "layout": "horizontal", "mainAlign": "max", "crossAlign": "center", "gap": 6 },
+      "children": [
+        {
+          "type": "frame", "name": "Icon/Cellular", "width": 16.9, "height": 11.5, "props": { "fill": "none" },
+          "children": [
+            { "type": "rectangle", "name": "Bar1", "x": 0.0,  "y": 7.5, "width": 3.1, "height": 4.0,  "props": { "fill": { "$var": "ink/primary" }, "cornerRadius": 0.9 } },
+            { "type": "rectangle", "name": "Bar2", "x": 4.6,  "y": 5.0, "width": 3.1, "height": 6.5,  "props": { "fill": { "$var": "ink/primary" }, "cornerRadius": 0.9 } },
+            { "type": "rectangle", "name": "Bar3", "x": 9.2,  "y": 2.5, "width": 3.1, "height": 9.0,  "props": { "fill": { "$var": "ink/primary" }, "cornerRadius": 0.9 } },
+            { "type": "rectangle", "name": "Bar4", "x": 13.8, "y": 0.0, "width": 3.1, "height": 11.5, "props": { "fill": { "$var": "ink/primary" }, "cornerRadius": 0.9 } }
+          ]
+        },
+        {
+          "type": "vector", "name": "Icon/WiFi", "width": 16, "height": 11.5, "closed": true,
+          "path": "M 0.29 3.35 A 11.00 11.00 0 0 1 15.71 3.35 L 13.96 5.14 A 8.50 8.50 0 0 0 2.04 5.14 Z M 3.09 6.21 A 7.00 7.00 0 0 1 12.91 6.21 L 11.22 7.92 A 4.60 4.60 0 0 0 4.78 7.92 Z M 5.76 8.92 A 3.20 3.20 0 0 1 10.24 8.92 L 8.35 10.95 Q 8.00 11.40 7.65 10.95 Z",
+          "props": { "fill": { "$var": "ink/primary" } }
+        },
+        {
+          "type": "frame", "name": "Icon/Battery", "width": 24.5, "height": 12, "props": { "fill": "none" },
+          "children": [
+            { "type": "rectangle", "name": "BatteryBody", "x": 0,    "y": 0,    "width": 22,  "height": 12,  "props": { "fill": { "$var": "ink/primary" }, "cornerRadius": 3.6 } },
+            { "type": "rectangle", "name": "BatteryCap",  "x": 22.9, "y": 3.75, "width": 1.6, "height": 4.5, "props": { "fill": { "$var": "ink/batteryBorder" }, "cornerRadius": [0, 1.2, 1.2, 0] } }
+          ]
+        }
+      ]
+    }
   ]
 }
 // Bottom Gesture Bar (center at bottom of 915px screen, y: 903)
@@ -125,6 +210,8 @@
 ---
 
 ## 3. Domain Micro-Visualization Snippets
+
+> **Domain Micro-Visualizations Required:** Replace plain text-only metric boxes with native FigCraft visual widgets where appropriate — multi-stop `linearGradient` temperature/range bars, `ellipse` `arcStart`/`arcSweep`/`arcInner` gauges & compass rings, smooth `vector` sparklines/horizon curves, and layered map grid/contour paths.
 
 ### A. Multi-Stop Temperature / AQI Range Bar
 ```json

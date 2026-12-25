@@ -76,7 +76,7 @@ Include a 1-line copy-paste usage example using a discovered preset slug:
 - **Steering Dials (`1–10`):**
   - `DESIGN_VARIANCE` — `1` familiar convention | `5` balanced signature | `10` bold editorial asymmetry
   - `VISUAL_DENSITY` — `1` airy whitespace | `5` standard app rhythm | `10` compact data-dense workspace
-  - `MOTION_INTENSITY` — `1` minimal/static | `4` crisp default | `10` expressive *(recorded in `DESIGN_BRIEF.md` during Phase 1; applied only in Phase 2 `/figcraft-to-code`)*
+  - `MOTION_INTENSITY` — `1` minimal/static | `4` crisp default | `10` expressive *(recorded in `DESIGN_BRIEF.md`; drives `/design-prototype` transitions & timelines and Phase 2 `/figcraft-to-code`)*
 
 Include a 1-line copy-paste steering example:
 ```text

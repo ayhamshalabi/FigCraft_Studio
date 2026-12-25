@@ -47,7 +47,6 @@ jobs:
               "README.md",
               "LICENSE",
               "CHANGELOG.md",
-              "CONTRIBUTING.md",
               "rules/design-standards.md",
               "manifests/mcp.macos-linux.json",
               "manifests/mcp.windows.json",

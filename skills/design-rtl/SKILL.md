@@ -44,7 +44,7 @@ Execute mirroring in batched calls (`batch` / `command.batch`):
 Apply `object.flipH` **ONLY** to directional icons that convey reading order or navigation movement:
 
 - **FLIP (`object.flipH`):** Back/forward arrows, chevrons, list-item disclosure carets, directional progress bars, send/reply arrows, sidebar collapse icons, alignment-left/right icons.
-- **DO NOT FLIP:** Checkmarks, clocks/timers, play/pause media controls (universally left-to-right playback), search magnifying glass (standard convention), lock/shield/heart/star icons, brand logos, and photography/charts representing chronological time unless explicitly requested.
+- **DO NOT FLIP:** Hardware status bars (`Chrome/iOS-StatusBar`, `Chrome/Android-StatusBar` — cutouts, clock, Wi-Fi, signal, and battery stay hardware-pinned in exact OS order), checkmarks, clocks/timers, play/pause media controls (universally left-to-right playback), search magnifying glass (standard convention), lock/shield/heart/star icons, brand logos, and photography/charts representing chronological time unless explicitly requested.
 
 ---
 

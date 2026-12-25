@@ -56,7 +56,7 @@ SOFTWARE.
 - **License:** MIT License
 - **Adapted Concepts in `figcraft-studio`:**
   - **Phase 2 (`skills/figcraft-to-code/SKILL.md`, `references/code-polish-checklist.md`):** Animation Decision Framework (never animate 100+/day high-frequency keyboard actions), easing & spring physics discipline (`ease-out` < 300ms, interruptible springs, no `transition: all`), tactile component craft (`scale(0.97)` on `:active`, `scale(0.95) + opacity: 0`, trigger-anchored `transform-origin`), touch/a11y polish (`@media (hover: hover) and (pointer: fine)`, `tabular-nums`, `65ch` prose cap, `prefers-reduced-motion`), and mobile-native web & zero-CLS fixes (`mobile-native`, `gestures`, `fix-layout-shift`, `ui-cheatsheet.md`).
-  - **Phase 1 Canvas Craft & Stress States (`rules/design-standards.md`, `skills/design-states/SKILL.md`):** Static visual micro-craft from `ui-cheatsheet.md` (eased multi-stop gradients, `-0.02em` large display tracking, absolute dates after 1 week, accurate pluralization) and worst-case adversarial stress-test fixtures from `break-ui`.
+  - **Phase 1 Canvas Craft & Stress States (`skills/design-ui/SKILL.md`, `skills/design-states/SKILL.md`, `references/code-polish-checklist.md` §4):** Static visual micro-craft from `ui-cheatsheet.md` (eased multi-stop gradients, `-0.02em` large display tracking, absolute dates after 1 week, accurate pluralization) and worst-case adversarial stress-test fixtures from `break-ui`.
 
 ### Full MIT License Notice
 

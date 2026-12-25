@@ -1,46 +1,71 @@
 ---
 name: design-prototype
 description: >-
-  Manual trigger only (/design-prototype). Wires screen-to-screen interactive
-  prototype links, transitions, overlays, flows, and back actions directly
-  inside FigCraft. Invoke only when the user explicitly runs /design-prototype
-  or asks to connect screens into a clickable prototype; do not auto-trigger on
-  static layout edits or code generation.
+  Manual trigger only (/design-prototype). Wires interactive FigCraft prototype
+  flows with UI-matched transitions, springs, micro-interactions, and reusable
+  Motion tokens (proto.*), plus custom Animation Tab timelines (motion.*) on a
+  dedicated 03 - Motion Lab page. Invoke only when the user explicitly runs
+  /design-prototype or asks to animate or connect screens into a prototype; do
+  not auto-trigger on static layout edits or code generation.
 ---
 
-# Design Prototype (`/design-prototype`)
+# Design Prototype & Motion (`/design-prototype`)
 
-Connect approved FigCraft screens into an interactive clickable flow using FigCraft's native prototype engine commands—zero external web server or preview panel required.
+Turn approved FigCraft screens into an **animated, interactive prototype** using both of FigCraft `0.21.0`'s native engines — **screen-to-screen prototype transitions (`proto.*`)** and **Animation Tab keyframe timelines (`motion.*`)** — zero external web server required.
 
----
-
-## Step 1 — Inventory Screens & Confirm Flow Map
-
-1. Inspect the active page's top-level screen frames (`inspect_document` scoped to the active page, **never** reading `99 - Archive`).
-2. Confirm the starting screen and target navigation map with the user (or follow the user's explicit flow list):
-   - Primary entry screen -> flow starting point (`proto.flow.add` or first `proto.interaction.add` automatically starts a flow).
-   - Navigation bar / tab bar items -> `navigate` between peer top-level screens (`preserveScroll` where appropriate).
-   - List items / primary cards -> `navigate` to detail screens (`push` or `slideIn` transition).
-   - Back buttons / cancel links -> `back` action (`slideOut` or `moveOut` transition).
-   - Modal sheets / dialogs / menus -> `openOverlay` (`close_on_outside: true`, optional `anchor: "triggerOutside"` for popovers) paired with `closeOverlay` on dismiss buttons.
+> **Pre-Flight Check:** Follow `skills/design-ui/SKILL.md` (§0 Pre-Flight MCP Connection Guard) before invoking any FigCraft MCP tool. Load [`references/motion-recipes.md`](../../references/motion-recipes.md) on demand for verified `0.21.0` schemas, easing casing rules, and platform presets.
 
 ---
 
-## Step 2 — Wire Prototype Interactions (Batched)
+## Step 1 — Inventory Screens & Confirm Motion Plan (1 Table, Before Mutating)
 
-Use `batch` / `command.batch` with verified FigCraft prototype commands:
-
-- **Screen Navigation:** `proto.interaction.add` with `{id: <trigger_node_id>, trigger: {type: "onClick"}, action: {type: "navigate"}, dest: <target_screen_id>, transition: {type: "push", direction: "left"}, durationMs: 260, easing: "easeOut"}` (or `{type: "smartAnimate"}` with native spring easings `"gentle"`, `"quick"`, `"bouncy"`, or `{customSpring: {mass, stiffness, damping}}` for matched-layer state/card morphs).
-- **Back Navigation:** `proto.interaction.add` with `{id: <back_btn_id>, trigger: {type: "onClick"}, action: {type: "back"}, transition: {type: "push", direction: "right"}, durationMs: 240, easing: "easeOut"}`.
-- **Overlays / Sheets:** `proto.interaction.add` with `{id: <trigger_id>, trigger: {type: "onClick"}, action: {type: "openOverlay", position: "bottomCenter", close_on_outside: true}, dest: <sheet_frame_id>, transition: {type: "moveIn", direction: "top"}, durationMs: 260, easing: "easeOut"}`.
-- **Tab Bar & Instant Switches:** Use `transition: {type: "dissolve"}` (`150–180ms`) or `{type: "instant"}` for rapid bottom-bar tab switches so switching tabs feels crisp and responsive.
-- **Named Flow:** Label the prototype flow clearly with `proto.flow.add` / `proto.flow.rename` (e.g., `"Main User Flow — v2"`).
-- **Variable-Driven States (Optional):** Use `{type: "setVariable", variable, value | expression}` or `{type: "setVariableMode", collection, mode}` actions when wiring Light/Dark theme toggles or interactive counter controls inside the prototype.
+1. Inspect only the active working page's top-level screen frames (`inspect_document` scoped — **never** read `99 - Archive`).
+2. Read the project's active OS design language (`design-languages/*.md` if used) and `MOTION_INTENSITY` dial from `DESIGN_BRIEF.md` (default `4–5` crisp if unset).
+3. Auto-plan purposeful, UI-matched motion (never apply one generic `push` to every link!) using the calibration matrix in `references/motion-recipes.md` §1, then present **one compact Flow + Timeline plan table** and pause for confirmation before mutating:
+   - **Interactive Flows (`proto.*`):** Primary entry flow, peer tab switches (`dissolve`, `150–180 ms`), card→detail morphs (`smartAnimate` + OS-matched spring), back navigation (`back`), sheets/overlays (`openOverlay` + `moveIn` / `closeOverlay`), micro-states (`onHover`/`onPress` → `changeTo`, `onDrag`, `afterDelay` splash/toast), and optional variable-mode toggles (`Light`/`Dark` or `Default`/`Reduced`).
+   - **Custom Animation Tab Timelines (`motion.*` on `03 - Motion Lab`):** Signature UI moments only (e.g., staggered hero/card entrance, `motion.fromStates` state morph, gauge/progress fill sweep, subtle gradient shift). Stay **visual-only by default** — attach `motion.audio` only if the user explicitly supplies a sound file.
 
 ---
 
-## Step 3 — Save & Present in FigCraft
+## Step 2 — Create Motion Tokens & Animation Styles (`00 - Design System`)
 
-1. Call `file.saveVersion` (`{name: "Prototype Wired"}`) and `file.save` / `file.saveAs`.
-2. Summarize the wired flow table (Trigger Layer -> Action -> Destination Screen -> Transition).
-3. Tell the user they can preview the clickable prototype natively inside FigCraft (via `proto.present` or `proto.preview` if they want you to launch FigCraft's built-in presenter). Do **not** start any external browser or local web server.
+Using `batch` / `command.batch` (see `references/motion-recipes.md` §2):
+
+1. Create the canonical **`"Motion"` variable collection** with modes `["Default", "Reduced"]`:
+   - `number` duration tokens (`timing/navMs`, `timing/sheetMs`, `timing/tapMs`) with `Reduced` set to `0` (or gentle `120 ms` crossfade for sheets).
+   - `easing` tokens (`timing/navEase`, `timing/uiEase`) using **camelCase / spring objects** (`{customSpring: ...}`, `"easeOut"`) in `Default` and `"linear"` in `Reduced`.
+2. Create reusable **`Motion/*` Animation Styles** (`style.create {type: "animation"}` — e.g., `Motion/EntranceFade`, `Motion/EntranceRise`, `Motion/PopScale`) using **PascalCase** easing enums (`"EaseOut"`, `"SpringQuick"`, `"SpringBouncy"`).
+
+---
+
+## Step 3 — Wire Interactive Flows & Micro-Interactions (`proto.*`, Active Screens Page)
+
+Execute in one batched pass (`batch` / `command.batch`), following `references/motion-recipes.md` §3:
+
+- **Schema rule:** Always put `dest` **inside** `action` (`{action: {type: "navigate", dest: <id>}}` / `{action: {type: "openOverlay", dest: <id>, ...}}`).
+- Bind interaction durations and easings to the `"Motion"` variables via `proto.interaction.bind {id, index, field: "duration" | "easing", variable}` so switching `Default` → `Reduced` mode globally respects reduced motion.
+- Name the entry flow cleanly via `proto.flow.add` / `proto.flow.rename` (e.g., `"Main User Flow — v2"`) and configure `proto.settings` (`background`, optional `device`, `responsive`).
+
+---
+
+## Step 4 — Build Custom Animation Tab Timelines (`03 - Motion Lab` Page)
+
+Because FigCraft scopes `motion.timeline` to **one timeline per page** and `proto.present` plays `proto.*` transitions rather than the Animation Tab timeline:
+
+1. Create (or reuse) a dedicated **`03 - Motion Lab`** page (`page.add` / `page.rename`) and copy only the target screen(s) or hero state pairs onto it — leaving production screens untouched with zero `t=0` offset collisions.
+2. Configure `motion.timeline {page, duration, fps: 60, loop}`.
+3. Author custom UI choreography using `references/motion-recipes.md` §4:
+   - **`motion.fromStates`** for clean two-state morphs across matched layer names.
+   - **`motion.clip` linked to `Motion/*` Animation Styles** for staggered entrances (`0 ms` header → `60 ms` hero → `120 ms+` cards/rows).
+   - **Custom `motion.keyframe` + `motion.keyframeEase`** (tagged values `{"Scalar": n}` / `{"Vec2": [x, y]}` / `{"Color": ...}` and **PascalCase** easing) for signature moments (progress/arc fills, badge pops, header parallax, gradient `Stop <n>` shifts).
+4. Run `motion.export` (`json`, `css`, `gif`, `mp4`, `webm`, `svg`) or `file.exportPrototypeHtml` **only if the user asks** during this step.
+
+---
+
+## Step 5 — Save & Present in FigCraft
+
+1. Call `file.saveVersion` (`{name: "Prototype & Motion Wired"}`) and `file.save` / `file.saveAs`.
+2. Output two concise tables:
+   - **Interactive Flows (`proto.*`):** Trigger Layer → Trigger/Action → Destination → Transition / Easing / Bound Token.
+   - **Animation Tab Timelines (`03 - Motion Lab`):** Layer / Pair → Clip or Track → Time Span → Ease / Style.
+3. Point the user to native FigCraft Presenter (`proto.present` / `proto.preview`) to test clickable flows and to the **Animation Tab** on `03 - Motion Lab` to play/scrub custom timelines (mention `file.exportPrototypeHtml` notes from §0 if they ask for an HTML share). Do **not** start any external browser or local web server.

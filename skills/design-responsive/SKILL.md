@@ -18,7 +18,7 @@ Adapt an existing FigCraft screen across **Mobile**, **Tablet**, and **Desktop**
 
 1. Identify the source screen frame (e.g., `v2 / Dashboard`) and inspect only that frame (`get_node`).
 2. Confirm which breakpoints to generate (default: all missing members of the trio):
-   - **Mobile (`mobile`):** `390 x 844` (4 columns, `16px` margins, `16px` gutter, `>= 44–48px` touch targets).
+   - **Mobile (`mobile`):** `402 x 874` iOS 27 / `412 x 915` Android 17 (4 columns, `16px` margins, `16px` gutter, `>= 44–48px` touch targets).
    - **Tablet (`tablet`):** `834 x 1194` (8 columns, `24px` margins, `20–24px` gutter).
    - **Desktop (`desktop`):** `1440 x 900` (12 columns, `24–32px` margins, `24px` gutter).
 3. If a company preset from `design-languages/*.md` is active, honor its exact breakpoint widths and navigation adaptation rules.
@@ -28,7 +28,7 @@ Adapt an existing FigCraft screen across **Mobile**, **Tablet**, and **Desktop**
 ## Step 2 — Non-Destructive Breakpoint Generation (Batched)
 
 1. Never overwrite the source frame. Duplicate it into sibling artboards (`frame.addBeside` / `edit.duplicate`) named clearly:
-   - `<Group> / Mobile (390)`
+   - `<Group> / Mobile (402)`
    - `<Group> / Tablet (834)`
    - `<Group> / Desktop (1440)`
 2. Place a compact on-canvas responsive note above the row listing the breakpoint group name, grid specs, and structural adaptations.
