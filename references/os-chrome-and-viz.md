@@ -50,10 +50,21 @@
 ## 1. Icon Source Order (Zero 1-Primitive Fake Icons)
 
 1. **Check installed FigCraft icon packs first:** Call `icons.libraries {}`.
-   - If `phosphor` or `bootstrap` is installed, search via `icons.search {query: "sun", library: "phosphor", variant: "regular"}` and insert with `icons.insert {library: "phosphor", name: "sun", variant: "regular", size: 20, color: "#FFFFFF"}`.
+   - If `phosphor` or `bootstrap` is already downloaded inside FigCraft desktop, search via `icons.search {query: "sun", library: "phosphor", variant: "regular"}` and insert with `icons.insert {library: "phosphor", name: "sun", variant: "regular", size: 20, color: "#FFFFFF"}`.
    - **Required binding step:** `icons.insert` returns a wrapper `FRAME` containing child `VECTOR` layer(s) with hardcoded hex fill/stroke — inspect `{id, depth: 2}` and bind every child `VECTOR` via `variable.bind {ids: [<vector_id>], field: "fill", variable: "<token>"}` (or `"stroke"`).
-2. **Offline fallback (multi-path SVG):** Use `vector.generate {svg: "<svg viewBox=\"0 0 24 24\" ...>...</svg>", size: 20, parent: <frame_id>}` or `node.create {type: "vector", path: "...", width: 20, height: 20}`.
-3. **Never** draw a Sun as a single circle, a Calendar as a solid rectangle, a Radar map as two flat ovals, or collapse an active filled icon into a solid square with no interior cutouts; match the platform's stroke/fill grammar.
+2. **Bundled offline plugin icon packs (`assets/icons/` — zero user download needed):**
+   - Ships **4 free, MIT/ISC packs offline** (`manifest.json` + `.tar.gz` archives + `.tsv` tag indexes; **never** Wensity or Hugeicons Pro):
+     - `phosphor` (`regular`, `thin`, `light`, `bold`, `fill`, `duotone` — fill-based; 1,512 icons / 9,072 SVGs)
+     - `tabler` (`outline`, `filled` — stroke for `outline`, fill for `filled`; 5,750 icons / 7,129 SVGs)
+     - `lucide` (`outline` — stroke-based; 2,537 SVGs)
+     - `hugeicons-free` (`stroke-rounded` — stroke-based free tier only; 6,038 SVGs)
+   - **Recommended OS pairings:** Apple HIG → `phosphor` (`light`/`regular`/`fill`) or `lucide`; Material 3 → `phosphor` (`regular`/`fill`/`duotone`) or `tabler` (`outline`/`filled`); Fluent 2 → `tabler` (`outline`/`filled`) or `phosphor`; One UI → `hugeicons-free` (`stroke-rounded`) or `phosphor`.
+   - **Search & extract (cross-platform, zero Python/Node needed):**
+     - Windows (PowerShell): `scripts/get-icon.ps1 search -Query "sun" -Pack phosphor -Limit 10`, single `scripts/get-icon.ps1 get -Pack phosphor -Name sun -Variant duotone -Size 20 -Color "#FFFFFF"`, or fast **1-pass batch** `scripts/get-icon.ps1 batch -Spec '[{"pack":"lucide","name":"search"},{"pack":"tabler","name":"settings","variant":"filled"}]'`.
+     - macOS / Linux (bash): `scripts/get-icon.sh search --query "sun" --pack phosphor --limit 10`, `scripts/get-icon.sh get --pack phosphor --name sun --variant duotone --size 20 --color "#FFFFFF"`, or `scripts/get-icon.sh batch --spec "lucide:outline:search,tabler:filled:settings"`.
+   - **Insert & bind:** Pass each extracted SVG into `vector.generate {svg: "<svg ...>...</svg>", size: 20, parent: <frame_id>}`. Immediately inspect `{id, depth: 2}` and run `variable.bind` on every child `VECTOR` (`field: "fill"` for fill-based packs/variants like Phosphor and Tabler `filled`; `field: "stroke"` for stroke-based packs/variants like Lucide, Tabler `outline`, and Hugeicons Free — keeping Phosphor `duotone`'s `0.2` layer opacity intact). Never leave literal `-Color` hex unbound (`token.hardcoded-color` must stay `0`).
+3. **Hand-authored fallback (multi-path SVG):** Only when no icon matches across the installed or bundled packs, author a clean multi-path SVG via `vector.generate {svg: "<svg viewBox=\"0 0 24 24\" ...>...</svg>", size: 20, parent: <frame_id>}` or `node.create {type: "vector", path: "...", width: 20, height: 20}`.
+4. **Never** draw a Sun as a single circle, a Calendar as a solid rectangle, a Radar map as two flat ovals, or collapse an active filled icon into a solid square with no interior cutouts; match the platform's stroke/fill grammar.
 
 ---
 

@@ -30,7 +30,7 @@ Use `batch` / `command.batch` to construct all four frames while preserving the 
    - Replace dynamic content blocks with neutral tonal skeleton placeholders matching exact line heights, avatar circles, and card proportions (no spinning full-screen blocker unless the screen has zero chrome).
 2. **`<Screen> / State - Empty`**
    - Keep navigation shell intact.
-   - Show a calm, grounded empty state centered in the content region: simple minimal vector illustration or clean icon placeholder, clear 1-line explanation of why it is empty, and **one** clear primary CTA button to resolve it (e.g., *"Add your first expense"*). Zero Lorem Ipsum, zero emoji-as-icons.
+   - Show a calm, grounded empty state centered in the content region: simple minimal vector illustration or clean icon from `icons.libraries` / bundled `assets/icons/` (`scripts/get-icon.*`), clear 1-line explanation of why it is empty, and **one** clear primary CTA button to resolve it (e.g., *"Add your first expense"*). Zero Lorem Ipsum, zero emoji-as-icons.
 3. **`<Screen> / State - Error`**
    - Distinguish recoverable fetch failure (inline error card/banner stating the specific cause + a retry button naming the affected item, e.g., *"Retry loading orders"*) or form validation error (inline field-level error message bound to semantic error tokens + summary banner).
    - Never rely on color alone: include clear error text and semantic icon/indicator with `>= 4.5:1` contrast (`inspect.contrast`).

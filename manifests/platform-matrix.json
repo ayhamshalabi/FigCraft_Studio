@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.1",
   "plugin": "figcraft-studio",
-  "pluginVersion": "1.6.0",
+  "pluginVersion": "1.7.0",
   "upstreamTarget": "storytold/figcraft",
   "verifiedFigcraftCliVersion": "0.21.0",
   "mcpRegistration": {
@@ -109,7 +109,7 @@
     "figcraft-cli reachable on PATH (or configured via FIGCRAFT_CLI_PATH)",
     "Google Antigravity (workspace .agents/plugins/figcraft-studio or global plugin install)",
     "One-time /figcraft-setup run to register figcraft-window (with --when-closed headless) with concrete absolute roots in global ~/.gemini/config/mcp_config.json",
-    "Optional (recommended): enable Download in FigCraft desktop's Icons tab for MIT-licensed Phosphor Icons and Bootstrap Icons (icons.search / icons.insert)",
+    "Optional: enable Download in FigCraft desktop's Icons tab for visual drag-and-drop browsing of Phosphor Icons / Bootstrap Icons (4 free MIT/ISC icon packs — Phosphor, Tabler, Lucide, Hugeicons Free — are already bundled offline in assets/icons/)",
     "Optional live-window authorization in FigCraft Preferences -> AI agents (or ArtCraft Launcher switch); falls back automatically to confined headless mode via --when-closed headless"
   ],
   "designLanguages": [
@@ -146,5 +146,19 @@
     "tailwind",
     "dart",
     "uno"
-  ]
+  ],
+  "bundledIconPacks": {
+    "manifest": "assets/icons/manifest.json",
+    "extractors": {
+      "windows": "scripts/get-icon.ps1",
+      "unix": "scripts/get-icon.sh"
+    },
+    "builder": "scripts/build-icon-packs.mjs",
+    "packs": [
+      "phosphor",
+      "tabler",
+      "lucide",
+      "hugeicons-free"
+    ]
+  }
 }

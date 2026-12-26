@@ -4,6 +4,28 @@ All notable changes to `figcraft-studio` are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.7.0] - 2026-12-26
+
+### Added
+
+- **4 Bundled Offline MIT/ISC Icon Packs (`assets/icons/`, `scripts/get-icon.ps1`, `scripts/get-icon.sh`, `scripts/build-icon-packs.mjs`):**
+  - Bundled **15,837 unique icons (24,776 SVGs)** offline as 4 deterministic, checksum-verified `.tar.gz` archives (~3.43 MB total) with plain-text `.tsv` tag indexes and verbatim upstream license files under `assets/icons/licenses/` (zero Git LFS, zero `node_modules/`, zero Python/Node runtime dependency):
+    - **Phosphor Icons** (`@phosphor-icons/core@2.1.1`, MIT): 1,512 icons × 6 weights (`regular`, `thin`, `light`, `bold`, `fill`, `duotone`) = 9,072 SVGs (~1.33 MB gzipped).
+    - **Tabler Icons** (`@tabler/icons@3.62.0`, MIT): 5,750 unique icons / 7,129 SVGs (`outline`, `filled`; empty `0 0 24 24` spacer paths stripped) (~0.53 MB gzipped).
+    - **Lucide** (`lucide-static@1.96.0`, ISC + MIT Feather attribution): 2,537 `outline` SVGs (webfonts/sprites/JS bloat stripped) (~0.15 MB gzipped).
+    - **Hugeicons Free** (`@hugeicons/core-free-icons@4.5.1`, MIT — *Stroke Rounded free tier only*): 6,038 unique SVGs compiled cleanly from ESM tuples (~1.43 MB gzipped).
+  - Explicitly excluded **Wensity Icons** (non-MIT redistribution restriction) and **Hugeicons Pro** (commercial seat-based license).
+  - Added cross-platform zero-dependency extractors (`scripts/get-icon.ps1` for Windows PowerShell 5.1+, `scripts/get-icon.sh` for macOS/Linux) supporting `list`, `search`, `get`, and single-pass `batch` extraction with strict path-traversal and color validation.
+  - Added maintainer-only reproducible pack builder `scripts/build-icon-packs.mjs` pinned to exact npm SHA-512 integrity hashes with license/exclusion guards and deterministic POSIX `ustar` + gzip-9 packing.
+  - Updated CI workflow (`.github/workflows/validate-plugin.yml`) to validate `assets/icons/manifest.json`, SHA-256 archive hashes, allowed licenses, exclusion guards, <= 20 MB archive budget, non-empty `.tsv` indexes, `tar -tzf` integrity, and `node --check scripts/build-icon-packs.mjs`.
+
+### Changed
+
+- **3-Tier Icon Source Order (`references/os-chrome-and-viz.md` §1, `design-languages/*.md`, `/design-ui`, `/design-explore`, `/design-states`, `/design-audit`, `/figcraft-setup`, `/figcraft-to-code`):**
+  - Check FigCraft's native `icons.libraries` (`icons.insert`) first when already downloaded, automatically fall back to the 4 bundled offline packs (`scripts/get-icon.*` -> `vector.generate {svg}`) with OS-matched pack pairings and mandatory child-`VECTOR` `variable.bind`, and hand-author multi-path SVGs only if no pack matches.
+  - Updated `/figcraft-help` to discover bundled offline icon packs dynamically from `assets/icons/manifest.json` (plus new `/figcraft-help icons` filter).
+  - Added verbatim MIT/ISC notices for all 4 packs in `THIRD_PARTY_NOTICES.md` (Sections 6–9) and updated `README.md`, `plugin.json`, and `manifests/platform-matrix.json` to `v1.7.0` (while keeping `rules/design-standards.md` untouched at ~938 tokens).
+
 ## [1.6.0] - 2026-12-26
 
 ### Added

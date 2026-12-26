@@ -113,7 +113,7 @@ Fluent 2 is designed for **calm, focused, daylight-inspired desktop and producti
 }
 ```
 - **Micro-Visualizations:** Use smooth SVG `vector` area/line curves for hourly temperature trends, `ellipse` `arcStart`/`arcSweep`/`arcInner` for wind compasses/UV dials, and layered map grid/contour paths for radar — never text-only metric boxes or 2-oval blobs.
-- **Fluent System Icons:** `16px` (inline/buttons/tables) and `20px` (nav/toolbar), rounded-cap `1.5px` stroke (`Regular` rest, `Filled` active). Check `icons.libraries` first; otherwise use `vector.generate {svg}`.
+- **Fluent System Icons:** `16px` (inline/buttons/tables) and `20px` (nav/toolbar), rounded-cap `1.5px` stroke (`Regular` rest, `Filled` active). Check `icons.libraries` first; otherwise pull offline from bundled `tabler` (`outline`/`filled`) or `phosphor` via `scripts/get-icon.*` -> `vector.generate {svg}` and bind child `VECTOR`s.
 
 ---
 

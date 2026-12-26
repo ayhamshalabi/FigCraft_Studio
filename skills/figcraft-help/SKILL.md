@@ -12,7 +12,7 @@ Print a concise, up-to-date quick reference cheat sheet for **FigCraft Studio** 
 
 > **Strict Read-Only & Zero-Side-Effect Policy:**
 > - **Manual / explicit invocation ONLY:** Remain completely dormant in normal chats so this skill consumes zero context tokens unless the user explicitly runs `/figcraft-help` (or asks for a FigCraft Studio command/preset cheat sheet).
-> - **Read-only plugin inspection ONLY:** Read only files inside this plugin's `skills/` and `design-languages/` directories.
+> - **Read-only plugin inspection ONLY:** Read only files inside this plugin's `skills/`, `design-languages/`, and `assets/icons/manifest.json` paths.
 > - **NEVER** call any FigCraft MCP tools (`figcraft-window`, `figcraft-headless`, `inspect_document`, `batch`, etc.).
 > - **NEVER** open, modify, or save `.figcraft` canvas files or edit plugin files.
 > - **NEVER** run `screenshot`, `render`, or `figcraft-cli` commands.
@@ -25,7 +25,8 @@ Print a concise, up-to-date quick reference cheat sheet for **FigCraft Studio** 
 2. Check if the user supplied an optional filter argument:
    - **`languages`** (also matches `language`, `presets`, `design-languages`): Skip skill listing and output **only** Section B (Installed Design Languages + usage example).
    - **`dials`** (also matches `steering`, `modes`): Skip disk inspection if not needed and output **only** Section C (Optional Steering Controls + usage example).
-   - **No filter (default):** Run dynamic discovery and output all four sections (A, B, C, and D).
+   - **`icons`** (also matches `icon`, `packs`, `icon-packs`): Skip other sections and output **only** Section D (Bundled Offline Icon Packs + extraction example).
+   - **No filter (default):** Run dynamic discovery and output all five sections (A, B, C, D, and E).
 
 ---
 
@@ -43,6 +44,8 @@ Unless filtered out by Step 1:
 2. **Discover Design Languages (`design-languages/*.md`):**
    - List every `.md` file inside `<plugin-root>/design-languages/`.
    - Extract the filename slug (without `.md`, e.g., `apple-hig`, `google-material-3`, `samsung-one-ui`, `microsoft-fluent-2`, plus any custom presets added later) and read the first Markdown `#` heading line of each file to get its display name.
+3. **Discover Bundled Offline Icon Packs (`assets/icons/manifest.json`):**
+   - Read `<plugin-root>/assets/icons/manifest.json` (if present) and list each pack's `id`, `name`, `version`, `license`, `uniqueIcons`, `svgFileCount`, and `variants` — zero decompression or script execution needed.
 
 ---
 
@@ -83,8 +86,16 @@ Include a 1-line copy-paste steering example:
 /design-ui Design a B2B billing dashboard — Operate, DESIGN_VARIANCE=4, VISUAL_DENSITY=7, MOTION_INTENSITY=3
 ```
 
-### Section D — Core Safety Habits
+### Section D — Bundled Offline Icon Packs (`assets/icons/`)
+Present a compact table (Pack ID | Version | License | Icons / SVGs | Variants) populated strictly from `assets/icons/manifest.json`, noting they work completely offline via `scripts/get-icon.ps1` (Windows) / `scripts/get-icon.sh` (macOS/Linux) → `vector.generate {svg}` even if FigCraft desktop's Icons tab was never downloaded (and noting `Wensity Icons` and `Hugeicons Pro` are intentionally excluded).
+
+Include a 1-line copy-paste lookup example:
+```text
+scripts/get-icon.ps1 search -Query "sun" -Limit 8   # or scripts/get-icon.sh search --query "sun" --limit 8
+```
+
+### Section E — Core Safety Habits
 - **Non-Destructive Versioning (`v1` -> `v2`):** Revisions always duplicate the active frame/page side-by-side with an on-canvas changelog note (`file.saveVersion` on major pivots).
 - **`99 - Archive` Pruning:** Keep only the 2–3 most recent versions on the active page; older versions move to `99 - Archive` (never read unless explicitly requested).
 - **Two-Chat Handoff:** Keep Phase 1 canvas design in Chat 1, then run `/figcraft-to-code` in a fresh Chat 2 so design iterations cost zero coding tokens.
-- **Filter Tip:** Run `/figcraft-help languages` for presets only, or `/figcraft-help dials` for steering modes and dials only.
+- **Filter Tip:** Run `/figcraft-help languages` for presets only, `/figcraft-help icons` for bundled offline icon packs only, or `/figcraft-help dials` for steering modes and dials only.

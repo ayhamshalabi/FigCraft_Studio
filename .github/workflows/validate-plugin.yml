@@ -55,6 +55,10 @@ jobs:
               "references/code-polish-checklist.md",
               "scripts/link-project.ps1",
               "scripts/link-project.sh",
+              "scripts/get-icon.ps1",
+              "scripts/get-icon.sh",
+              "scripts/build-icon-packs.mjs",
+              "assets/icons/manifest.json",
           ]
           for rel in required_files:
               if not (root / rel).is_file():
@@ -186,6 +190,54 @@ jobs:
                       f"Version mismatch: plugin.json={p_ver}, platform-matrix.json={m_ver}, CHANGELOG.md={cl_ver}"
                   )
 
+          # 7. Validate bundled offline icon packs (manifest, checksums, licenses, exclusions, budget)
+          icon_manifest_path = root / "assets" / "icons" / "manifest.json"
+          if icon_manifest_path.is_file():
+              import hashlib
+              import tarfile
+
+              icon_root = icon_manifest_path.parent
+              im = json.loads(icon_manifest_path.read_text(encoding="utf-8"))
+              packs = im.get("packs", [])
+              pack_ids = {p.get("id") for p in packs}
+              expected_ids = {"phosphor", "tabler", "lucide", "hugeicons-free"}
+              if pack_ids != expected_ids:
+                  errors.append(f"assets/icons/manifest.json packs mismatch: {sorted(pack_ids)} != {sorted(expected_ids)}")
+              total_bytes = 0
+              for p in packs:
+                  pid = str(p.get("id", ""))
+                  pkg = str(p.get("npmPackage", ""))
+                  lower = f"{pid} {pkg}".lower()
+                  if "wensity" in lower or "hugeicons-pro" in lower or re.search(r"(^|[^a-z])pro([^a-z]|$)", lower):
+                      errors.append(f"Disallowed non-free icon pack bundled: {pid} ({pkg})")
+                  if p.get("license") not in {"MIT", "ISC"}:
+                      errors.append(f"Icon pack {pid} has non-permissive license: {p.get('license')}")
+                  lic_path = icon_root / p.get("licenseFile", "")
+                  if not lic_path.is_file():
+                      errors.append(f"Missing license file for {pid}: {lic_path}")
+                  arc_path = icon_root / p.get("archive", "")
+                  if not arc_path.is_file():
+                      errors.append(f"Missing archive for {pid}: {arc_path}")
+                  else:
+                      data = arc_path.read_bytes()
+                      total_bytes += len(data)
+                      digest = hashlib.sha256(data).hexdigest()
+                      if digest != p.get("sha256"):
+                          errors.append(f"SHA-256 mismatch for {pid}: got {digest}, expected {p.get('sha256')}")
+                      with tarfile.open(arc_path, "r:gz") as tf:
+                          svg_members = [m.name for m in tf.getmembers() if m.name.endswith(".svg")]
+                          if len(svg_members) != p.get("svgFileCount"):
+                              errors.append(f"Archive SVG count mismatch for {pid}: {len(svg_members)} != {p.get('svgFileCount')}")
+                  idx_path = icon_root / p.get("index", "")
+                  if not idx_path.is_file():
+                      errors.append(f"Missing index file for {pid}: {idx_path}")
+                  else:
+                      rows = [ln for ln in idx_path.read_text(encoding="utf-8").splitlines() if ln and not ln.startswith("#")]
+                      if len(rows) != p.get("uniqueIcons"):
+                          errors.append(f"Index row count mismatch for {pid}: {len(rows)} != {p.get('uniqueIcons')}")
+              if total_bytes > 20 * 1024 * 1024:
+                  errors.append(f"Bundled icon archives exceed 20 MB budget: {total_bytes} bytes")
+
           if errors:
               print("Plugin validation failed:", file=sys.stderr)
               for err in errors:
@@ -216,7 +268,12 @@ jobs:
           for sf in sh_files:
               subprocess.run(["bash", "-n", str(sf)], check=True)
 
-          print(f"Syntax check passed ({len(py_files)} Python, {len(sh_files)} shell scripts).")
+          mjs_files = [p for p in root.rglob("*.mjs") if ".git" not in p.parts]
+          if mjs_files:
+              for mf in mjs_files:
+                  subprocess.run(["node", "--check", str(mf)], check=True)
+
+          print(f"Syntax check passed ({len(py_files)} Python, {len(sh_files)} shell, {len(mjs_files)} mjs scripts).")
           PY
 
       - name: Portability and secret scan on tracked files

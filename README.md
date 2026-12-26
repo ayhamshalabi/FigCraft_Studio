@@ -4,7 +4,7 @@
 
 Most AI-generated UIs look the same: random colors, cramped spacing, generic layouts, ugly improvised phone status bars, and overwrites that destroy your previous draft. **FigCraft Studio** fixes that. It gives your AI agent a real design workflow: reusable design systems, authentic OS chrome, non-destructive `v1 -> v2` revisions, automated quality checks, and a clean handoff to production code.
 
-> **Version:** `v1.6.0` · [`CHANGELOG.md`](CHANGELOG.md) · [`LICENSE`](LICENSE)  
+> **Version:** `v1.7.0` · [`CHANGELOG.md`](CHANGELOG.md) · [`LICENSE`](LICENSE)  
 > **Note:** Built for the free, open-source **[FigCraft](https://github.com/storytold/figcraft)** desktop app (`storytold/figcraft`) and its built-in `figcraft-cli` — **not** Figma's REST API, FigJam, or third-party Figma plugins.
 
 ---
@@ -37,7 +37,7 @@ Most AI-generated UIs look the same: random colors, cramped spacing, generic lay
 
 1. **Install [FigCraft](https://github.com/storytold/figcraft) desktop** (verified on `v0.21.0`) and make sure `figcraft-cli` is on your `PATH`.
 2. **Enable Live Window (recommended):** Open FigCraft → **Preferences → AI agents…** → turn on **Let AI agents use this window** and authorize your workspace folder. *(If FigCraft is closed, `--when-closed headless` handles headless mode automatically.)*
-3. **Optional icon packs (recommended):** Open FigCraft's **Icons** tab and click **Download** for MIT-licensed **Phosphor Icons** and **Bootstrap Icons**. Without them, skills fall back to crisp inline SVGs.
+3. **Icons ready offline (no extra download needed):** FigCraft Studio bundles **4 free MIT/ISC icon packs** offline inside `assets/icons/` (**Phosphor Icons**, **Tabler Icons**, **Lucide**, and **Hugeicons Free** *Stroke Rounded*). Downloading **Phosphor Icons** or **Bootstrap Icons** in FigCraft's **Icons** tab is completely optional (handy if you also want visual drag-and-drop browsing).
 
 ---
 
@@ -177,7 +177,7 @@ Then run **`/figcraft-setup`** in Antigravity to register `figcraft-window` in y
 | Command | When to Use | What It Does |
 | --- | --- | --- |
 | `/figcraft-setup` | First time / troubleshooting | Finds `figcraft-cli`, guides `PATH` setup, registers global `figcraft-window` MCP, and checks live connection. |
-| `/figcraft-help` | Anytime | Quick reference of commands, design-language presets, and steering dials. |
+| `/figcraft-help` | Anytime | Quick reference of commands, design-language presets, bundled offline icon packs, and steering dials. |
 | `/design-explore` | Before committing | Researches references and draws 2–3 genuinely different visual directions side-by-side. |
 | `/design-ui` | Core design & edits | Writes a `DESIGN_BRIEF.md`, builds `00 - Design System`, creates screens with canonical OS status bars, runs 1-shot `v1` QA, and versions `v1 -> v2`. |
 | `/design-states` | Edge cases | Adds Loading (Skeleton), Empty, Error, and Long-Text Overflow frames beside any screen. |
@@ -198,9 +198,26 @@ Only loaded when you ask for them — zero wasted context tokens:
 - **Apple Human Interface Guidelines (Liquid Glass)** — [`design-languages/apple-hig.md`](design-languages/apple-hig.md)
 - **Samsung One UI (7 / 8)** — [`design-languages/samsung-one-ui.md`](design-languages/samsung-one-ui.md)
 - **Microsoft Fluent 2 (WinUI 3 & React v9)** — [`design-languages/microsoft-fluent-2.md`](design-languages/microsoft-fluent-2.md)
-- **Canonical OS Status Bars & Micro-Visualizations** — [`references/os-chrome-and-viz.md`](references/os-chrome-and-viz.md) *(exact iOS 27 Dynamic Island & stock Android 17 Pixel status bar components, gradient bars, radial gauges, sparklines, and `text.fit`)*
+- **Canonical OS Status Bars & Micro-Visualizations** — [`references/os-chrome-and-viz.md`](references/os-chrome-and-viz.md) *(exact iOS 27 Dynamic Island & stock Android 17 Pixel status bar components, icon source order & offline extractor usage, gradient bars, radial gauges, sparklines, and `text.fit`)*
 - **Motion & Prototype Recipes** — [`references/motion-recipes.md`](references/motion-recipes.md) *(verified `proto.*`, `Motion` variable tokens, Animation Styles, and `03 - Motion Lab` `motion.*` timeline recipes — loaded only by `/design-prototype`)*
 - **Phase 2 Code Polish Checklist** — [`references/code-polish-checklist.md`](references/code-polish-checklist.md) *(accessibility, motion performance, mobile-native web, zero CLS — used only in `/figcraft-to-code`)*
+
+---
+
+## Bundled Offline Icon Packs (`assets/icons/`)
+
+**15,837 unique icons (24,776 SVGs)** stored as compact, checksum-verified `.tar.gz` archives (~3.4 MB total) with plain-text tag indexes and zero-dependency extractors (`scripts/get-icon.ps1` for Windows, `scripts/get-icon.sh` for macOS/Linux):
+
+| Pack ID | Library | License | Icons / SVGs | Variants |
+| :--- | :--- | :--- | :--- | :--- |
+| `phosphor` | **[Phosphor Icons](https://phosphoricons.com)** (`@phosphor-icons/core@2.1.1`) | MIT | 1,512 / 9,072 | `regular`, `thin`, `light`, `bold`, `fill`, `duotone` |
+| `tabler` | **[Tabler Icons](https://tabler.io/icons)** (`@tabler/icons@3.62.0`) | MIT | 5,750 / 7,129 | `outline`, `filled` |
+| `lucide` | **[Lucide](https://lucide.dev)** (`lucide-static@1.96.0`) | ISC (+ Feather MIT) | 2,537 / 2,537 | `outline` |
+| `hugeicons-free` | **[Hugeicons Free](https://hugeicons.com)** (`@hugeicons/core-free-icons@4.5.1`) | MIT *(Free tier only)* | 6,038 / 6,038 | `stroke-rounded` |
+
+*(Intentionally excluded: **Wensity Icons** — non-MIT redistribution restriction — and **Hugeicons Pro** — paid seat-based commercial license.)*
+
+Maintainers can rebuild packs reproducibly from pinned npm integrity hashes via `node scripts/build-icon-packs.mjs`.
 
 ---
 
@@ -231,5 +248,6 @@ FigCraft Studio stands on the shoulders of generous open-source builders. A huge
 - **[Paul Bakaus](https://github.com/pbakaus)** — Author of **[impeccable](https://github.com/pbakaus/impeccable)** ([impeccable.style](https://impeccable.style)) *(Apache License 2.0)* — surface intent modes, anti-slop checks, bounded audits with `P0–P3` severity bands, platform "slop tests", and steering cues.
 - **[Julien Thibeaut (Ibelick)](https://github.com/ibelick)** — Author of **[ui-skills](https://github.com/ibelick/ui-skills)** and **[skills](https://github.com/ibelick/skills)** *(MIT License)* — evidence-first audit posture, accessibility, baseline UI, and motion-performance checklists.
 - **[Vercel Labs](https://github.com/vercel-labs)** — Authors of **[web-interface-guidelines](https://github.com/vercel-labs/web-interface-guidelines)** and MIT-licensed skills in **[agent-skills](https://github.com/vercel-labs/agent-skills)** (`composition-patterns`, `react-view-transitions`) *(MIT License)* — Phase 2 web guidelines, compound components, and native View Transitions.
+- **[Phosphor Icons](https://github.com/phosphor-icons/core)** *(MIT)*, **[Tabler Icons](https://github.com/tabler/tabler-icons)** *(MIT)*, **[Lucide](https://github.com/lucide-icons/lucide)** *(ISC + Feather MIT)*, and **[Hugeicons Free](https://github.com/hugeicons/hugeicons)** *(MIT, Stroke Rounded free tier only)* — bundled offline SVG icon packs powering crisp multi-path icons without requiring manual downloads.
 
 For full copyright notices, MIT license texts, and Apache-2.0 modification notices, see [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).

@@ -110,7 +110,7 @@ Use verified FigCraft engine properties — never fake Liquid Glass or vibrancy 
 }
 ```
 - **Gauges & Compass Rings:** Use `ellipse` with `arcStart`, `arcSweep`, `arcInner` (e.g., `arcStart: 135, arcSweep: 270, arcInner: 0.85`) plus a circular indicator dot — zero flat text-only metric boxes.
-- **Icons:** Check `icons.libraries`; otherwise author crisp rounded-cap multi-path SVGs via `vector.generate {svg}` / `vector.create {path}` (SF Symbols multicolor style for weather: layered yellow sun `#FFD60A` + crisp white cloud path).
+- **Icons:** Check `icons.libraries`; otherwise pull offline from bundled `phosphor` (`light`/`regular`/`fill`) or `lucide` via `scripts/get-icon.*` -> `vector.generate {svg}` (or author crisp SF Symbols-style multi-path SVGs, e.g., layered sun `#FFD60A` + white cloud path) and bind child `VECTOR`s to `"Color"` variables.
 
 ---
 

@@ -203,3 +203,157 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
+
+---
+
+## Bundled Offline Icon Packs (`assets/icons/`)
+
+`figcraft-studio` bundles the following **4 free, permissively licensed (MIT / ISC)** SVG icon packs offline inside `assets/icons/packs/*.tar.gz` (with full verbatim upstream license files under `assets/icons/licenses/` and pinned provenance metadata in `assets/icons/manifest.json`). **Wensity Icons** (non-MIT; prohibits redistribution) and **Hugeicons Pro** (commercial seat-based license; prohibits redistribution) are **explicitly excluded**.
+
+---
+
+## 6. Phosphor Icons (`@phosphor-icons/core@2.1.1`)
+
+- **Website / Repository:** https://phosphoricons.com · https://github.com/phosphor-icons/core
+- **License:** MIT License
+- **Bundled Asset:** `assets/icons/packs/phosphor.tar.gz` (1,512 icons × 6 weights = 9,072 SVGs)
+- **Full License File:** [`assets/icons/licenses/PHOSPHOR_LICENSE`](assets/icons/licenses/PHOSPHOR_LICENSE)
+
+```text
+MIT License
+
+Copyright (c) 2023 Phosphor Icons
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
+---
+
+## 7. Tabler Icons (`@tabler/icons@3.62.0`)
+
+- **Website / Repository:** https://tabler.io/icons · https://github.com/tabler/tabler-icons
+- **License:** MIT License
+- **Bundled Asset:** `assets/icons/packs/tabler.tar.gz` (5,750 unique icons / 7,129 SVGs across `outline` and `filled`; empty `0 0 24 24` spacer paths stripped for clean vector import)
+- **Full License File:** [`assets/icons/licenses/TABLER_LICENSE`](assets/icons/licenses/TABLER_LICENSE)
+
+```text
+MIT License
+
+Copyright (c) 2020-2026 Paweł Kuna
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
+---
+
+## 8. Lucide (`lucide-static@1.96.0`)
+
+- **Website / Repository:** https://lucide.dev · https://github.com/lucide-icons/lucide
+- **License:** ISC License (plus MIT License for Feather-derived icons listed verbatim in [`assets/icons/licenses/LUCIDE_LICENSE`](assets/icons/licenses/LUCIDE_LICENSE))
+- **Bundled Asset:** `assets/icons/packs/lucide.tar.gz` (2,537 `outline` SVGs; webfonts/sprites/JS modules stripped)
+- **Full License File (incl. full Feather icon list):** [`assets/icons/licenses/LUCIDE_LICENSE`](assets/icons/licenses/LUCIDE_LICENSE)
+
+```text
+ISC License
+
+Copyright (c) 2026 Lucide Icons and Contributors
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+MIT License (Feather-derived subset listed verbatim in assets/icons/licenses/LUCIDE_LICENSE)
+
+Copyright (c) 2013-present Cole Bemis
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
+---
+
+## 9. Hugeicons Free (`@hugeicons/core-free-icons@4.5.1`)
+
+- **Website / Repository:** https://hugeicons.com · https://github.com/hugeicons/hugeicons
+- **License:** MIT License (**Free Stroke Rounded tier ONLY** — paid `@hugeicons-pro/*` packs are strictly excluded)
+- **Bundled Asset:** `assets/icons/packs/hugeicons-free.tar.gz` (6,038 unique `stroke-rounded` SVGs compiled from the MIT ESM tuple definitions)
+- **Full License File:** [`assets/icons/licenses/HUGEICONS_FREE_LICENSE`](assets/icons/licenses/HUGEICONS_FREE_LICENSE)
+
+```text
+MIT License
+
+Copyright (c) 2025 Hugeicons
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```

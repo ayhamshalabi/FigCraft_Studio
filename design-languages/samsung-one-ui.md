@@ -93,7 +93,7 @@ One UI exists to make **tall, large-screen phones effortlessly usable with one h
 // Hourly forecast strip: single 26px bgCard container with direct vertical columns — ZERO nested mini-cards!
 ```
 - **Micro-Visualizations & 200% Text Scaling:** Use `ellipse` `arcStart`/`arcSweep`/`arcInner` step/UV gauges with circular end-cap indicators and smooth SVG `vector` curves. Set structural rows to `sizingV: "hug"` + `minHeight: 56` and avoid hard fixed heights on text cards so layouts expand gracefully up to `200%` Galaxy accessibility font scaling without clipping.
-- **Icons:** Friendly rounded-cap `2px` line icons (check `icons.libraries` first; otherwise `vector.generate {svg}` / `vector.create {path}` — zero 1-primitive placeholders).
+- **Icons:** Friendly rounded-cap `2px` line icons — check `icons.libraries` first; otherwise pull offline from bundled `hugeicons-free` (`stroke-rounded`) or `phosphor` via `scripts/get-icon.*` -> `vector.generate {svg}` and bind child `VECTOR`s (zero 1-primitive placeholders).
 
 ---
 

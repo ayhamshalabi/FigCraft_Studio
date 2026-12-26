@@ -47,7 +47,7 @@ Output a **1-line Design Read**, a 3-bullet summary of the 2–3 contrasting dir
 
 ## Step 2 — Enforce Font-Conflict Precedence & Anti-Slop Rules
 
-- **Shared Craft Rules:** Apply the **Font-Conflict Precedence Rule**, **Anti-Slop Bans**, and **Cross-OS Font Parity** defined in `skills/design-ui/SKILL.md`, and consult `references/os-chrome-and-viz.md` on demand for verified FigCraft `0.21.0` binding traps (§0), icon source order (§1), OS chrome (§2), and Domain Micro-Visualizations / `text.fit` recipes (§3).
+- **Shared Craft Rules:** Apply the **Font-Conflict Precedence Rule**, **Anti-Slop Bans**, and **Cross-OS Font Parity** defined in `skills/design-ui/SKILL.md`, and consult `references/os-chrome-and-viz.md` on demand for verified FigCraft `0.21.0` binding traps (§0), icon source order including the **4 bundled offline packs** in `assets/icons/` via `scripts/get-icon.*` (§1), OS chrome (§2), and Domain Micro-Visualizations / `text.fit` recipes (§3).
 - **No Fake Variations & Platform-First Divergence:** Each direction must differ meaningfully in layout structure, typographic pairing/scale, surface contrast, and spatial rhythm—never just three identical screens with swapped accent colors. **When comparing multiple company design languages** (e.g., Apple HIG vs. Material 3 vs. Fluent 2), each direction MUST diverge in **navigation model, screen layout topology, widget geometry, and micro-visualization style** — never re-skin one shared wireframe.
 
 ---

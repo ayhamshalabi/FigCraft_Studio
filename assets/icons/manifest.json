@@ -1,0 +1,114 @@
+{
+  "schemaVersion": "1.0",
+  "generatedBy": "scripts/build-icon-packs.mjs",
+  "excludedLibraries": [
+    {
+      "name": "Wensity Icons",
+      "reason": "Free tier (50 icons) is not MIT/open-source and prohibits redistribution in plugins, icon packs, or public repos."
+    },
+    {
+      "name": "Hugeicons Pro",
+      "reason": "Paid seat-based commercial license prohibiting redistribution; only MIT-licensed @hugeicons/core-free-icons is bundled."
+    }
+  ],
+  "packs": [
+    {
+      "id": "phosphor",
+      "name": "Phosphor Icons",
+      "npmPackage": "@phosphor-icons/core",
+      "version": "2.1.1",
+      "license": "MIT",
+      "licenseFile": "licenses/PHOSPHOR_LICENSE",
+      "archive": "packs/phosphor.tar.gz",
+      "index": "index/phosphor.tsv",
+      "sha256": "2f93f1078e01b4cd8c65f943df5fa3384f9a8f7853d0f9e9f5a4973133643e2e",
+      "bytes": 1394012,
+      "rawSvgBytes": 4767507,
+      "uniqueIcons": 1512,
+      "svgFileCount": 9072,
+      "variants": [
+        "regular",
+        "thin",
+        "light",
+        "bold",
+        "fill",
+        "duotone"
+      ],
+      "defaultVariant": "regular",
+      "viewBox": "0 0 256 256",
+      "paintMode": "fill",
+      "homepage": "https://phosphoricons.com",
+      "repository": "https://github.com/phosphor-icons/core"
+    },
+    {
+      "id": "tabler",
+      "name": "Tabler Icons",
+      "npmPackage": "@tabler/icons",
+      "version": "3.62.0",
+      "license": "MIT",
+      "licenseFile": "licenses/TABLER_LICENSE",
+      "archive": "packs/tabler.tar.gz",
+      "index": "index/tabler.tsv",
+      "sha256": "13f3f958a61e2e563bb3f58dbac4752df901398e9d7057cf66a52a1a07733d03",
+      "bytes": 552156,
+      "rawSvgBytes": 3066797,
+      "uniqueIcons": 5750,
+      "svgFileCount": 7129,
+      "variants": [
+        "outline",
+        "filled"
+      ],
+      "defaultVariant": "outline",
+      "viewBox": "0 0 24 24",
+      "paintMode": "mixed",
+      "homepage": "https://tabler.io/icons",
+      "repository": "https://github.com/tabler/tabler-icons"
+    },
+    {
+      "id": "lucide",
+      "name": "Lucide",
+      "npmPackage": "lucide-static",
+      "version": "1.96.0",
+      "license": "ISC",
+      "licenseFile": "licenses/LUCIDE_LICENSE",
+      "archive": "packs/lucide.tar.gz",
+      "index": "index/lucide.tsv",
+      "sha256": "ec6c38290df98f5cc17375031ca915c9aa61668cb033877290eece1a2e489468",
+      "bytes": 157428,
+      "rawSvgBytes": 924452,
+      "uniqueIcons": 2537,
+      "svgFileCount": 2537,
+      "variants": [
+        "outline"
+      ],
+      "defaultVariant": "outline",
+      "viewBox": "0 0 24 24",
+      "paintMode": "stroke",
+      "homepage": "https://lucide.dev",
+      "repository": "https://github.com/lucide-icons/lucide"
+    },
+    {
+      "id": "hugeicons-free",
+      "name": "Hugeicons Free (Stroke Rounded)",
+      "npmPackage": "@hugeicons/core-free-icons",
+      "version": "4.5.1",
+      "license": "MIT",
+      "licenseFile": "licenses/HUGEICONS_FREE_LICENSE",
+      "archive": "packs/hugeicons-free.tar.gz",
+      "index": "index/hugeicons-free.tsv",
+      "sha256": "5a16809142a6ce2298d631f5a18c6e95354760ada45a0ea789e47ed1f72461d2",
+      "bytes": 1495385,
+      "rawSvgBytes": 6437862,
+      "uniqueIcons": 6038,
+      "svgFileCount": 6038,
+      "variants": [
+        "stroke-rounded"
+      ],
+      "defaultVariant": "stroke-rounded",
+      "viewBox": "0 0 24 24",
+      "paintMode": "stroke",
+      "homepage": "https://hugeicons.com",
+      "repository": "https://github.com/hugeicons/hugeicons"
+    }
+  ]
+}

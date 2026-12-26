@@ -83,7 +83,7 @@ Use native FigCraft `star` layers for Pixel-Weather-style sunny bursts, scallope
 { "type": "ellipse", "width": 96, "height": 96, "arcStart": 150, "arcSweep": 110, "arcInner": 0.80, "fills": [{"type": "solid", "color": "#8A5000"}] }
 ```
 - **Hourly Forecast:** Render either **direct vertical columns** on a single `surfaceContainerHigh` `28dp` container (no white sub-boxes!) OR individual un-wrapped tonal chips over `surface` — **never white mini-cards inside a gray outer card**. Pair with a smooth SVG `vector` Bezier temperature sparkline connecting each hour's dot.
-- **Material Symbols:** `24dp` viewBox, uniform `1.8–2px` stroke (**outlined** resting, **filled with clean interior cutouts** active — e.g., Calendar header + inner cutout day grid, never a solid black square!). Check `icons.libraries` first; otherwise use `vector.generate {svg}`.
+- **Material Symbols:** `24dp` viewBox, uniform `1.8–2px` stroke (**outlined** resting, **filled with clean interior cutouts** active — e.g., Calendar header + inner cutout day grid, never a solid black square!). Check `icons.libraries` first; otherwise pull offline from bundled `phosphor` (`regular`/`fill`/`duotone`) or `tabler` (`outline`/`filled`) via `scripts/get-icon.*` -> `vector.generate {svg}` and bind child `VECTOR`s.
 
 ---
 
