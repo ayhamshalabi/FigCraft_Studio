@@ -117,7 +117,7 @@ Use verified FigCraft engine properties — never fake Liquid Glass or vibrancy 
 ## 4. Typography & Color Systems
 
 - **Primary Font:** `SF Pro Display` (`>= 20pt`), `SF Pro Text` (`< 20pt`), `SF Mono` (code/coords).
-- **Cross-OS Bundled OFL Fallbacks:** **`Inter`** (UI/display, `fontWeight: 200–700`) and **`Liberation Mono`**. **Font-Conflict Precedence:** `SF Pro` / `Inter` always override legacy font bans.
+- **Cross-OS Bundled OFL Fallbacks:** **`Inter`** (UI/display, `fontWeight: 200–700`) and **`Liberation Mono`**. **Font Rule:** Use `SF Pro` when installed; use `Inter` strictly as a missing-OS-font fallback (never as a default custom-design choice).
 
 ### iOS Dynamic Type Ramp (Default Size — Full Optical Weights)
 
@@ -188,3 +188,4 @@ Always bind icons via `component.addProperty {type: "instanceSwap"}` on repeatab
 | Match row count to heading (`7-DAY FORECAST` = 7 rows), show precipitation `%` cues on rainy days, keep `>= 4px` clearance inside compass tick rings, and size city cards `>= 72–74pt` tall for `32pt` temp + H/L stacks under `padding: [12, 16]`. | Do NOT label a card `7-DAY FORECAST` with only 5 rows, hide rain `%` on wet peak days, let compass `N`/`S`/`12`/`mph` bboxes overlap, or clip stacked temps inside `66pt` city cards. |
 | Sync `00 - Design System` hero text styles (`fontWeight: 200`/`300`) directly to rendered screens, use `>= 11pt` on all labels, and omit trailing periods on short metric captions (`"Dew point 54°"`). | Do NOT leave `S:1` text styles defined as `Regular` while overriding nodes locally, drop labels to `10pt`, or add sentence periods to short fragment labels. |
 | Reserve tab bars strictly for 2–5 top-level sections, keep `>= 11pt` minimum text, and leave left-edge swipe-back unobstructed. | Do NOT put one-off actions inside a tab bar, ship sub-`11pt` micro-copy, or build web-style header chrome over safe areas. |
+| Provide non-gesture alternatives for edge-swipe/long-press actions, show contextual rationale before permission prompts, and cap onboarding to `≤3` skippable pages. | Do NOT trap actions exclusively behind hidden gestures, fire cold permission prompts at launch, or force multi-step unskippable tutorials. |

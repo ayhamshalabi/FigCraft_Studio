@@ -21,7 +21,7 @@ Adapt an existing FigCraft screen across **Mobile**, **Tablet**, and **Desktop**
    - **Mobile (`mobile`):** `402 x 874` iOS 27 / `412 x 915` Android 17 (4 columns, `16px` margins, `16px` gutter, `>= 44–48px` touch targets).
    - **Tablet (`tablet`):** `834 x 1194` (8 columns, `24px` margins, `20–24px` gutter).
    - **Desktop (`desktop`):** `1440 x 900` (12 columns, `24–32px` margins, `24px` gutter).
-3. If a company preset from `design-languages/*.md` is active, honor its exact breakpoint widths and navigation adaptation rules.
+3. If a company preset from `design-languages/*.md` is active, honor its exact breakpoint widths and navigation adaptation rules. Load [`references/impeccable-craft.md`](../../references/impeccable-craft.md) (§8 Native Platform Craft & Cross-Device Adaptation) on demand for idiom translation (iOS ↔ Android), tablet Split View / multi-window size classes, foldables, print, and email constraints. When targeting a specific non-phone surface, also load only the matching file under `references/platform-specs/` (`ipados.md`, `macos.md`, `watchos.md`, `visionos.md`, `tvos.md`, or `web-wcag.md`).
 
 ---
 
@@ -40,7 +40,7 @@ Adapt an existing FigCraft screen across **Mobile**, **Tablet**, and **Desktop**
    - **Content & Grid Reflow:**
      - Reflow multi-column desktop grids cleanly into 2-column tablet grids and single-column vertical mobile stacks using Auto Layout (`layout.add`).
      - Convert wide desktop data tables into structured summary list rows or horizontally scrollable pinned-first-column layouts on Mobile (never shrink desktop table text below `12px`).
-     - Preserve `00 - Design System` variable bindings (`{$var: ...}` / `variable.bind` on every fill, stroke, text color, gradient stop, and icon vector — zero raw hex), active `"Color"` mode overrides (`variable.setMode`), and component instances across all breakpoints; enforce the Shape Consistency Lock and Font-Conflict Precedence Rule.
+     - Preserve `00 - Design System` variable bindings (`{$var: ...}` / `variable.bind` on every fill, stroke, text color, gradient stop, and icon vector — zero raw hex), active `"Color"` mode overrides (`variable.setMode`), and component instances across all breakpoints; enforce the Shape Consistency Lock and strict Font Rule (never default to `Inter`).
 
 ---
 

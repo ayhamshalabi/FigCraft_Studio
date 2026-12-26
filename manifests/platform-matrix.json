@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.1",
   "plugin": "figcraft-studio",
-  "pluginVersion": "1.7.0",
+  "pluginVersion": "2.0.0",
   "upstreamTarget": "storytold/figcraft",
   "verifiedFigcraftCliVersion": "0.21.0",
   "mcpRegistration": {
@@ -11,7 +11,7 @@
     "defaultServers": [
       "figcraft-window"
     ],
-    "tokenOverheadNote": "Register only figcraft-window (with --when-closed headless) in global mcp_config.json to avoid duplicating all 28 MCP tool schemas in context (dedicated figcraft-headless is an optional opt-in documented inside /figcraft-setup).",
+    "tokenOverheadNote": "Register only figcraft-window (with --when-closed headless) in global mcp_config.json to avoid duplicating all FigCraft MCP tool schemas in context (dedicated figcraft-headless is an optional opt-in documented inside /figcraft-setup).",
     "concreteAbsolutePathsRequired": true,
     "pathExpansionNote": "figcraft-cli does NOT expand %USERPROFILE%, ~, or shell variables. Always write concrete absolute paths for --automation-read-root and --automation-write-root in ~/.gemini/config/mcp_config.json rather than placing a plugin-root mcp_config.json with '.' (which Antigravity spawns with cwd set to the plugin directory).",
     "templatePlaceholders": [
@@ -80,7 +80,7 @@
     }
   },
   "recommendedFallbackFonts": {
-    "source": "Bundled OFL fonts shipped with native FigCraft",
+    "source": "Bundled OFL fonts shipped with native FigCraft (missing-OS-font fallback only — never default to Inter in custom/creative designs)",
     "sans": [
       "Inter",
       "Roboto",
@@ -136,6 +136,18 @@
   ],
   "onDemandReferences": [
     "references/os-chrome-and-viz.md",
+    "references/taste-craft.md",
+    "references/impeccable-craft.md",
+    "references/visual-microcraft.md",
+    "references/copy-and-qa.md",
+    "references/illustration-styles.md",
+    "references/state-machines.md",
+    "references/platform-specs/ipados.md",
+    "references/platform-specs/macos.md",
+    "references/platform-specs/watchos.md",
+    "references/platform-specs/visionos.md",
+    "references/platform-specs/tvos.md",
+    "references/platform-specs/web-wcag.md",
     "references/motion-recipes.md",
     "references/code-polish-checklist.md"
   ],
@@ -160,5 +172,32 @@
       "lucide",
       "hugeicons-free"
     ]
+  },
+  "bundledDesignData": {
+    "manifest": "assets/design-data/manifest.json",
+    "license": "assets/design-data/LICENSE",
+    "queryTools": {
+      "windows": "scripts/get-style.ps1",
+      "unix": "scripts/get-style.sh"
+    },
+    "domains": [
+      "styles",
+      "colors",
+      "typography",
+      "products",
+      "ui-reasoning",
+      "charts",
+      "landing",
+      "ux-guidelines",
+      "app-interface",
+      "motion"
+    ]
+  },
+  "bundledIllustrationStyles": {
+    "manifest": "assets/illustration-styles/manifest.json",
+    "license": "assets/illustration-styles/LICENSE",
+    "guide": "references/illustration-styles.md",
+    "styleCount": 14,
+    "guideOnlyCount": 1
   }
 }

@@ -1,0 +1,170 @@
+{
+    "schemaVersion":  "1.0",
+    "source":  {
+                   "repository":  "https://github.com/MengTo/Skills",
+                   "subpath":  "agent-skills/illustration/",
+                   "commit":  "e822e1e038c94172ed35ecf986c81249795bb7a8",
+                   "license":  "MIT",
+                   "copyright":  "Copyright (c) 2026 Meng To",
+                   "licenseFile":  "LICENSE",
+                   "licenseSha256":  "aa7e423e11ba895dce3f303dcaedd42903fcbeecd619ff540b4372b35a29a7cc"
+               },
+    "excludedUpstreamAssets":  [
+                                   "All PNG/WebP example renders (~11.6 MB)",
+                                   "All demo/index.html, demo/PROMPT.md, and examples/*.svg files",
+                                   "All Node scripts (lint.mjs, render.mjs, kit generators) and agents/openai.yaml",
+                                   "Unrelated MengTo/Skills categories (3d/, game-*, procedural-film/, video-editing/, web-design/, codex/, workflow/, ui/)"
+                               ],
+    "colorBindingPolicy":  "All seedBackground and seedPalette values are upstream sample seeds only (seedPaletteOnly: true). Production FigCraft builds must bind vector children to the project\u0027s canonical \u0027Color\u0027 variables so Light/Dark mode switching works and token.hardcoded-color stays 0.",
+    "additionalGuideOnlyStyles":  [
+                                      {
+                                          "id":  "isometric-v2",
+                                          "name":  "Isometric v2 (Instrument Cutaways)",
+                                          "note":  "Distilled directly in references/illustration-styles.md (no upstream style.json)."
+                                      }
+                                  ],
+    "styleCount":  14,
+    "totalStyleBytes":  119129,
+    "styles":  [
+                   {
+                       "id":  "bold-pop",
+                       "num":  "03",
+                       "name":  "Bold pop",
+                       "file":  "bold-pop.json",
+                       "bytes":  6278,
+                       "sha256":  "0a4aa4e0c8412c586010bdbae7be5015a25be699618f59c025b2cc61bf1748dd",
+                       "seedPaletteCount":  16,
+                       "blurb":  "Navy extrusions, hatching, saturated geometry"
+                   },
+                   {
+                       "id":  "flat",
+                       "num":  "01",
+                       "name":  "Flat",
+                       "file":  "flat.json",
+                       "bytes":  5058,
+                       "sha256":  "2e75245edee74e9bb4538c64fed89e5e38ec0e69d4267c1247ff1843b2b9d115",
+                       "seedPaletteCount":  12,
+                       "blurb":  "No outlines, lavender and sunshine fills, floating confetti"
+                   },
+                   {
+                       "id":  "flat-with-black",
+                       "num":  "05",
+                       "name":  "Flat with black",
+                       "file":  "flat-with-black.json",
+                       "bytes":  8148,
+                       "sha256":  "b257076fda236e265cefa150f92595db59857847547b6ba3c4be6e97386f4e67",
+                       "seedPaletteCount":  25,
+                       "blurb":  "Solid black shapes, denim and leaf green"
+                   },
+                   {
+                       "id":  "framed-panel",
+                       "num":  "06",
+                       "name":  "Framed panel",
+                       "file":  "framed-panel.json",
+                       "bytes":  18581,
+                       "sha256":  "7ac1b9ba91f494de709eb345638c04a09a8cb740ff885671986cc076102c54ce",
+                       "seedPaletteCount":  73,
+                       "blurb":  "Pastel card, violet frame, pieces breaking out"
+                   },
+                   {
+                       "id":  "grainy-gouache",
+                       "num":  "07",
+                       "name":  "Grainy gouache",
+                       "file":  "grainy-gouache.json",
+                       "bytes":  31634,
+                       "sha256":  "045020e08603904aa5c68d738968c35b6689216704806af0837505a4a3bd2eaa",
+                       "seedPaletteCount":  129,
+                       "blurb":  "Riso grain, soft shading, cosy animals"
+                   },
+                   {
+                       "id":  "halftone-line",
+                       "num":  "10",
+                       "name":  "Halftone line",
+                       "file":  "halftone-line.json",
+                       "bytes":  3009,
+                       "sha256":  "4131deeb7bfcefec08fc5f70f5edc0bbbf46ba0b44b32a30f6605af5a0a03682",
+                       "seedPaletteCount":  2,
+                       "blurb":  "Black line, halftone dots, open contours"
+                   },
+                   {
+                       "id":  "ink-sketch",
+                       "num":  "08",
+                       "name":  "Ink sketch",
+                       "file":  "ink-sketch.json",
+                       "bytes":  9785,
+                       "sha256":  "3ccfd216fe1bc7e4bd7f5a5d3f9e76af43e4983f8da1117fb4b7aaccab37161b",
+                       "seedPaletteCount":  34,
+                       "blurb":  "Wobbly brush line, hatching, googly eyes"
+                   },
+                   {
+                       "id":  "isometric-mono",
+                       "num":  "12",
+                       "name":  "Isometric mono",
+                       "file":  "isometric-mono.json",
+                       "bytes":  4379,
+                       "sha256":  "0a66825ef48d29e4beaf413fc548455b6954476a35fd461495dad75d01e81dc6",
+                       "seedPaletteCount":  7,
+                       "blurb":  "True isometric, green ramp, platform slab"
+                   },
+                   {
+                       "id":  "line-interior",
+                       "num":  "04",
+                       "name":  "Line interior",
+                       "file":  "line-interior.json",
+                       "bytes":  6476,
+                       "sha256":  "636dd24880b7801bb7dc3177a618719ab483c2a3739db1d490187a8a307b799e",
+                       "seedPaletteCount":  18,
+                       "blurb":  "Thin indigo line, white fills, sparse accents"
+                   },
+                   {
+                       "id":  "one-line",
+                       "num":  "11",
+                       "name":  "One-line",
+                       "file":  "one-line.json",
+                       "bytes":  3620,
+                       "sha256":  "9b68d1a3b3e6fc9f93313e0d8431aaca75fd31fbad59fd96624ceb4798ac2dbd",
+                       "seedPaletteCount":  5,
+                       "blurb":  "Continuous loop line, off-register colour"
+                   },
+                   {
+                       "id":  "outlined-cartoon",
+                       "num":  "02",
+                       "name":  "Outlined cartoon",
+                       "file":  "outlined-cartoon.json",
+                       "bytes":  9704,
+                       "sha256":  "7d739db68515d9abd16bbda4f0bedc79acf91bcb1dcc42dc74e47eb545da8fe6",
+                       "seedPaletteCount":  32,
+                       "blurb":  "Inked outlines, big heads, sparkle crosses"
+                   },
+                   {
+                       "id":  "teal-spot",
+                       "num":  "13",
+                       "name":  "Teal spot",
+                       "file":  "teal-spot.json",
+                       "bytes":  4997,
+                       "sha256":  "fad222158adb33bf8d02b5d19c8c67ceb71475b7f2a7c1309480a85d4199adf3",
+                       "seedPaletteCount":  11,
+                       "blurb":  "Teal ramp, hard drop shadow, floating extras"
+                   },
+                   {
+                       "id":  "two-colour-brush",
+                       "num":  "14",
+                       "name":  "Two-colour brush",
+                       "file":  "two-colour-brush.json",
+                       "bytes":  3360,
+                       "sha256":  "32907635bd6da523aca0889b6fb5b9bd5f03f9d873183529c6c81ce5a6c3778e",
+                       "seedPaletteCount":  4,
+                       "blurb":  "Black brush marker, mint blocks, squiggle camo"
+                   },
+                   {
+                       "id":  "vintage-emblem",
+                       "num":  "09",
+                       "name":  "Vintage emblem",
+                       "file":  "vintage-emblem.json",
+                       "bytes":  4100,
+                       "sha256":  "fd5b5f922385b5761b3d295c0445b1a35eea873ced64b57b7ee048dc98e89f8c",
+                       "seedPaletteCount":  7,
+                       "blurb":  "Limited palette, keylines, condensed wordmark"
+                   }
+               ]
+}

@@ -6,7 +6,7 @@
 
 ## 0. Variable Binding & Light/Dark Mode Syntax (Verified FigCraft `0.21.0`)
 
-> **Placeholder Rule:** Hex values inside the structural recipes in Sections 1–3 below illustrate visual intent **only**. Whenever a `Color` variable collection exists on `00 - Design System`, replace every literal fill, stroke, and text hex with `{$var: "<token>"}` or follow up with `variable.bind`.
+> **Placeholder Rule:** All color placeholders and illustrative hex values in **Sections 0–3** show syntax and visual structure **only** — **never** treat them as a default project palette. Derive every palette fresh from the user's product, brand, or active design language, and whenever a `"Color"` variable collection exists on `00 - Design System`, replace every literal fill, stroke, and text hex with `{$var: "<token>"}` or follow up with `variable.bind`.
 
 **Verified FigCraft `0.21.0` Binding Traps (Canonical Reference):**
 - **Dual-mode `"Color"` collection (`variable.createCollection`, `variable.addMode`, `variable.create`):** Always pass explicit **both** modes (`values: {"Light": ..., "Dark": ...}`) using exact Title Case **case-sensitive** mode names `["Light", "Dark"]` — omitting `"Dark"` silently fills Dark with solid `#000000`, and passing a single `value` silently copies Light into Dark. Include `ink/onAccent` and derived alpha/mix tokens (`{alpha: {variable: "bg/canvas", opacity: 0}}` / `{mix: {from, to, t}}`). Verify `>= 4.5:1` contrast for every `ink/*` and accent text token (including `ink/muted`) against `bg/canvas`, `bg/surface`, and `bg/subtle` in **both** modes.
@@ -17,9 +17,10 @@
 // 1. Canonical collection & dual-mode variables (ALWAYS pass BOTH "Light" and "Dark" — exact Title Case!)
 // Omitting "Dark" in `values` silently defaults Dark to #000000; single `value` silently copies Light into Dark.
 { "command": "variable.createCollection", "params": { "name": "Color", "modes": ["Light", "Dark"] } },
-{ "command": "variable.create", "params": { "collection": "Color", "name": "bg/canvas", "type": "color", "values": { "Light": "#F5F1EA", "Dark": "#161311" } } },
-{ "command": "variable.create", "params": { "collection": "Color", "name": "ink/primary", "type": "color", "values": { "Light": "#231F1B", "Dark": "#F5F0E8" } } },
-{ "command": "variable.create", "params": { "collection": "Color", "name": "ink/onAccent", "type": "color", "values": { "Light": "#FFFDFA", "Dark": "#161311" } } },
+// Replace <*_hex> placeholders with colors chosen specifically for THIS project (do not reuse a canned palette).
+{ "command": "variable.create", "params": { "collection": "Color", "name": "bg/canvas", "type": "color", "values": { "Light": "<bg_canvas_light_hex>", "Dark": "<bg_canvas_dark_hex>" } } },
+{ "command": "variable.create", "params": { "collection": "Color", "name": "ink/primary", "type": "color", "values": { "Light": "<ink_primary_light_hex>", "Dark": "<ink_primary_dark_hex>" } } },
+{ "command": "variable.create", "params": { "collection": "Color", "name": "ink/onAccent", "type": "color", "values": { "Light": "<ink_onAccent_light_hex>", "Dark": "<ink_onAccent_dark_hex>" } } },
 // Derived alpha variable for mode-aware gradient fade scrims & translucent tints
 { "command": "variable.create", "params": { "collection": "Color", "name": "bg/canvas-0", "type": "color", "values": { "Light": { "alpha": { "variable": "bg/canvas", "opacity": 0 } }, "Dark": { "alpha": { "variable": "bg/canvas", "opacity": 0 } } } } },
 
@@ -30,7 +31,7 @@
 ] } },
 
 // 3. `fills: [...]` / `strokes: [...]` arrays and gradient `stops` REJECT `$var` — bind right after creation!
-{ "as": "scrim", "command": "node.create", "params": { "type": "rectangle", "name": "Nav/FadeScrim", "width": 402, "height": 112, "props": { "fills": [{ "type": "linearGradient", "from": [0.5, 0], "to": [0.5, 1], "stops": [{ "position": 0, "color": "#F5F1EA00" }, { "position": 1, "color": "#F5F1EA" }] }] } } },
+{ "as": "scrim", "command": "node.create", "params": { "type": "rectangle", "name": "Nav/FadeScrim", "width": 402, "height": 112, "props": { "fills": [{ "type": "linearGradient", "from": [0.5, 0], "to": [0.5, 1], "stops": [{ "position": 0, "color": "<placeholder_transparent_hex>" }, { "position": 1, "color": "<placeholder_solid_hex>" }] }] } } },
 { "command": "variable.bind", "params": { "ids": [{ "$ref": "scrim" }], "field": "fills/0/stops/0/color", "variable": "bg/canvas-0" } },
 { "command": "variable.bind", "params": { "ids": [{ "$ref": "scrim" }], "field": "fills/0/stops/1/color", "variable": "bg/canvas" } },
 
@@ -65,6 +66,7 @@
    - **Insert & bind:** Pass each extracted SVG into `vector.generate {svg: "<svg ...>...</svg>", size: 20, parent: <frame_id>}`. Immediately inspect `{id, depth: 2}` and run `variable.bind` on every child `VECTOR` (`field: "fill"` for fill-based packs/variants like Phosphor and Tabler `filled`; `field: "stroke"` for stroke-based packs/variants like Lucide, Tabler `outline`, and Hugeicons Free — keeping Phosphor `duotone`'s `0.2` layer opacity intact). Never leave literal `-Color` hex unbound (`token.hardcoded-color` must stay `0`).
 3. **Hand-authored fallback (multi-path SVG):** Only when no icon matches across the installed or bundled packs, author a clean multi-path SVG via `vector.generate {svg: "<svg viewBox=\"0 0 24 24\" ...>...</svg>", size: 20, parent: <frame_id>}` or `node.create {type: "vector", path: "...", width: 20, height: 20}`.
 4. **Never** draw a Sun as a single circle, a Calendar as a solid rectangle, a Radar map as two flat ovals, or collapse an active filled icon into a solid square with no interior cutouts; match the platform's stroke/fill grammar.
+5. **Spot Illustrations ≠ UI Icons:** For Empty States, Onboarding, or Hero spot illustrations (`480×360` 4:3 SVGs), load [`references/illustration-styles.md`](illustration-styles.md) (`assets/illustration-styles/*.json` — 14 styles + `isometric-v2`). Always treat upstream seed colors as role references only and bind child `VECTOR` layers to `"Color"` variables on production builds.
 
 ---
 

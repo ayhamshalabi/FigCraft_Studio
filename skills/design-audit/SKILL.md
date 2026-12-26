@@ -19,6 +19,8 @@ Perform a fast, **zero-vision-token** structured audit of a FigCraft document or
 
 ---
 
+> **On-Demand Rubrics:** Load [`references/copy-and-qa.md`](../../references/copy-and-qa.md) (§3–§4, §6: copy tells, rival-name swap test, **two isolated passes**, Nielsen 10 heuristics `/40`, Cowan `≤4` cognitive load checklist, 5 evaluation personas, 5-dim web/native `/20` audit, honest-gate / negative-control discipline), [`references/taste-craft.md`](../../references/taste-craft.md) (§10 mechanical audit), and [`references/state-machines.md`](../../references/state-machines.md) (§3 removed-signals diff check on `vN -> vN+1` revisions + §4 clearance, peeking-carousel, icon-stroke, separator-vs-border, and destructive-copy deltas) during Step 2. For non-phone platforms or WCAG 2.2 web audits, also load the matching file from `references/platform-specs/` (`ipados.md`, `macos.md`, `watchos.md`, `visionos.md`, `tvos.md`, `web-wcag.md`). Keep `/design-audit` zero-vision-token and JSON-first.
+
 ## Step 1 — Scoped Data Gathering (Zero Vision Tokens)
 
 1. Identify the target scope (selected frames, specific version frames on the active page, or `.figcraft` file path). **Never inspect `99 - Archive`** unless the user explicitly asks.
@@ -38,7 +40,7 @@ Perform a fast, **zero-vision-token** structured audit of a FigCraft document or
 Organize findings across the **5 structured dimensions** (Accessibility, Theming/Tokens, Layout/Responsive, Craft/Anti-Slop, Platform Fidelity):
 
 ### A. Technical Defects
-1. **Missing Fonts & Parity:** Unavailable font families reported by `file.fontReport` without documented bundled OFL fallbacks (`Inter`, `Roboto`, `Noto Sans`, `Noto Sans Arabic`). Confirm Font-Conflict Precedence Rule is respected.
+1. **Missing Fonts & Parity:** Unavailable font families reported by `file.fontReport` without documented fallbacks (`Roboto`, `Noto Sans`, `Noto Sans Arabic`, `Liberation Mono`, or `Inter` **strictly** as a missing-OS-font fallback). Flag unrequested default `Inter` or overused training-data font defaults (`references/taste-craft.md` §6, `references/impeccable-craft.md` §2).
 2. **Unnamed, Generic, or Stale Layers:** Default layer names (`Frame 42`, `Rectangle 7`, `Group 3`) or stale action names contradicting visible labels (e.g., `Btn/HourlyChart` displaying `"Open Radar Map"`) instead of semantic paths (`Header/NavBar`, `Card/OrderRow`).
 3. **Hardcoded Hex Colors, Unbound Tokens, Mode Setup Defects & Detached System:** Raw hex fills, strokes, text colors, gradient `stops` (`fills/0/stops/<i>/color`), `effects` colors, or `icons.insert` / `vector.generate` (bundled offline pack) child `VECTOR` layers bypassing `00 - Design System` variables (`token.hardcoded-color`, `token.hardcoded-number`); unbound paint styles (missing `style.bind`); broken Light/Dark setup in `variable.list` (non-canonical mode names like `"light"`/`"dark"`, silent `#000000` Dark fallbacks from omitted `"Dark"` entries, accidental `Light == Dark` duplicates, or missing `ink/onAccent` / derived `{alpha}` scrim tokens); or screens using `0` component instances / `0` variable bindings despite a populated `00 - Design System` page.
 4. **Broken Auto Layout, Overflow, Grid Collapse & Spacing Drift:** Manual absolute positioning inside structural lists/headers/cards; fixed-width text layers (`textAutoResize: "none"`) clipping past parent bounds; **horizontal container overflow** (`sum(child widths) + gaps + horizontal padding > parent.width`, e.g., timeline pills where labels touch the progress track); **vertical padding-box overflow** (`child.height > parent.height - topPad - bottomPad`); **2D `layout: "grid"` empty `rowTracks`** allowing tall Row 1 tiles to crush Row 2's vertical gap; asymmetric sibling/card padding; or off-grid spacing (`spacing.off-grid` — ensure `design.configure` sets `grid: 4` when using a 4px sub-grid).
@@ -83,7 +85,7 @@ Whenever a company design language from `design-languages/*.md` is active (Apple
 
 ## Step 3 — Audit Report & Optional Bounded Fix Pass
 
-1. Present a concise, severity-ranked table using **`P0` (Blocking)** / **`P1` (High)** / **`P2` (Medium)** / **`P3` (Polish)** bands with exact **Node ID**, **Category**, **Evidence**, and **Recommended Fix**.
+1. Present a concise report following `references/copy-and-qa.md` §4: *Design Specificity Verdict* (complete holistic taste review **before** anchoring on automated JSON lint!), **Nielsen `/40` + 5-dim `/20` score band** (where applicable), **Persona Red Flags**, and a severity-ranked table using **`P0` (Blocking)** / **`P1` (High)** / **`P2` (Medium)** / **`P3` (Polish)** bands with exact **Node ID**, **Category**, **Evidence**, and **Recommended Fix** (never merge or silently abandon findings — mark impossible items `ABANDON: <ID> <reason>` per `references/copy-and-qa.md` §6).
 2. Ask if the user wants a **single bounded remediation pass**:
    - If approved, follow the **Hard Prerequisite** first (duplicate `vN` -> `vN+1` + add on-canvas changelog note + prune >3 versions to `99 - Archive`).
    - Run `design.fix` (`{ids: [...]}`) for auto-fixable findings plus one batched `command.batch` call for structural/token fixes.

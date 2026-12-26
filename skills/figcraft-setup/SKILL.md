@@ -100,7 +100,7 @@ Reference templates live in `manifests/mcp.windows.json` and `manifests/mcp.maco
 
 ### Optional Opt-In: Dedicated `figcraft-headless` Server
 
-Do **not** add `figcraft-headless` unless the user explicitly asks for a separate always-headless MCP server (registering both duplicates all 28 FigCraft MCP tool schemas in context). If the user opts in, add:
+Do **not** add `figcraft-headless` unless the user explicitly asks for a separate always-headless MCP server (registering both duplicates all FigCraft MCP tool schemas in context). If the user opts in, add:
 
 - **`figcraft-headless` (Optional Opt-In — Always-Headless Engine):**
   - `command`: `"figcraft-cli"`

@@ -1,11 +1,11 @@
 {
   "name": "figcraft-studio",
   "displayName": "FigCraft Studio",
-  "version": "1.7.0",
+  "version": "2.0.0",
   "author": "Ayham Shalabi",
   "homepage": "https://github.com/ayhamshalabi/FigCraft_Studio",
   "repository": "https://github.com/ayhamshalabi/FigCraft_Studio",
-  "description": "End-to-end UI/UX design-to-code studio for Google Antigravity powered by native FigCraft desktop (storytold/figcraft) and figcraft-cli MCP, with 4 bundled offline MIT/ISC icon packs (Phosphor, Tabler, Lucide, Hugeicons Free). Run /figcraft-help for available commands, design languages, icons, and steering dials.",
+  "description": "End-to-end UI/UX design-to-code studio for Google Antigravity powered by native FigCraft desktop (storytold/figcraft) and figcraft-cli MCP, with on-demand craft playbooks, extended platform/WCAG 2.2 specs, 4 offline MIT/ISC icon packs, 10 offline design-data CSVs, and 14 SVG illustration style specs. Run /figcraft-help for commands, presets, icons, data, and dials.",
   "suggestedPrompts": [
     "Set up FigCraft MCP and verify my local figcraft-cli connection (/figcraft-setup)",
     "Explore 3 distinct visual directions for a calm specialty coffee shop ordering app (/design-explore)",

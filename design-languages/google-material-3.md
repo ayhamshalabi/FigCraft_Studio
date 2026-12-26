@@ -89,7 +89,7 @@ Use native FigCraft `star` layers for Pixel-Weather-style sunny bursts, scallope
 
 ## 4. Typography & Color Systems
 
-- **Primary Font:** `Roboto Flex` / `Roboto` (bundled OFL in FigCraft) or `Noto Sans` for global scripts; optional expressive headline pairing (`Figtree` / `Poppins` bundled OFL). **Font-Conflict Precedence:** `Roboto` / `Noto Sans` always override legacy font bans.
+- **Primary Font:** `Roboto Flex` / `Roboto` (bundled OFL in FigCraft) or `Noto Sans` for global scripts; optional expressive headline pairing (`Figtree` / `Poppins` bundled OFL). **Font Rule:** `Roboto` / `Noto Sans` apply strictly to Material 3; never default to `Inter` in custom designs.
 
 ### Complete 30-Style M3 Expressive Type Ramp (15 Baseline + 15 Emphasized)
 
@@ -165,3 +165,4 @@ Wire every repeating nav/chip/card icon using `component.addProperty {type: "ins
 | Show a **leading `18dp` checkmark (`✓`)** + `secondaryContainer` fill on selected **Filter Chips**, give chips `>= 48dp` touch height, and align hourly sparkline points to each column label's exact center X. | Do NOT omit the selected checkmark on Filter Chips, ship `32dp` unpadded touch targets, let curve endpoints drift off-column, or crowd metric copy `< 12px` from decorative badge shapes. |
 | Set explicit `rowTracks` (or `height >= row1 + rowGap + row2`) on `layout: "grid"` Bento containers, place a matching foreground icon inside every `star`/clover list badge (consistent corner radius), and label both ends (`Light` · `Heavy`) of radar legend pills. | Do NOT leave `rowTracks: []` when Row 1 tiles exceed half height (crushing Row 2's gap below `12dp`), render empty pastel `star` blobs in city lists, or omit `"Heavy"` from precipitation legends. |
 | Adapt compact bottom Navigation Bars into a `80dp` Navigation Rail or Drawer on `>= 600dp` tablets, keeping `>= 8dp` gaps between `48 x 48dp` targets. | Do NOT ship a stretched phone bottom bar on tablets, copy Cupertino switches/modals, or let controls hide under system/IME insets. |
+| Cap Top App Bar actions to `2–3` icons (+ overflow menu), place Snackbars above Navigation Bar / below FAB (with `Undo` for reversible actions), and order Dialog buttons Dismiss-left / Confirm-right. | Do NOT crowd 5+ icons into a Top App Bar, overlap Snackbars with the FAB/Navigation Bar, or swap dialog confirm/dismiss button order. |

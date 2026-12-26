@@ -99,7 +99,7 @@ One UI exists to make **tall, large-screen phones effortlessly usable with one h
 
 ## 4. Typography & Color Systems
 
-- **Primary Font:** `SamsungOne` / `One UI Sans` when installed; metric-compatible bundled OFL fallback **`Roboto`** or **`Noto Sans`**. **Font-Conflict Precedence:** `SamsungOne` / `Roboto` / `Noto Sans` always override legacy font bans.
+- **Primary Font:** `SamsungOne` / `One UI Sans` when installed; metric-compatible bundled OFL fallback **`Roboto`** or **`Noto Sans`**. **Font Rule:** `SamsungOne` / `Roboto` / `Noto Sans` apply strictly to One UI; never default to `Inter` in custom designs.
 
 ### Spatial One UI Type Ramp (`features: {"tnum": true}` on counters/metrics)
 

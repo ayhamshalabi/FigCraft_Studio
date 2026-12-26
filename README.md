@@ -4,7 +4,7 @@
 
 Most AI-generated UIs look the same: random colors, cramped spacing, generic layouts, ugly improvised phone status bars, and overwrites that destroy your previous draft. **FigCraft Studio** fixes that. It gives your AI agent a real design workflow: reusable design systems, authentic OS chrome, non-destructive `v1 -> v2` revisions, automated quality checks, and a clean handoff to production code.
 
-> **Version:** `v1.7.0` · [`CHANGELOG.md`](CHANGELOG.md) · [`LICENSE`](LICENSE)  
+> **Version:** `v2.0.0` · [`CHANGELOG.md`](CHANGELOG.md) · [`LICENSE`](LICENSE)  
 > **Note:** Built for the free, open-source **[FigCraft](https://github.com/storytold/figcraft)** desktop app (`storytold/figcraft`) and its built-in `figcraft-cli` — **not** Figma's REST API, FigJam, or third-party Figma plugins.
 
 ---
@@ -17,7 +17,7 @@ Most AI-generated UIs look the same: random colors, cramped spacing, generic lay
 | Overwrites your design when you ask for a small tweak | Duplicates `v1 -> v2 -> v3` side-by-side with an on-canvas changelog note |
 | Hardcoded colors that break in Dark Mode | `00 - Design System` first with bound `Light` / `Dark` variables |
 | Ugly, off-center, improvised iOS & Android status bars | Two exact, reusable components: **iOS (Dynamic Island)** & **Stock Android** |
-| Burns context tokens on screenshots and giant rules | ~938-token always-on rule file, dormant in non-UI chats, JSON-first audits |
+| Burns context tokens on screenshots and giant rules | ~1,032-token always-on rule file, dormant in non-UI chats, JSON-first audits |
 | Mixes messy design iteration with app code | Clean **two-chat workflow**: design in Chat 1, export tokens & code in Chat 2 |
 
 ---
@@ -70,7 +70,7 @@ Then run **`/figcraft-setup`** in Antigravity to register `figcraft-window` in y
 
 ### 2. Claude Code
 
-1. Clone the repository globally (keeping `design-languages/`, `references/`, and `rules/` together so relative links work):
+1. Clone the repository globally (keeping `design-languages/`, `references/`, `rules/`, `assets/`, and `scripts/` together so relative links and offline tools work):
    ```bash
    git clone https://github.com/ayhamshalabi/FigCraft_Studio.git ~/FigCraft_Studio
    ```
@@ -94,7 +94,7 @@ Then run **`/figcraft-setup`** in Antigravity to register `figcraft-window` in y
      --automation-write-root "<PROJECTS_ROOT>" \
      --when-closed headless --timeout 300
    ```
-4. *(Tip)* Add a 1-line pointer in `~/.claude/CLAUDE.md` telling Claude where `~/FigCraft_Studio` lives so skills can read `rules/design-standards.md`, `design-languages/`, and `references/` on demand.
+4. *(Tip)* Add a 1-line pointer in `~/.claude/CLAUDE.md` telling Claude where `~/FigCraft_Studio` lives so skills can read `rules/design-standards.md`, `design-languages/`, `references/`, `assets/`, and `scripts/` on demand.
 
 ---
 
@@ -121,7 +121,7 @@ Then run **`/figcraft-setup`** in Antigravity to register `figcraft-window` in y
      --automation-write-root "<PROJECTS_ROOT>" \
      --when-closed headless --timeout 300
    ```
-3. *(Tip)* Point `~/.codex/AGENTS.md` to `~/FigCraft_Studio` so Codex can load `rules/design-standards.md`, `design-languages/`, and `references/` when designing.
+3. *(Tip)* Point `~/.codex/AGENTS.md` to `~/FigCraft_Studio` so Codex can load `rules/design-standards.md`, `design-languages/`, `references/`, `assets/`, and `scripts/` when designing.
 
 ---
 
@@ -177,7 +177,7 @@ Then run **`/figcraft-setup`** in Antigravity to register `figcraft-window` in y
 | Command | When to Use | What It Does |
 | --- | --- | --- |
 | `/figcraft-setup` | First time / troubleshooting | Finds `figcraft-cli`, guides `PATH` setup, registers global `figcraft-window` MCP, and checks live connection. |
-| `/figcraft-help` | Anytime | Quick reference of commands, design-language presets, bundled offline icon packs, and steering dials. |
+| `/figcraft-help` | Anytime | Quick reference of commands, design-language presets, bundled offline icon packs, offline design-data CSVs (`/figcraft-help data`), and steering dials. |
 | `/design-explore` | Before committing | Researches references and draws 2–3 genuinely different visual directions side-by-side. |
 | `/design-ui` | Core design & edits | Writes a `DESIGN_BRIEF.md`, builds `00 - Design System`, creates screens with canonical OS status bars, runs 1-shot `v1` QA, and versions `v1 -> v2`. |
 | `/design-states` | Edge cases | Adds Loading (Skeleton), Empty, Error, and Long-Text Overflow frames beside any screen. |
@@ -198,8 +198,15 @@ Only loaded when you ask for them — zero wasted context tokens:
 - **Apple Human Interface Guidelines (Liquid Glass)** — [`design-languages/apple-hig.md`](design-languages/apple-hig.md)
 - **Samsung One UI (7 / 8)** — [`design-languages/samsung-one-ui.md`](design-languages/samsung-one-ui.md)
 - **Microsoft Fluent 2 (WinUI 3 & React v9)** — [`design-languages/microsoft-fluent-2.md`](design-languages/microsoft-fluent-2.md)
-- **Canonical OS Status Bars & Micro-Visualizations** — [`references/os-chrome-and-viz.md`](references/os-chrome-and-viz.md) *(exact iOS 27 Dynamic Island & stock Android 17 Pixel status bar components, icon source order & offline extractor usage, gradient bars, radial gauges, sparklines, and `text.fit`)*
-- **Motion & Prototype Recipes** — [`references/motion-recipes.md`](references/motion-recipes.md) *(verified `proto.*`, `Motion` variable tokens, Animation Styles, and `03 - Motion Lab` `motion.*` timeline recipes — loaded only by `/design-prototype`)*
+- **Canonical OS Status Bars & Micro-Visualizations** — [`references/os-chrome-and-viz.md`](references/os-chrome-and-viz.md) *(exact iOS 27 Dynamic Island & stock Android 17 Pixel status bar components, icon source order & offline extractor usage, gradient bars, radial gauges, sparklines, and `text.fit` — uses neutral color placeholders instead of canned palettes)*
+- **Taste & Art-Direction Playbooks** — [`references/taste-craft.md`](references/taste-craft.md) *(5 distinct archetype playbooks, steering dials, layout rhythm/grids, heroes, cards/panels, OKLCH calibration, palette rotation, typography, diagrams/data pictures, photography, drawn objects/mascots — adapted from `taste-skill` v2.6 & `taste-skill-classics`)*
+- **Visual Worlds, Modes & Steering Playbooks** — [`references/impeccable-craft.md`](references/impeccable-craft.md) *(5-step world derivation, AI-default cluster guardrails, `Operate`/`Persuade`/`Experience`/`Read` rules, `typeset`/`colorize`/`layout`, 6 steering cues `bolder`/`quieter`/`distill`/`delight`/`clarify`/`polish`, native adaptation — adapted from `impeccable` v4.13.21)*
+- **Static Micro-Craft, Research & `break-ui` Catalog** — [`references/visual-microcraft.md`](references/visual-microcraft.md) *(static craft fixes, Apple static surfaces/type/foundations, evidence discipline, taste-capture, 19 failure signatures, 77-row stress-test fixture catalog — adapted from `emilkowalski/skills` static craft only)*
+- **Copy Craft, Critique Rubric, Hardening & Honest Gates** — [`references/copy-and-qa.md`](references/copy-and-qa.md) *(Voice Card, 12 registers, 14 hero forms, 1st/2nd-gen copy tells, Nielsen `/40`, Cowan `≤4` cognitive load, 5 personas, 5-dim `/20` audit, Arabic/Persian/Kurdish/Turkish hardening, 5 empty-state types, `unlazy` 4-pass & honest acceptance gates)*
+- **SVG Illustration Style Catalog** — [`references/illustration-styles.md`](references/illustration-styles.md) *(14 sanitized style packs in `assets/illustration-styles/` + `isometric-v2`, universal SVG craft/handedness/pose/contact rules, seed-palette-only variable binding — adapted from `MengTo/Skills` `agent-skills/illustration/`, zero PNGs)*
+- **Component State Machines & Precision Deltas** — [`references/state-machines.md`](references/state-machines.md) *(reachable-only state matrices, out-of-system grouped switcher, cue-gated `break` stress axes, `vN -> vN+1` removed-signals diff audit, and non-overlapping spacing/icon-stroke/token/copy precision deltas — adapted from `jakubkrehel/skills`)*
+- **Extended Platform & WCAG 2.2 Specs** — `references/platform-specs/` ([`ipados.md`](references/platform-specs/ipados.md), [`macos.md`](references/platform-specs/macos.md), [`watchos.md`](references/platform-specs/watchos.md), [`visionos.md`](references/platform-specs/visionos.md), [`tvos.md`](references/platform-specs/tvos.md), [`web-wcag.md`](references/platform-specs/web-wcag.md) — *adapted from `ehmo/platform-design-skills`, zero `Apple_HIG.pdf`*)
+- **Motion & Prototype Recipes** — [`references/motion-recipes.md`](references/motion-recipes.md) *(verified `proto.*`, `Motion` variable tokens, Animation Styles, `03 - Motion Lab` `motion.*` timelines, plus 4-Question Animation Gate, choreography, review, and motion vocabulary — adapted from `emilkowalski/skills`, loaded only by `/design-prototype`)*
 - **Phase 2 Code Polish Checklist** — [`references/code-polish-checklist.md`](references/code-polish-checklist.md) *(accessibility, motion performance, mobile-native web, zero CLS — used only in `/figcraft-to-code`)*
 
 ---
@@ -218,6 +225,14 @@ Only loaded when you ask for them — zero wasted context tokens:
 *(Intentionally excluded: **Wensity Icons** — non-MIT redistribution restriction — and **Hugeicons Pro** — paid seat-based commercial license.)*
 
 Maintainers can rebuild packs reproducibly from pinned npm integrity hashes via `node scripts/build-icon-packs.mjs`.
+
+## Offline Design Data (`assets/design-data/`)
+
+10 compact, MIT-licensed CSV datasets (~523 KB uncompressed, checksum-verified in [`assets/design-data/manifest.json`](assets/design-data/manifest.json)) adapted from **[ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill)** — queried completely offline via zero-dependency `scripts/get-style.ps1` (Windows) / `scripts/get-style.sh` (macOS/Linux) with no Python or Node required: `styles` (89), `colors` (194), `typography` (74), `products` (194), `ui-reasoning` (194), `charts` (25), `landing` (34), `ux-guidelines` (141), `app-interface` (32), and `motion` (20). Deprecated style aliases are skipped by default, and any pairing containing `Inter` is demoted in `brief` mode and flagged with `fontWarning`.
+
+## Bundled Illustration Style Specs (`assets/illustration-styles/`)
+
+14 sanitized, MIT-licensed SVG spot-illustration style specs (~126 KB, checksum-verified in [`assets/illustration-styles/manifest.json`](assets/illustration-styles/manifest.json), zero PNGs) adapted from **[MengTo/Skills](https://github.com/MengTo/Skills)** (`agent-skills/illustration/`) — documented with `isometric-v2` and handedness/pose/contact rules in [`references/illustration-styles.md`](references/illustration-styles.md). Every upstream palette sets `seedPaletteOnly: true` so production builds always bind vector children to the project's canonical `"Color"` variables.
 
 ---
 
@@ -249,5 +264,9 @@ FigCraft Studio stands on the shoulders of generous open-source builders. A huge
 - **[Julien Thibeaut (Ibelick)](https://github.com/ibelick)** — Author of **[ui-skills](https://github.com/ibelick/ui-skills)** and **[skills](https://github.com/ibelick/skills)** *(MIT License)* — evidence-first audit posture, accessibility, baseline UI, and motion-performance checklists.
 - **[Vercel Labs](https://github.com/vercel-labs)** — Authors of **[web-interface-guidelines](https://github.com/vercel-labs/web-interface-guidelines)** and MIT-licensed skills in **[agent-skills](https://github.com/vercel-labs/agent-skills)** (`composition-patterns`, `react-view-transitions`) *(MIT License)* — Phase 2 web guidelines, compound components, and native View Transitions.
 - **[Phosphor Icons](https://github.com/phosphor-icons/core)** *(MIT)*, **[Tabler Icons](https://github.com/tabler/tabler-icons)** *(MIT)*, **[Lucide](https://github.com/lucide-icons/lucide)** *(ISC + Feather MIT)*, and **[Hugeicons Free](https://github.com/hugeicons/hugeicons)** *(MIT, Stroke Rounded free tier only)* — bundled offline SVG icon packs powering crisp multi-path icons without requiring manual downloads.
+- **[Next Level Builder — ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill)** *(MIT License)* — 10 lean offline CSV reference datasets (`assets/design-data/`) covering styles, domain palettes, font pairings, industry reasoning, charts, landing patterns, UX/app guidelines, and motion tiers.
+- **[Meng To — MengTo/Skills](https://github.com/MengTo/Skills)** *(MIT License)* — 14 SVG spot-illustration style specs (`assets/illustration-styles/`) + `isometric-v2` cutaway rules and hand/pose/contact craft discipline in [`references/illustration-styles.md`](references/illustration-styles.md).
+- **[Jakub Krehel — jakubkrehel/skills](https://github.com/jakubkrehel/skills)** *(MIT License)* — non-overlapping component state-machine workbenches, cue-gated stress axes, removed-signals diff checks, and micro-precision deltas in [`references/state-machines.md`](references/state-machines.md).
+- **[ehmo — platform-design-skills](https://github.com/ehmo/platform-design-skills)** *(MIT License)* — on-demand native specs for `iPadOS`, `macOS`, `watchOS`, `visionOS`, `tvOS`, and `Web WCAG 2.2` under `references/platform-specs/`.
 
 For full copyright notices, MIT license texts, and Apache-2.0 modification notices, see [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).

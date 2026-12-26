@@ -119,7 +119,7 @@ Fluent 2 is designed for **calm, focused, daylight-inspired desktop and producti
 
 ## 4. Typography & Color Systems
 
-- **Primary Font:** `Segoe UI Variable` (`Display`, `Text`, `Small` optical sizes) on Windows; **`Inter`** bundled OFL fallback on macOS/Linux. Monospace: `Cascadia Mono` -> **`Liberation Mono`**. **Font-Conflict Precedence:** `Segoe UI Variable` / `Inter` always override legacy font bans.
+- **Primary Font:** `Segoe UI Variable` (`Display`, `Text`, `Small` optical sizes) on Windows; **`Inter`** bundled OFL fallback on macOS/Linux. Monospace: `Cascadia Mono` -> **`Liberation Mono`**. **Font Rule:** Use `Segoe UI Variable` when installed; use `Inter` strictly as a missing-OS-font fallback (never as a default custom-design choice).
 
 ### Windows / Fluent 2 Type Ramp (`features: {"tnum": true}` on metrics & tables)
 

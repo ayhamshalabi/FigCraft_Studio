@@ -13,7 +13,7 @@ description: >-
 
 Turn approved FigCraft screens into an **animated, interactive prototype** using both of FigCraft `0.21.0`'s native engines — **screen-to-screen prototype transitions (`proto.*`)** and **Animation Tab keyframe timelines (`motion.*`)** — zero external web server required.
 
-> **Pre-Flight Check:** Follow `skills/design-ui/SKILL.md` (§0 Pre-Flight MCP Connection Guard) before invoking any FigCraft MCP tool. Load [`references/motion-recipes.md`](../../references/motion-recipes.md) on demand for verified `0.21.0` schemas, easing casing rules, and platform presets.
+> **Pre-Flight Check:** Follow `skills/design-ui/SKILL.md` (§0 Pre-Flight MCP Connection Guard) before invoking any FigCraft MCP tool. Load [`references/motion-recipes.md`](../../references/motion-recipes.md) on demand for verified `0.21.0` schemas, easing casing rules, and platform presets. When wiring a multi-state single-component workbench (`02 - State Matrix`), also load [`references/state-machines.md`](../../references/state-machines.md) §1 for reachable-state grouping and out-of-system switcher rules.
 
 ---
 
@@ -21,9 +21,9 @@ Turn approved FigCraft screens into an **animated, interactive prototype** using
 
 1. Inspect only the active working page's top-level screen frames (`inspect_document` scoped — **never** read `99 - Archive`).
 2. Read the project's active OS design language (`design-languages/*.md` if used) and `MOTION_INTENSITY` dial from `DESIGN_BRIEF.md` (default `4–5` crisp if unset).
-3. Auto-plan purposeful, UI-matched motion (never apply one generic `push` to every link!) using the calibration matrix in `references/motion-recipes.md` §1, then present **one compact Flow + Timeline plan table** and pause for confirmation before mutating:
+3. Auto-plan purposeful, UI-matched motion (never apply one generic `push` to every link!) using the calibration matrix and **4-Question Animation Gate** in `references/motion-recipes.md` §1 & §5 (skip `100+/day` actions, cap at `5–7` highest-leverage moments, **zero `easeIn`/`EaseIn` entrances**, **zero `scale(0)`**, mirror horizontal `push` directions in RTL), then present **one compact Flow + Timeline plan table** and pause for confirmation before mutating:
    - **Interactive Flows (`proto.*`):** Primary entry flow, peer tab switches (`dissolve`, `150–180 ms`), card→detail morphs (`smartAnimate` + OS-matched spring), back navigation (`back`), sheets/overlays (`openOverlay` + `moveIn` / `closeOverlay`), micro-states (`onHover`/`onPress` → `changeTo`, `onDrag`, `afterDelay` splash/toast), and optional variable-mode toggles (`Light`/`Dark` or `Default`/`Reduced`).
-   - **Custom Animation Tab Timelines (`motion.*` on `03 - Motion Lab`):** Signature UI moments only (e.g., staggered hero/card entrance, `motion.fromStates` state morph, gauge/progress fill sweep, subtle gradient shift). Stay **visual-only by default** — attach `motion.audio` only if the user explicitly supplies a sound file.
+   - **Custom Animation Tab Timelines (`motion.*` on `03 - Motion Lab`):** Signature UI moments only (e.g., **non-uniform** Lead/Support/Decoration entrance with *one entrance per container* — no parent+child double stagger, no stagger on high-frequency lists/menus; `motion.fromStates` state morph; gauge/progress fill sweep; subtle gradient shift). Stay **visual-only by default** — attach `motion.audio` only if the user explicitly supplies a sound file.
 
 ---
 

@@ -31,7 +31,7 @@ Execute mirroring in batched calls (`batch` / `command.batch`):
    - Mirror asymmetrical margins, indents, tab bar order, and step progress flows from right to left.
 2. **Native RTL Text Direction & Font Parity:**
    - Apply FigCraft's native `text.direction` (`{direction: "rtl", ids: [...]}`) or `text.directionRtl` to all RTL text layers.
-   - Use FigCraft's bundled OFL font **`Noto Sans Arabic`** (or **`Noto Sans Hebrew`** for Hebrew) unless the user specifies an installed Arabic/Hebrew typeface—strictly following the Font-Conflict Precedence Rule.
+   - Use FigCraft's bundled OFL font **`Noto Sans Arabic`** (or **`Noto Sans Hebrew`** for Hebrew) unless the user specifies an installed Arabic/Hebrew typeface—strictly following the Font Rule (never default to `Inter`).
    - Increase line-height by **~15–20%** (`1.5–1.65x`) relative to Latin defaults so Arabic diacritics, ascenders, and descenders never clip vertically, and remove artificial positive letter-spacing (Arabic is cursive and must never be tracked apart).
 3. **Realistic RTL Copy:**
    - Replace Latin UI text with natural, idiomatic Arabic (or Hebrew) domain copy—zero Lorem Ipsum, zero machine-garbled placeholders.

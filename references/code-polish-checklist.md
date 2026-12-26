@@ -20,7 +20,7 @@ Distilled from free, MIT-licensed engineering references: `emilkowalski/skills`,
 - **Compositor-Only Properties:** Animate `transform` and `opacity` by default; never use `transition: all` and never animate layout properties (`width`, `height`, `top`, `left`) continuously on large surfaces.
 - **Zero Layout Thrashing & Scroll-Event Jank:** Never interleave DOM layout reads and writes in the same frame, never drive animations from `scrollTop`/`scrollY` scroll listeners, and never leave unbounded `requestAnimationFrame` loops running without a stop condition.
 - **Keep Blur/Filter Transitions Bounded:** Avoid animating heavy `backdrop-filter` / `filter` radii over large full-screen surfaces on mobile GPUs.
-- **Interruptible Physics:** Draggable sheets, drawers, switches, and gestures must use interruptible spring physics so mid-flight retargeting never jumps or ignores clicks.
+- **Interruptible Physics & UI Interruption Safety:** Draggable sheets, drawers, switches, and gestures must use interruptible spring physics animating from the element's *current* position/velocity (never restarting from zero or blocking clicks with `isAnimating` guards). Update state immediately on click, set `pointer-events: none` immediately on closing overlays, cancel stale timeouts on rapid toggles, and avoid `ease-in` or `scale(0)` on UI entrances (use `scale(0.9–0.97) + opacity: 0`, origin-aware from trigger).
 - **Native View Transitions (React / Next.js):** When animating spatial continuity (shared elements, route/tab swaps, list reorder) without adding heavy animation libraries, prefer React `<ViewTransition>` / `document.startViewTransition` guarded with graceful fallback and `prefers-reduced-motion`.
 
 ---

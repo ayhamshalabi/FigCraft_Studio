@@ -126,3 +126,36 @@
 { "command": "motion.export", "params": { "page": "<motion_lab_page_id>", "node": "<frame_id>", "format": "mp4", "fps": 60, "scale": 2, "path": "preview.mp4" } }
 ```
 *(Audio tracks via `motion.audio` are opt-in only — never attach audio unless the user explicitly provides a sound file.)*
+
+---
+
+## 5. Motion Craft, Choreography & Review Discipline (`emilkowalski/skills`)
+
+> Distilled from `emilkowalski/skills` (`MIT`, commit `82d613b20ae1`: `animate/`, `choreograph/`, `review-animations/`, `improve-animations/`, `find-animation-opportunities/`, `interrupt-ui/`, `animation-vocabulary/`, `prototype/`) — adapted strictly for FigCraft `proto.*` / `motion.*` with zero React/Swift/Expo/Sonner/runtime code.
+
+### A. 4-Question Animation Gate (Before Adding Any Transition or Timeline)
+1. **Frequency:**
+   - `100+/day` (keyboard shortcuts, command palette toggle, core rapid ops) → **No animation (`0 ms`).** Skipping motion here is a win, not a shortcut.
+   - `Tens/day` (peer tabs, dense list rows, repeated hovers/toggles) → Instant or minimal `≤150 ms` crossfade only.
+   - `Occasional` (modals, sheets, drawers, toasts, filters) → Standard `180–300 ms`.
+   - `Rare / first-run` (onboarding, empty-state reveal, completion celebration) → Expressive budget (`280–450 ms`).
+2. **Purpose (must name one):** Feedback · Spatial consistency (show where it came from/went) · State indication · Bridging a jarring jump · Explanation (onboarding/marketing) · Delight *(Rare tier only)*.
+3. **Duration budget:** Press feedback `100–160 ms` · Tooltips/small popovers `125–200 ms` · Dropdowns/selects `150–250 ms` · Modals/sheets/drawers `200–450 ms`.
+4. **Physicality floor:**
+   - **Never `easeIn` / `EaseIn` on UI entrances** (starts slow and delays the exact moment the user is watching). Use `easeOut`/`EaseOut` or springs.
+   - **Never `scale(0)`:** Start entrances at `0.90–0.97` + `opacity: 0`. Scale popovers/menus from their **trigger**, not screen center.
+   - **Cap opportunity sweeps** at the `5–7` highest-leverage moments per app (ordered by user impact, never novelty).
+
+### B. Choreography Rules (`03 - Motion Lab` & `proto.*`)
+- **One entrance per container:** Never slide a parent panel *and* stagger its children — if the panel moves in, its content rides already settled.
+- **Cast 4 roles before keyframing:** **Lead** (moves first, travels furthest, settles last) · **Support** (shorter/smaller follow) · **Decoration** (pills/badges/dividers fade only, or stay still) · **Static** (everything else).
+- **No uniform metronome staggers:** Vary delay, distance, and duration by visual importance (group title + first sentence on beat `0`). Product UI: **`30–80 ms`** steps, total **`< ~300 ms`** (for long lists, stagger only the first handful — never make item 20 wait `20×`). Hero/first-run waves may use `100–150 ms` steps.
+- **No stagger on high-frequency UI:** Menus, command palettes, peer tab content, and daily list rows appear together.
+- **Shared timing family & asymmetric feel:** Sub-parts of one component share one easing family (never an `easeInOut` body inside an `easeOut` drawer). Deliberate phases (press/hold/destructive confirm) move slightly slower than the system's snappy release.
+- **2-axis morphs & Carry:** For Dynamic-Island-like width+height morphs between dense states, exit old content briefly before entering new so busy layouts never collide. Move parent containers (`Carry`) rather than hand-keyframing every child.
+- **Reading direction:** Align `push` / reveal direction to reading order — **mirror horizontal `push` directions in RTL** (`left` ↔ `right`).
+
+### C. Motion Review, Interruptibility Handoff & Shared Vocabulary
+- **Quick `motion.*` / `proto.*` audit checklist:** Every transition passes the Frequency Gate · zero `easeIn`/`EaseIn` entrances · zero `scale(0)` · consistent `"Motion"` token bindings (`Default` ↔ `Reduced`) · zero stacked parent+child entrances · `03 - Motion Lab` isolated from production screens · honest tradeoff note when comparing variants (each variant diverges on **one named axis** — e.g., *Quiet* vs *Tactile* vs *Expressive*).
+- **Interruptibility contract (annotate for Phase 2 `/figcraft-to-code`):** Animate from *current* position/velocity (never restart from zero), update state immediately on click (never gate behind `isAnimating`), set `pointer-events: none` on closing overlays, and cancel stale timers on rapid toggles. *(See `references/code-polish-checklist.md` §2.)*
+- **Compact Motion Vocabulary:** *Continuity / Morph* (shared layer persists across states) · *Origin-aware* (expands from trigger) · *Crossfade* (simultaneous exit/enter) · *Stagger* (cascaded non-uniform entrance) · *Damping / Overshoot* (spring settle firmness) · *Asymmetric timing* (weightier press vs faster release).

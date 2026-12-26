@@ -17,48 +17,58 @@ Generate **2 to 3 genuinely distinct visual directions** side-by-side on a singl
 
 ---
 
-## Step 0 — Mandatory Pre-Brief Web Research Gate (New Directions Only)
+## Step 0 — Mandatory Pre-Brief Research & On-Demand Playbooks (New Directions Only)
 
-Before drafting directions or touching the canvas for any **new** visual exploration — **even when the user explicitly requests or compares company design languages** (Apple HIG, Material 3, Fluent 2, Samsung One UI) — run **2–3 targeted web searches**:
+Before drafting directions or touching the canvas for any **new** visual exploration — **even when the user explicitly requests or compares company design languages** (Apple HIG, Material 3, Fluent 2, Samsung One UI):
 
-1. **Current Official Spec Check:** Verify the latest official guidelines and native component anatomy for each requested design language to avoid drift from local `design-languages/*.md` presets.
-2. **Real-World Domain Inspiration:** Search for real-world visual inspiration for the exact app domain on the target platform(s) (e.g., native iOS Weather, Pixel Weather, Windows 11 native apps, Mobbin, official showcases) so every direction feels genuinely native and grounded in shipping design craft.
+1. **Load on-demand craft references** (skip on minor `v1 -> v2` exploration tweaks):
+   - [`references/taste-craft.md`](../../references/taste-craft.md) — 5 visual-direction archetype playbooks, dial presets, layout rhythm, hero/card/panel rules, OKLCH calibration, typography, media, and drawn-object/mascot rules.
+   - [`references/impeccable-craft.md`](../../references/impeccable-craft.md) — 5-step visual-world derivation, 4 AI-default cluster warnings, mode rules, and 6 post-build steering playbooks (`bolder`, `quieter`, `distill`, `delight`, `clarify`, `polish`).
+   - [`references/copy-and-qa.md`](../../references/copy-and-qa.md) (§1–§3) — Voice Card, 12 copy registers, 14 hero forms, and copy-tell guardrails.
+   - [`references/visual-microcraft.md`](../../references/visual-microcraft.md) (§1–§4) — static micro-craft and evidence-backed research discipline.
+   - **Optional Offline Domain Lookup (`assets/design-data/`):** Run `scripts/get-style.ps1 brief -Query "<domain>"` (Windows) or `scripts/get-style.sh brief --query "<domain>"` (macOS/Linux) to pull 3 distinct non-deprecated styles, 3 domain palettes, 3 `Inter`-demoted font pairings, and industry UX reasoning/anti-patterns offline (zero Python/network). Treat results as **diverse starting seeds**, never rigid templates, and honor any `fontWarning` flag under the Strict Font Rule.
+   - *(Illustrated concepts only)* [`references/illustration-styles.md`](../../references/illustration-styles.md) — 14 SVG spot-illustration style specs (`assets/illustration-styles/`) + `isometric-v2`, so directions can contrast visual picture language cleanly (never force seed palettes unrequested).
+2. **Run 2–3 targeted web searches:**
+   - **Current Official Spec Check:** Verify the latest official guidelines and native component anatomy for each requested design language to avoid drift from local `design-languages/*.md` presets.
+   - **Real-World Domain Inspiration:** Search across diverse sources (direct peers + cross-domain artifacts/print/native apps + official showcases) following `references/visual-microcraft.md` §4 (*memory tells you where to look, never what you saw*).
 
-> **Token-Saving Scope Rule:** Skip web searches on minor incremental `v1 -> v2` exploration polish (spacing/color/copy tweaks) unless the user explicitly asks for fresh inspiration or switches design language.
+> **Token-Saving Scope Rule:** Skip web searches and full playbook reloads on minor incremental `v1 -> v2` exploration polish (spacing/color/copy tweaks) unless the user explicitly asks for fresh inspiration or switches design language.
 
 ---
 
-## Step 1 — Parse Steering Inputs, 1-Line Design Read & Brief Check
+## Step 1 — Visual-World Derivation, Per-Direction Dials & Brief Check
 
 Before creating any nodes, capture:
 
-1. **Core Subject & Viewport:** Screen archetype (e.g., Home, Dashboard, Landing Hero, Checkout) and target device size.
-2. **Surface Intent Mode & Business-Type Matching:** Classify as `Operate`, `Persuade`, `Read`, or `Experience` and apply calm/grounded vs. software/pro-tool posture per `skills/design-ui/SKILL.md` (Step 1).
-3. **Optional Steering Dials (1–10 scale, Taste Skill v2):**
-   - `DESIGN_VARIANCE` (1 = familiar convention, 5 = balanced signature, 9–10 = bold editorial asymmetry).
-   - `VISUAL_DENSITY` (1 = airy/generous whitespace, 5 = standard app rhythm, 9–10 = compact data-dense workspace).
-   - `MOTION_INTENSITY` (1–10 — recorded in the brief metadata and passed to `/design-prototype` and Phase 2 `/figcraft-to-code`; do not add code motion specs here).
-4. **Optional Quick Steering Cues (Impeccable):** Accept single-word adjustments from the user such as `bolder`, `quieter`, `distill`, or `critique`.
-5. **Optional Design Language Contrast:** If the user asks to compare company ecosystems (e.g., Apple HIG vs. Material 3 vs. Samsung One UI), read **only** the requested files from `design-languages/*.md` on demand.
+1. **Core Subject & Viewport:** Screen archetype (e.g., Home, Dashboard, Landing Hero, Checkout) and target device aspect (`402×874` / `412×915` mobile, `1440×900` desktop — portrait for phone, landscape for desktop).
+2. **Surface Intent Mode:** Classify per surface as `Operate`, `Persuade`, `Read`, or `Experience` (`references/impeccable-craft.md` §5 — e.g., `Operate` caps world influence to 4 contributions; `Read` keeps the reading column calm).
+3. **5-Step World Derivation (New Custom Directions):** Anchor the product's mechanism + name the predictable category page AND its predictable opposite (the rut); list 7 concrete cultural references spanning `≥3` material families; weigh challengers on *audience identification* and *product clarity* (never borrowing "clothes"); draft a compact internal 6-block Direction Contract (`THESIS / OWN-WORLD / STORY / FIRST VIEWPORT / FORM / FINISH`).
+4. **Independent Per-Direction Steering Dials (1–10 scale):** Assign **separate** dials to **each** direction (`DirA`, `DirB`, `DirC`) — never reuse one dial tuple across all 3:
+   - `DESIGN_VARIANCE` (1–3 predictable grid, 4–7 offset, 8–10 asymmetric).
+   - `VISUAL_DENSITY` (1–3 airy gallery, 4–7 balanced, 8–10 cockpit/mono numerals).
+   - `MOTION_INTENSITY` (1–10 — design-time intent only; recorded for `/design-prototype` and Phase 2 `/figcraft-to-code`).
+5. **Optional Quick Steering Cues (`references/impeccable-craft.md` §7):** Honor `bolder`, `quieter`, `distill`, `delight`, `clarify`, `polish`, or exploration registers `plain` / `safer` / `bolder`.
+6. **Optional Design Language Contrast:** If comparing company ecosystems (Apple HIG vs. Material 3 vs. Fluent 2 vs. One UI), read **only** the requested `design-languages/*.md` files on demand.
 
-Output a **1-line Design Read**, a 3-bullet summary of the 2–3 contrasting directions (Direction A, Direction B, optional Direction C), and a compact **"Inspiration & Platform Fidelity Notes"** block (3–5 concrete visual takeaways covering native chrome, surface materials, typography weights, and domain idioms + the 2–3 sources consulted — recorded in `DESIGN_BRIEF.md` when present) so the user can verify the direction before a single node is created.
+Output a **1-line Design Read**, 3 distinct direction summaries (each with a plain 2–3 word `label`, 1 jargon-free `thesis`, Archetype/OS, **own** dials, **own** font pairing, **own** color strategy/polarity, and **own** Copy Register & Hero Form), and a compact **"Inspiration & Platform Fidelity Notes"** block (3–5 concrete visual takeaways + sources consulted — recorded in `DESIGN_BRIEF.md` when present) before creating a single node.
 
 ---
 
-## Step 2 — Enforce Font-Conflict Precedence & Anti-Slop Rules
+## Step 2 — Enforce Font Rule, World Commitment & Anti-Slop Craft
 
-- **Shared Craft Rules:** Apply the **Font-Conflict Precedence Rule**, **Anti-Slop Bans**, and **Cross-OS Font Parity** defined in `skills/design-ui/SKILL.md`, and consult `references/os-chrome-and-viz.md` on demand for verified FigCraft `0.21.0` binding traps (§0), icon source order including the **4 bundled offline packs** in `assets/icons/` via `scripts/get-icon.*` (§1), OS chrome (§2), and Domain Micro-Visualizations / `text.fit` recipes (§3).
-- **No Fake Variations & Platform-First Divergence:** Each direction must differ meaningfully in layout structure, typographic pairing/scale, surface contrast, and spatial rhythm—never just three identical screens with swapped accent colors. **When comparing multiple company design languages** (e.g., Apple HIG vs. Material 3 vs. Fluent 2), each direction MUST diverge in **navigation model, screen layout topology, widget geometry, and micro-visualization style** — never re-skin one shared wireframe.
+- **Strict Font Rule:** **Never default to `Inter`** (`Inter Tight`, `Inter Display` included). Use `Inter` **only** when explicitly requested or strictly as a missing-OS-font fallback (`SF Pro`, `Segoe UI Variable`, `SamsungOne`). Avoid overused training-data defaults listed in `references/taste-craft.md` §6 and `references/impeccable-craft.md` §2 unless justified by the brief or pinned identity. Each custom direction should use its own purposeful font pairing (family cap `1–2` per direction).
+- **Shared Technical Craft:** Consult `references/os-chrome-and-viz.md` on demand for FigCraft `0.21.0` binding traps (§0), icon source order including the **4 bundled offline packs** in `assets/icons/` via `scripts/get-icon.*` (§1), canonical OS status bars (§2), and micro-viz / `text.fit` recipes (§3).
+- **True Divergence (No Fake Variations):** Directions **2 & 3** must alter structural uncertainty — navigation model, screen layout topology, focal framing, widget geometry, density, polarity, typography, and micro-visualization style — **never** a "tidier/simpler" copy or color-swap of Direction 1. When comparing company design languages, each direction follows its OS's native archetype (`references/impeccable-craft.md` §8).
 
 ---
 
 ## Step 3 — Build Side-by-Side Directions in FigCraft
 
 1. Create or switch to a dedicated `01 - Exploration` page (`page.add` / `page.select`) so exploratory concepts stay separated from production versions.
-2. Create minimal shared swatch/style notes or a compact palette strip above each direction (`Direction A`, `Direction B`, `Direction C`) spaced cleanly (`120px` horizontal gap) using batched MCP calls (`batch` / `command.batch`). If a `"Color"` variable collection exists (exact modes `["Light", "Dark"]`), **bind every fill, stroke, text color, gradient stop, and `icons.insert` child `VECTOR`** via `{$var: ...}` / `variable.bind` rather than mixing raw hex literals with bound backgrounds (see `references/os-chrome-and-viz.md` Section 0).
-3. Apply Auto Layout (`layout.add`), semantic layer names (`DirA/Header/NavBar`, `DirB/Hero/Main`), realistic domain copy, and one consistent corner-radius scale per direction (Shape Consistency Lock). On mobile directions, instantiate the exact canonical `Chrome/iOS-StatusBar` (§2A) or stock `Chrome/Android-StatusBar` (§2B) geometry from `references/os-chrome-and-viz.md` — never improvise per-direction cutouts or battery/signal icons.
-4. Place a compact summary label above each artboard stating: Direction name, Design Language (if any), Font pairing, Surface Mode, and Dials (`Variance / Density / Motion`).
-5. **1-Shot Composite Visual Self-QA Pass:** If a `"Color"` variable collection is defined, run `design.assert {ids: [<dir_ids>], rules: ["token.hardcoded-color"], failOn: "low"}` (0 findings) and verify `color.contrast` in both `modes: {"Color": "Light"}` and `{"Color": "Dark"}`. Then invoke **1 single composite `screenshot`** of the `01 - Exploration` page, inspect all side-by-side directions against the **8-Point Visual QA Checklist** (zero text clipping, distinct accurate nav icons, multi-path icon/micro-viz craft, authentic surface materials & clean bound-variable mode switching, balanced viewport density, true platform divergence, clean non-overlapping canvas labels, and data-copy parity / sparkline-column X alignment / aligned sibling card footer baselines with `>= 12px` text-to-badge clearance), and run **at most 1 bounded batched fix pass** if defects appear. (Skip screenshots on minor `v1 -> v2` exploration tweaks.)
+2. **Independent Palettes Per Direction (Do Not Force One Shared `"Color"` Collection):** Place a compact palette strip above each direction (`DirA`, `DirB`, `DirC`, spaced with `120px` horizontal gaps) using batched MCP calls (`batch` / `command.batch`). Give each direction **its own** colors — either separate variable collections (`Color/DirA`, `Color/DirB`, `Color/DirC`, each with explicit `["Light", "Dark"]` modes when testing dark/light parity) **or** direct exploration hex fills/strokes/text so concepts never collapse onto one shared neutral palette. Promote **only the winning direction** into the canonical `"Color"` collection on `00 - Design System` when transitioning to `/design-ui`.
+3. Apply Auto Layout (`layout.add`), semantic layer names (`DirA/Header/NavBar`, `DirB/Hero/Main`), realistic brief-grounded copy in each direction's Copy Register (`references/copy-and-qa.md` §1–§3), and one consistent corner-radius scale **per direction** (Shape Consistency Lock). On mobile OS-native directions, instantiate the exact canonical `Chrome/iOS-StatusBar` (§2A) or stock `Chrome/Android-StatusBar` (§2B) geometry from `references/os-chrome-and-viz.md` — never improvise per-direction cutouts or battery/signal icons.
+4. Place a compact summary label above each artboard stating: Direction name + `thesis`, Archetype / Design Language, Font pairing, Surface Mode, Polarity, Copy Register, and **that direction's** Dials (`V / D / M`).
+5. **1-Shot Composite Visual Self-QA Pass (Contrast-Only Gate During Exploration):** Run `design.assert {ids: [<dir_ids>], rules: ["color.contrast"], failOn: "high"}` on each direction (**skip** `token.hardcoded-color` during exploration so divergent palettes stay unobstructed; it runs in production `/design-ui` & `/design-audit`). If a direction uses its own `Color/DirX` dual-mode collection, verify `color.contrast` in both `Light` and `Dark`. Then invoke **1 single composite `screenshot`** of `01 - Exploration`, inspect all directions against the **8-Point Visual QA Checklist** (zero clipping, distinct accurate nav icons, multi-path icon/micro-viz craft, authentic materials, balanced viewport density, true structural & aesthetic divergence, clean non-overlapping labels, and alignment/clearance), plus `references/taste-craft.md` §10 mechanical checks. Run **at most 1 bounded batched fix pass** if defects appear. (Skip screenshots on minor `v1 -> v2` exploration tweaks.)
 6. Save the `.figcraft` file (`file.save` / `file.saveAs`).
 
 ---
@@ -66,5 +76,5 @@ Output a **1-line Design Read**, a 3-bullet summary of the 2–3 contrasting dir
 ## Step 4 — Decision Handoff
 
 Ask the user to inspect the directions live in FigCraft and choose:
-- **Pick a winner** (e.g., *"Proceed with Direction B"* -> transitions cleanly to `/design-ui` to formalize `00 - Design System` and build full screens), OR
-- **Hybrid / Steer** (e.g., *"Direction A layout, quieter density, Material 3 controls"* -> duplicate into a non-destructive `v2` exploration row).
+- **Pick a winner** (e.g., *"Proceed with Direction B"* -> transitions cleanly to `/design-ui`, which promotes Direction B's palette, type pairing, and components into canonical `00 - Design System` `"Color"` variables and runs strict `token.hardcoded-color = 0`), OR
+- **Hybrid / Steer** (e.g., *"Direction A layout, `quieter` density, Material 3 controls"* -> duplicate into a non-destructive `v2` exploration row applying the matching playbook from `references/impeccable-craft.md` §7).

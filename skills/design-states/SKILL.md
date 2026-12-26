@@ -13,6 +13,8 @@ Generate the four essential production resilience states beside any target scree
 
 ---
 
+> **On-Demand References:** Load [`references/visual-microcraft.md`](../../references/visual-microcraft.md) (§6 full **`break-ui`** 77-row adversarial fixture catalog, 19 failure signatures, check matrix, and 3-part report format), [`references/state-machines.md`](../../references/state-machines.md) (§1 component state matrix & reachable-only states, §2 cue-gated stress axes incl. `10×` quantity & `320px`/flex-squeeze containers, §4 precision deltas), [`references/copy-and-qa.md`](../../references/copy-and-qa.md) (§5: **5 empty-state types**, onboarding principles, i18n `30–40%` expansion, **Arabic/Persian/Kurdish ZWNJ + Yeh/Kaf + Hijri/Jalali digits**, Turkish `i/İ`, HTTP 400–500 error states), and [`references/illustration-styles.md`](../../references/illustration-styles.md) (when drawing an Empty-State SVG spot illustration — pick 1 consistent style pack from `assets/illustration-styles/`).
+
 ## Step 1 — Identify Target Screen & Preserve Source
 
 1. Confirm which screen frame (by name or ID, e.g., `v2 / Home`) to expand. Inspect only that target frame (`get_node`).
@@ -30,16 +32,13 @@ Use `batch` / `command.batch` to construct all four frames while preserving the 
    - Replace dynamic content blocks with neutral tonal skeleton placeholders matching exact line heights, avatar circles, and card proportions (no spinning full-screen blocker unless the screen has zero chrome).
 2. **`<Screen> / State - Empty`**
    - Keep navigation shell intact.
-   - Show a calm, grounded empty state centered in the content region: simple minimal vector illustration or clean icon from `icons.libraries` / bundled `assets/icons/` (`scripts/get-icon.*`), clear 1-line explanation of why it is empty, and **one** clear primary CTA button to resolve it (e.g., *"Add your first expense"*). Zero Lorem Ipsum, zero emoji-as-icons.
+   - Show a calm, grounded empty state centered in the content region: simple minimal vector illustration (optionally styled with one consistent pack from [`references/illustration-styles.md`](../../references/illustration-styles.md) / `assets/illustration-styles/<id>.json` with child `VECTOR` fills/strokes bound to `"Color"` variables — seed hexes are role references only) or clean icon from `icons.libraries` / bundled `assets/icons/` (`scripts/get-icon.*`), clear 1-line explanation of why it is empty, and **one** clear primary CTA button to resolve it (e.g., *"Add your first expense"*). Zero Lorem Ipsum, zero emoji-as-icons.
 3. **`<Screen> / State - Error`**
    - Distinguish recoverable fetch failure (inline error card/banner stating the specific cause + a retry button naming the affected item, e.g., *"Retry loading orders"*) or form validation error (inline field-level error message bound to semantic error tokens + summary banner).
    - Never rely on color alone: include clear error text and semantic icon/indicator with `>= 4.5:1` contrast (`inspect.contrast`).
-4. **`<Screen> / State - Long-Text Overflow` (Adversarial Stress Test)**
-   - Stress-test the screen with realistic worst-case production fixtures — not sanitized demo text:
-     - Extra-long compound/diacritic names (e.g., `Aleksandra Wiśniewska-Kowalczyk`) and **1-letter names** (`Jo`) to verify min-width balance.
-     - Unbreakable long email/identifier (`bartholomew.fitzgerald@northwind-holdings.example.com`) and 2-line localized titles.
-     - Extreme numeric values (`99,999+` badge count, `1,284 members`, 7-digit currency with `tnum`) plus missing optional fields.
-   - Verify Auto Layout wrapping, truncation/ellipsis rules, avatar non-squishing (`sizing: fixed`), and `>= 12px` text-to-badge clearance — running `text.fit {ids: [...], maxLines: 2, minSize: 12, orphans: true}` where fixed-width labels risk clipping — so zero text overflows containers or collides with adjacent buttons/badges.
+4. **`<Screen> / State - Long-Text Overflow` (Adversarial Stress Test — `break-ui` + Cue-Gated `break`)**
+   - Map every rendered field first (`Field | Source | Type | Limit or "no limit found" | Optional?`), apply the **cue-gated axis filter** from [`references/state-machines.md`](../../references/state-machines.md) §2 (keep only axes whose cue matches, name dropped axes in 1 line, add `10×` realistic count & `320px`/flex-squeeze container checks where applicable, and mark each observed break directly on the frame), then pull realistic worst-case fixtures from [`references/visual-microcraft.md`](../../references/visual-microcraft.md) §6 (77-row catalog across names/diacritics/ZWJ emoji/RTL, unbreakable emails/URLs/UUIDs/filenames, German/French `30–40%` expansion, numbers/money/currency/plurals, `0`/`1`/`1,000+` collections, timestamps, images, states — spread across **adjacent visible rows**, never nonsense `"aaaa..."` garbage). For multi-state single-component workbenches (Data / Account / Connection / Feature, reachable states only, never cross-product), see `references/state-machines.md` §1.
+   - Pick per-field overflow rules deliberately (*wrap*, *end-truncate + disclosure*, *middle-truncate* for paths/emails/versions, *clamp*, *never truncate* numbers/dates), preserve Auto Layout wrapping, avatar non-squishing (`sizing: fixed`), `>= 12px` text-to-badge clearance, and Arabic/Persian/Turkish script safety (`references/copy-and-qa.md` §5). Run `text.fit {ids: [...], maxLines: 2, minSize: 12, orphans: true}` where fixed-width labels risk clipping. Report findings with the 3-part `break-ui` format (*What broke / Decisions for you / What held up*).
 
 ---
 
